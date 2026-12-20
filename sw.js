@@ -1,6 +1,7 @@
 const PREFIX='dot-farm:'+self.registration.scope+':';
-const CACHE=PREFIX+'3.2.1';
-const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const u=new URL(e.request.url);const root=new URL('./',self.location.href);if(e.request.mode==='navigate'&&(u.pathname===root.pathname||u.pathname===root.pathname+'index.html')){e.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')));return}if(ASSETS.some(a=>new URL(a,root).href===u.href))e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)));});
+const CACHE=PREFIX+'3.2.2';
+const ROOT=new URL('./',self.location.href);
+const ASSETS=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(a=>new URL(a,ROOT).href);
+self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})));await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin)return;if(e.request.mode==='navigate'&&(u.pathname===ROOT.pathname||u.pathname===ROOT.pathname+'index.html')){e.respondWith((async()=>{let c=await caches.open(CACHE);try{let r=await fetch(e.request,{cache:'no-cache'});if(r.ok){return r}}catch{}return await c.match(ASSETS[0])||Response.error()})());return}if(ASSETS.includes(u.href))e.respondWith((async()=>{let c=await caches.open(CACHE);return await c.match(u.href)||fetch(e.request)})())});
