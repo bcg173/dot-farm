@@ -1,162 +1,116 @@
-<!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#263b35"><title>ドット牧場 3.5</title>
-<style>
-:root{--ink:#24352e;--cream:#f7edcf;--dark:#345744;--gold:#f2c65d;--muted:#68735d}*{box-sizing:border-box}body{margin:0;background:#20352e;color:var(--ink);font-family:ui-monospace,"Courier New",monospace}.app{max-width:540px;min-height:100vh;margin:auto;background:var(--cream);padding:13px 13px 30px;box-shadow:0 0 30px #14251f}header{text-align:center;background:var(--dark);color:#fff4cf;border:4px solid var(--ink);padding:11px;box-shadow:4px 4px 0 var(--ink)}h1{font-size:23px;margin:0 0 4px;letter-spacing:2px;text-shadow:2px 2px #263b35}.sub{font-size:10px;color:#d7e8b9}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0}.stat{background:#fff8df;border:3px solid var(--ink);padding:8px 4px;text-align:center;box-shadow:3px 3px 0 #b5a77f}.stat small{display:block;font-size:9px;color:var(--muted);margin-bottom:4px}.stat strong{font-size:16px}.scene{position:relative;overflow:hidden;height:224px;border:4px solid var(--ink);background:linear-gradient(#9ed4d0 0 53%,#85b86c 53% 100%);box-shadow:4px 4px 0 #b5a77f}.sun{position:absolute;right:29px;top:17px;width:34px;height:34px;background:#ffdc72;border:4px solid #a56e43;box-shadow:4px 4px 0 #d49a53}.cloud{position:absolute;top:35px;left:30px;color:white;font-size:28px;text-shadow:3px 3px #75b5b1}.hill{position:absolute;bottom:57px;left:-20px;width:180px;height:65px;background:#70a95f;border-radius:50%;border:3px solid #477c4c}.hill.two{left:auto;right:-25px;width:210px;height:80px;background:#78ad61}.barn{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);font-size:62px;filter:drop-shadow(3px 3px 0 #36513b)}.animal{position:absolute;bottom:19px;font-size:39px;cursor:pointer;filter:drop-shadow(2px 3px 0 #486341);animation:bob 2s infinite ease-in-out}.a1{left:9%}.a2{left:29%;animation-delay:.3s}.a3{right:29%;animation-delay:.6s}.a4{right:8%;animation-delay:.9s}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tap{width:100%;margin:13px 0 6px;padding:14px;border:4px solid var(--ink);background:var(--gold);color:var(--ink);font-family:inherit;font-weight:bold;font-size:15px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}.tap:active,.buy:active,.claim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.note{text-align:center;font-size:10px;color:var(--muted);margin:6px 0 12px}.section-title{display:flex;justify-content:space-between;align-items:center;background:var(--dark);color:#fff4cf;padding:8px 9px;border:3px solid var(--ink);font-size:12px;margin:14px 0 8px}.section-title span{font-size:9px;color:#d7e8b9}.tabs{display:flex;gap:5px;margin:12px 0 8px}.tab{flex:1;border:2px solid var(--ink);background:#e4d7ad;padding:9px 2px;font-family:inherit;font-size:11px;font-weight:bold}.tab.active{background:#b9d58b;box-shadow:inset 0 -3px #6b9b59}.panel{display:none}.panel.active{display:block}.shop{display:grid;gap:7px}.item{display:flex;align-items:center;gap:8px;background:#fff8df;border:3px solid var(--ink);padding:8px;box-shadow:3px 3px 0 #b5a77f}.pic{font-size:28px;width:37px;text-align:center}.info{flex:1;min-width:0}.info b{display:block;font-size:12px}.info small{font-size:9px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}.buy,.claim{border:3px solid var(--ink);background:#b9d58b;padding:7px 5px;font-family:inherit;font-weight:bold;font-size:10px;min-width:79px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}.buy:disabled,.claim:disabled{background:#c9c4ae;color:#777;box-shadow:none;cursor:not-allowed}.locked{opacity:.7;background:#e8dfc5}.progress{height:8px;background:#d8cfad;border:1px solid var(--ink);margin-top:5px}.bar{height:100%;background:#78a95c;width:0%}.quest{background:#fff8df;border:3px solid var(--ink);padding:9px;margin-bottom:7px;box-shadow:3px 3px 0 #b5a77f}.qtop{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:bold}.qdesc{font-size:9px;color:var(--muted);margin:5px 0}.qbottom{display:flex;align-items:center;gap:7px}.qbottom .progress{flex:1}.qbottom small{font-size:9px;white-space:nowrap}.badge{font-size:9px;background:#f1d783;padding:3px 5px;border:1px solid var(--ink)}.footer{display:flex;gap:7px;margin-top:14px}.utility{flex:1;border:2px solid var(--ink);background:#e5d8ae;padding:9px;font-family:inherit;font-size:10px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#263b35;color:white;padding:10px 13px;border:3px solid #f2c65d;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:10}.toast.show{opacity:1}.modalback{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{max-width:360px;width:100%;background:var(--cream);border:4px solid var(--ink);padding:15px;box-shadow:6px 6px #0008;text-align:center}.modal h2{font-size:17px}.modal p{font-size:11px;line-height:1.7}.modal button{border:3px solid var(--ink);background:var(--gold);padding:9px 18px;font-family:inherit;font-weight:bold}
-.tabs{flex-wrap:wrap}.tab{flex:1 0 29%;min-height:44px}.buy,.claim,.utility{min-height:44px;touch-action:manipulation}.item small{font-size:11px}.scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.animal{z-index:2;opacity:0;width:45px;height:48px}.modal{max-height:90vh;overflow:auto}textarea,select{width:100%;font:inherit;padding:8px} .stat strong{overflow-wrap:anywhere}.floatcoin{position:absolute;z-index:5;left:45%;top:55%;color:#fff4a0;text-shadow:2px 2px #24352e;font-weight:bold;animation:fly .7s forwards;pointer-events:none}@keyframes fly{to{transform:translateY(-55px);opacity:0}} .footer{flex-wrap:wrap}.utility{min-width:28%} .app{padding-bottom:calc(105px + env(safe-area-inset-bottom))}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,540px);margin:0;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#345744;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.tab{position:relative;font-size:11px;min-width:0}.tab[data-ready="true"]:after{content:'!';position:absolute;right:2px;top:1px;background:#b33;color:white;border-radius:50%;width:15px}.toast{bottom:calc(110px + env(safe-area-inset-bottom))}.subnav{display:flex;gap:5px;margin:8px 0}.subnav button{flex:1;min-height:44px}.rewardtext{white-space:pre-line}.rareflash{animation:flash .6s 3}@keyframes flash{50%{box-shadow:0 0 25px #f2c65d}}.cropgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cropgrid .quest{min-width:0}.cropgrid select{font-size:16px}.modal p{white-space:pre-line}.footer{display:none}.footer.visible{display:flex;flex-wrap:wrap}.farmhidden{display:none!important}body{padding-top:env(safe-area-inset-top)} .app{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}html,body{touch-action:pan-y}button,.animal,.scene{touch-action:manipulation;user-select:none;-webkit-user-select:none}.reward-ready{border:2px solid #d9a33c}.reward-count{color:#a52c20;font-weight:bold}.tab .reward-count{color:#ffe09a}textarea,input{font-size:16px} .tab[data-tab="quests"]:after{content:none}.tab[data-tab="quests"][data-count]:not([data-count=""]):after{content:attr(data-count);position:absolute;right:2px;top:1px;background:#b33;color:white;border-radius:10px;min-width:15px;width:auto;padding:0 3px;font-size:11px;line-height:16px} .careflash{position:fixed;left:45%;top:45%;font-size:48px;z-index:100;pointer-events:none;animation:carepop .9s ease-out forwards}@keyframes carepop{0%{transform:scale(.5);opacity:1}50%{transform:translateY(-25px) scale(1.2)}100%{transform:translateY(-65px);opacity:0}} .scene canvas{image-rendering:pixelated} .animal{display:none!important}.scene canvas{cursor:pointer}.scene{height:auto;aspect-ratio:16/9;background:#9bbd76}.scene canvas{width:100%;height:100%;display:block;image-rendering:pixelated}header,.section-title{background:#52734b}.quest,.item{background:#fff8e7}.material-reward .badge{background:#e7efd8;color:#435c36;border:1px solid #9bb582}.material-reward.reward-ready .badge{animation:materialGlow 1.4s ease-in-out infinite alternate}@keyframes materialGlow{to{box-shadow:0 0 7px #a9c87d}}@media(prefers-reduced-motion:reduce){.material-reward.reward-ready .badge{animation:none}}details{min-width:0;background:#f3e5be;border:2px solid #604b34;border-radius:6px;margin:0 0 6px;box-shadow:0 3px #a98657}
-summary{cursor:pointer;padding:13px 9px;min-height:46px;background:#dce8ad;font-weight:bold;font-size:14px;border-radius:4px}
-summary small{display:block;margin:4px 0 0 21px;color:#416041}
-details[open]>summary{background:#40644e;color:#fff8dc;margin-bottom:6px}
-details[open]>summary small{color:#f2e5be}
-details .quest{margin:7px;box-shadow:none;border:2px solid #98734d}
-.quest{overflow-wrap:anywhere;min-width:0}
-.quest select{font-size:16px;min-height:44px;color:#253b2e;border:2px solid #896440;background:#fffdf1;margin:5px 0 8px;border-radius:5px;max-width:100%}
-.quest .buy{font-size:12px;padding:7px;margin:4px 2px}
-.qdesc{line-height:1.65}
-.hint{padding:7px 9px;background:#f2e6c2;border-left:4px solid #b47b44}
-.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px}
-.sample{text-align:center;background:#fff8df;font-size:11px;line-height:1.4;padding:6px 0}
-.sample i{display:inline-block;width:28px;height:16px;border:2px solid #504536}
-.pat1{background-image:radial-gradient(#382814 24%,transparent 26%);background-size:10px 9px}
-.pat2{background-image:linear-gradient(transparent 50%,#382814 50%)}
-.pat3{background-image:repeating-linear-gradient(90deg,transparent 0 5px,#382814 5px 8px)}
-:root{--ink:#344638;--muted:#605c48;--cream:#f8efd7;--dark:#315a47}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;background:#204438;color:var(--ink)}
-.app{padding-inline:max(10px,env(safe-area-inset-left));background:linear-gradient(#faefd3,#f8f1e1);padding-top:8px}
-header{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:0;background:none;box-shadow:none;color:#365b41}
-header h1{font-weight:900;line-height:1.3;font-size:21px;letter-spacing:.04em;margin:0;color:#2b563e;text-shadow:none}header .sub{margin:0;font-size:12px;font-weight:800;color:#5d6444}
-.stats{margin:6px 0 11px;gap:5px;grid-template-columns:1.3fr 1fr .87fr}
-.stat,.quest,.item,.modal,details{border:1px solid #ddcaa4;box-shadow:0 3px #e5d3ad;background:#fffaf0;border-radius:13px;min-width:0}
-.stat{padding:6px 1px}.stat strong{font-size:clamp(13px,3.9vw,18px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.stat small{font-size:11px}
-.scene{position:relative;border:3px solid #805c39;box-shadow:0 3px #523d2f;aspect-ratio:360/318;border-radius:15px;margin:0 auto 13px;width:100%;overflow:hidden}
-.scene canvas{image-rendering:pixelated;inset:0}
-#heads35,#viewButton{position:absolute;z-index:3;top:7px;left:7px;border:1px solid #fff3d789;background:#284936e8;color:#fff6dc;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold;box-shadow:none}
-#viewButton{left:auto;right:7px;min-height:40px;top:4px}
-button,select,input{color:var(--ink);font-family:inherit;cursor:pointer}
-button.buy,.quest .buy,.utility,.claim,.modal button{background:#e5efce;border:1px solid #96af76;border-radius:9px;box-shadow:0 2px #91a678;color:#30472a;font-size:13px;font-weight:700;min-height:44px;padding:7px 10px;max-width:100%;margin:3px 2px}
-button:disabled,.quest button.buy:disabled{background:#eee9da;color:#86816e;box-shadow:none;border-color:#d6cdb7}
-.tap{border:2px solid #b7752c;border-radius:13px;background:#ffd675;box-shadow:0 3px #ae6725;color:#58371c;font-size:16px;min-height:51px;padding:8px;line-height:1.4}
-.note{font-size:11px;line-height:1.6;margin:8px 0}
-.subnav{padding:4px;border-radius:13px;background:#e6daba;gap:2px}
-.subnav button,.subnav button:disabled{margin:0;padding:5px;border:0;box-shadow:none;background:transparent;font-size:13px;color:#665134}
-.subnav button:disabled{background:#fffaf0;box-shadow:0 2px #c3ad80;color:#2e583f;opacity:1}
-.tabs{background:#234936;border-radius:17px 17px 0 0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #472f201f}
-.tab,.tab.active{border:0;border-radius:11px;background:transparent;color:#fff9df;font-size:12px;line-height:1.6;padding:5px 0;box-shadow:none}
-.tab.active{background:#e5f0c9;color:#224730}.tab::first-line{font-size:19px}
-.section-title{background:none;border:0;box-shadow:none;color:var(--ink);font-size:16px;padding:8px 3px}.section-title span{font-size:11px;color:var(--muted)}
-.shop{gap:6px}.quest,.item{padding:12px;margin-bottom:9px}.quest b,.info b,.qtop{font-size:14px}.qdesc,.info small{font-size:13px!important;line-height:1.65}
-details summary{border-radius:12px}.petline,.pick35,.row35{display:flex;align-items:center;gap:7px;min-width:0;line-height:1.65;font-size:13px}
-.row35{justify-content:space-between}.pick35 input{width:21px;height:21px;accent-color:#427752;flex-shrink:0}.petline>div{flex:1;min-width:0}
-.pet35{image-rendering:pixelated;object-fit:contain;width:68px;max-width:100%;height:auto}
-.filters35,.pair35{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.filters35 select{font-size:16px;background:#fffbec;border:1px solid #cdb893;border-radius:9px;min-width:0;min-height:44px}
-.pair35>div,.birth35{background:#eee9c9;border-radius:12px;text-align:center;padding:7px;overflow-wrap:anywhere}.pair35 .pet35,.birth35 .pet35{display:block;margin:auto;width:90px}
-.birth35{background:#e2efca;animation:pop35 .55s ease-out}.birth35 .pet35{width:145px}.spark35{background:radial-gradient(#fff,#ffe18b);border:3px solid #edb036;box-shadow:0 0 20px #ffda55}
-.modalback{z-index:120}.modal{font-size:15px}.modal p{overflow-wrap:anywhere}.modal input[type=file]{width:100%}.toast{pointer-events:none;max-width:94vw;white-space:normal;border-radius:14px;z-index:130}
-.panel.active{animation:show35 .18s ease-out}body.view35{overflow:hidden}
-.view35 .scene{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;max-width:none;aspect-ratio:auto;border:0;margin:0;background:#233c33;border-radius:0}
-.view35 .scene canvas{position:static;width:100vw;width:min(100vw,113.2dvh);height:auto;aspect-ratio:360/318}
-.view35 #viewButton,.view35 #heads35{top:calc(12px + env(safe-area-inset-top))}
-@keyframes pop35{from{transform:scale(.7);opacity:0}65%{transform:scale(1.04)}to{transform:scale(1)}}
-@keyframes show35{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.tap{margin:3px 0}.modal p{font-size:14px}.petline .pet35{flex-shrink:0}
-#shop .quest>.buy{min-width:44px}
-#shop label.pick35{cursor:pointer}
-@media(max-width:350px){.petline .pet35{width:54px}.petline{font-size:12px}.filters35 select{padding-inline:3px}}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body><div id="modeBanner" style="position:sticky;top:env(safe-area-inset-top);z-index:20;background:#ffe5a0;color:#493821;text-align:center;font-weight:bold" hidden>🧪 テストプレイ中・通常データとは別保存</div><div class="app">
-<header><h1>🌱 ドット牧場</h1><div class="sub">VER. 3.5</div></header>
-<div class="stats"><div class="stat"><small>🪙 コイン</small><strong id="coins">0</strong></div><div class="stat"><small>⏱ 生産 / 秒</small><strong id="rate">0</strong></div><div class="stat"><small>⭐ 牧場レベル</small><strong id="farmLv">1</strong></div></div>
-<div class="scene"><canvas id="pixel" width="360" height="318" aria-label="牧場の動物たち"></canvas><span id="heads35"></span><button data-act="view35" id="viewButton">⛶ 鑑賞</button></div>
-<button class="tap" id="tap">✨ 牧場のお手伝い！（+<span id="tapGain">1</span> コイン）</button><div class="note"><span id="comboStatus">コンボ 0｜×1</span>　動物をタップで報酬と詳細</div>
-<div class="tabs"><button class="tab active" data-tab="animals">🏡<br>牧場</button><button class="tab" data-tab="adventure">🌳<br>おでかけ</button><button class="tab" data-tab="quests">📜<br>お仕事</button><button class="tab" data-tab="lab">📖<br>図鑑</button><button class="tab" data-tab="world">☰<br>その他</button></div><div class="subnav" id="subnav"></div>
-<section class="panel active" id="animals"><div class="section-title">🏡 動物管理 <span>強化で生産アップ！</span></div><div class="shop" id="shop"></div></section>
-<section class="panel" id="quests"><div class="section-title">📜 牧場のお仕事 <span>達成してボーナス獲得</span></div><div id="questList"></div><div class="note">お仕事は達成すると報酬を受け取れるよ。</div></section>
-<section class="panel" id="upgrade"><div class="section-title">🔧 牧場の施設 <span>みんなの生産を強化</span></div><div id="upgradeList" class="shop"></div><div class="section-title">🌳 新しいエリア</div><div id="areaList" class="shop"></div></section>
-<section class="panel" id="collection"><div class="section-title">🏅 牧場の実績 <span>遊んだ記録</span></div><div id="achievementList"></div></section>
-<section class="panel" id="crops"><div id="cropContent"></div></section><section class="panel" id="adventure"><div id="adv"></div></section><section class="panel" id="lab"><div id="labContent"></div></section><section class="panel" id="book35"><div id="album35"></div></section><section class="panel" id="world"><div id="worldContent"></div></section><div class="footer"><button class="utility" id="daily">🎁 きょうのプレゼント</button><button class="utility" id="save">💾 セーブ</button><button class="utility" id="reset">↻ リセット</button></div><div class="footer"><button class="utility" id="export">書き出し</button><button class="utility" id="import">読み込み</button><button class="utility" id="sound">音設定</button></div><div class="footer" id="modeControls"><button class="utility" id="normalMode">通常プレイへ</button><button class="utility" id="newTest">最初からテスト</button><button class="utility" id="resumeTest">テスト再開</button></div><div class="note" id="status">セーブデータはこのブラウザに保存されます。</div>
-</div><div class="toast" id="toast"></div><div class="modalback" id="modal"><div class="modal"><h2 id="modalTitle"></h2><p id="modalText"></p><button id="modalClose">とじる</button></div></div>
-<script>
-const animals=[
-{id:'chicken',name:'にわとり',emoji:'🐔',desc:'たまごを産んでくれる。',base:10,rate:1,level:0,unlock:0},
-{id:'rabbit',name:'うさぎ',emoji:'🐰',desc:'にんじんで元気いっぱい。',base:60,rate:2,level:0,unlock:0},
-{id:'cow',name:'うし',emoji:'🐮',desc:'ミルクで牧場を豊かに。',base:250,rate:5,level:0,unlock:0},
-{id:'sheep',name:'ひつじ',emoji:'🐑',desc:'ふわふわの毛を届けてくれる。',base:900,rate:12,level:0,unlock:0},
-{id:'pig',name:'ぶた',emoji:'🐷',desc:'牧場の頼れる働きもの。',base:3000,rate:30,level:0,unlock:0},
-{id:'duck',name:'あひる',emoji:'🦆',desc:'池のほとりで大活躍。',base:12000,rate:75,level:0,unlock:10000},
-{id:'horse',name:'うま',emoji:'🐴',desc:'牧場のスター選手。',base:60000,rate:180,level:0,unlock:60000},
-{id:'fox',name:'きつね',emoji:'🦊',desc:'森からやってきたレアな仲間。',base:300000,rate:450,level:0,unlock:300000}
-];
-const species=animals.map(a=>({...a}));
-animals.length=0;
-const upgrades=[
-{id:'gloves',name:'お手伝いグローブ',emoji:'🧤',desc:'タップでもらえるコインが増える',base:35,level:0,effect:l=>`タップ報酬 +${(l+1)*5}%`,buy:l=>35*Math.pow(2.1,l)},
-{id:'windmill',name:'風車',emoji:'🌬️',desc:'牧場全体の生産量アップ',base:250,level:0,effect:l=>`全生産 +${(l+1)*10}%`,buy:l=>250*Math.pow(2.4,l)},
-{id:'clock',name:'大きな時計',emoji:'🕰️',desc:'お留守番中の収益上限アップ',base:500,level:0,effect:l=>`放置上限 +${(l+1)*2}時間`,buy:l=>500*Math.pow(2.7,l)}
-];
-const areas=[{id:'pond',name:'きらきら池',emoji:'🏞️',cost:25000,desc:'あひるの生産 +25%'},{id:'forest',name:'ひみつの森',emoji:'🌲',cost:250000,desc:'森の仲間の生産 +25%'}];
-let coins=0,lifetime=0,taps=0,farmXP=0,last=Date.now(),lastDaily='',dailyStreak=0,claimed={};let questProgress={tap:0,earn:0,upgrade:0,animal:0};
-const fmt=n=>Math.floor(n).toLocaleString('ja-JP');const fmtRate=n=>Number(n.toFixed(1)).toLocaleString('ja-JP');const totalRate=()=>rate3();const globalMult=()=>1+upgrades.find(u=>u.id==='windmill').level*.1;let combo=0,lastTap=0;const comboMultiplier=n=>n>=100?1.5:n>=50?1.3:n>=25?1.2:n>=10?1.1:1;const currentCombo=()=>Date.now()-lastTap<3000?combo:0;const tapPower=(n=currentCombo()+1)=>Math.max(1,Math.floor((1+baseRate()*.05)*(1+upgrades[0].level*.05)*comboMultiplier(n)));function helpTap(animal=false){tick();let prev=currentCombo();combo=prev+1;lastTap=Date.now();let gain=tapPower(combo);addCoins(gain);if(!animal){taps++;questProgress.tap++}save(false);refresh();let el=document.createElement('span');el.className='floatcoin';el.textContent='+'+fmt(gain);document.querySelector('.scene').append(el);setTimeout(()=>el.remove(),750);if(comboMultiplier(combo)>comboMultiplier(prev)){sound('combo');toast(combo+' COMBO! ×'+comboMultiplier(combo))}}
-const cost=a=>Math.floor(a.base*Math.pow(1.48,a.level));function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}function modal(t,p){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=p;document.getElementById('modal').classList.add('show')}document.getElementById('modalClose').onclick=()=>document.getElementById('modal').classList.remove('show');
-function addCoins(n,jobReward=false){coins+=n;lifetime+=n;farmXP+=n;if(!jobReward)questProgress.earn+=n;checkLevel();}
-function checkLevel(){let lv=1+Math.floor(Math.sqrt(farmXP/500));document.getElementById('farmLv').textContent=lv}
-function unlocked(a){return a.unlock===0||lifetime>=a.unlock}
-
-function renderUpgrades(){let box=document.getElementById('upgradeList');box.innerHTML='';upgrades.forEach(u=>{let c=Math.floor(u.buy(u.level)),el=document.createElement('div');el.className='item';el.innerHTML=`<div class="pic">${u.emoji}</div><div class="info"><b>${u.name} Lv.${u.level}</b><small>${u.desc}<br>次の効果：${u.effect(u.level)}</small></div><button class="buy" ${coins<c?'disabled':''}>強化<br>🪙 ${fmt(c)}</button>`;el.querySelector('button').onclick=()=>{if(coins<c)return;coins-=c;u.level++;render();save(false);toast(`${u.name}を強化した！`)};box.appendChild(el)});let ab=document.getElementById('areaList');ab.innerHTML='';areas.forEach(ar=>{let open=!!claimed[ar.id],el=document.createElement('div');el.className='item';el.innerHTML=`<div class="pic">${ar.emoji}</div><div class="info"><b>${ar.name}</b><small>${ar.desc}</small></div><button class="buy" ${open||coins<ar.cost?'disabled':''}>${open?'解放済み':'🪙 '+fmt(ar.cost)}</button>`;el.querySelector('button').onclick=()=>{if(open||coins<ar.cost)return;coins-=ar.cost;claimed[ar.id]=true;render();save(false);modal('エリア解放！',`${ar.name}が牧場に仲間入り！新しい景色を楽しもう。`)};ab.appendChild(el)})}
-const quests=[{id:'tap',name:'牧場のお手伝い',desc:'お手伝いボタンを20回押そう',goal:20,reward:5,progress:()=>questProgress.tap},{id:'upgrade',name:'育成上手',desc:'動物を合計3回レベルアップ',goal:3,reward:15,progress:()=>questProgress.upgrade},{id:'earn',name:'コイン長者',desc:'このセーブ中にコインを累計1,000枚獲得',goal:1000,reward:30,progress:()=>questProgress.earn},{id:'animal',name:'みんな仲良し',desc:'動物を合計5レベル育てよう',goal:5,reward:30,progress:()=>questProgress.animal}];
-
-const achievements=[{name:'はじめてのお手伝い',desc:'タップを1回',check:()=>taps>=1,reward:50},{name:'牧場の新人',desc:'動物を合計10レベル',check:()=>Math.max(x.bestLevel||0,animals.reduce((s,a)=>s+a.level,0))>=10,reward:300},{name:'小さな資産家',desc:'累計10,000コイン獲得',check:()=>lifetime>=10000,reward:1000},{name:'牧場マスター',desc:'動物を5種類解放',check:()=>species.filter(unlocked).length>=5,reward:2500}];
-
-function renderOld(){document.getElementById('coins').textContent=compact35(coins);document.getElementById('rate').textContent=fmtRate(totalRate());document.getElementById('tapGain').textContent=fmt(tapPower());checkLevel();renderAnimals();renderUpgrades();renderQuests();renderAchievements()}
-
-
-document.getElementById('tap').onclick=()=>helpTap();document.querySelectorAll('.animal').forEach(el=>el.onclick=()=>helpTap(true));document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});document.getElementById('save').onclick=()=>save();document.getElementById('daily').onclick=()=>{let day=new Date().toLocaleDateString('sv-SE');if(lastDaily===day){toast('今日のプレゼントは受け取り済み！');return}let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString('sv-SE');dailyStreak=lastDaily===yesterday?dailyStreak+1:1;let bonus=100*dailyStreak;lastDaily=day;addCoins(bonus);save(false);render();modal('🎁 今日のプレゼント',`${dailyStreak}日連続ログイン！ ${fmt(bonus)}コインを受け取ったよ！`)};document.getElementById('reset').onclick=()=>{if(testMode)switchMode(true,true);else toast('通常データ保護中：テストプレイを利用してください')};
-
-const ENABLE_TEST_MODE=true, NORMAL_KEY='dotFarmSaveV3', TEST_KEY='dotFarmSaveV3Test', MODE_KEY='dotFarmPlayMode';let testMode=false;try{testMode=ENABLE_TEST_MODE&&localStorage.getItem(MODE_KEY)==='test'}catch(e){}let KEY=testMode?TEST_KEY:NORMAL_KEY;const $=id=>document.getElementById(id), fresh=()=>({version:3,release:"3.5",coins:0,lifetime:0,taps:0,farmXP:0,last:Date.now(),claimed:{},questProgress:{},animals:[],upgrades:[],extra:{}});
-const defaults=()=>({plots:[null,null,null],harvested:{},harvestCount:0,careCount:0,care:{},food:[0,0,0,0],farmMigrated:false,achievementMaterialMigrated:false,legacyAchievementRewards:{},feedStart:0,feedEnd:0,history:[],mat:{wood:0,seed:0,ore:0,gem:0,ice:0,relic:0},evo:{},xp:{},pets:{},jobs:{},egg:null,decor:{},rebirth:0,trips:0,event:'',sfx:true,bgm:false,volume:.35});let x=defaults(), blocked=false, stamp=Date.now(), selected='chicken', parentA='chicken',parentB='rabbit';
-const mats={wood:'木材',seed:'木の実',ore:'鉱石',gem:'きれいな石',ice:'貝殻',relic:'クリスタル'}, tiers=['通常','銀','金','レインボー'];
-const zones=[['木漏れ日の森',30,1,'wood','seed',100],['花いっぱいの草原',300,5,'ore','gem',3000],['きらめき湖',1800,12,'ice','gem',30000],['雪どけの丘',14400,25,'relic','ice',300000]];
- // original formulas retained
-function rawAnimalRate(a){return .5*a.level*a.rate*(1+[0,.02,.05,.1,.2][a.rarity||0])*(1+.5*(x.evo[a.id]||0))*((a.species||a.id)==='duck'&&claimed.pond?1.25:1)*((a.species||a.id)==='fox'&&claimed.forest?1.25:1)*globalMult()*(1+.25*x.rebirth+.03*Object.keys(x.decor).length+.05*Object.keys(x.pets).length)}
-function animalRate(a){return rawAnimalRate(a)*growth(a,Date.now())}
-function baseRate(){return animals.reduce((s,a)=>s+animalRate(a),0)}
-function rate3(){return baseRate()*(Date.now()<x.feedEnd?1.25:1)+animals.reduce((n,a)=>{let c=x.care[a.id];return n+(c&&Date.now()<c.end?animalRate(a)*c.bonus:0)},0)}
-// totalRate is a const; replace its definition at build time.
-function snapshot(){return {version:3,release:"3.5",playMode:testMode?'test':'normal',coins,lifetime,taps,farmXP,last:Date.now(),lastDaily,dailyStreak,claimed,questProgress,animals:animals.map(a=>({id:a.id,level:a.level,species:a.species,sex:a.sex,born:a.born,generation:a.generation,parents:a.parents,color:a.color,pattern:a.pattern,rarity:a.rarity,favorite:a.favorite,cooldown:a.cooldown,acquired:a.acquired})),upgrades:upgrades.map(a=>({id:a.id,level:a.level})),extra:x}}
-let BACK=KEY+'Backup';let lastGood=null,saveError=false;
-window.addEventListener('storage',e=>{
- if(e.key===KEY&&e.newValue!==lastGood&&localStorage.getItem(KEY)!==lastGood){
-   blocked=true;$('status').textContent='別の画面で更新されました。再起動してください';
-   modal('保存を一時停止しました','別の画面の進行を保護しています。ほかの牧場画面を閉じて、再起動してください。');
- }
-});
-function save(show=true){if(blocked){if(show)toast('保存停止中：JSONで復旧してください');return false}try{tick();let raw=JSON.stringify(snapshot());validate(JSON.parse(raw));if(lastGood&&lastGood!==raw){try{localStorage.setItem(BACK,lastGood)}catch(e){console.warn('Backup write failed',e)}}localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('readback');lastGood=raw;saveError=false;$('status').textContent='Ver.3.5 保存済み '+new Date().toLocaleTimeString('ja-JP');if(show)toast('セーブしたよ！');return true}catch(e){$('status').textContent='保存失敗：書き出しでバックアップしてください';if(!saveError||show)toast('保存できません！ JSONを書き出してください');saveError=true;return false}}
-function validate(d){
-let ext=d?.extra||{};
-if(Object.keys(ext.archive||{}).some(id=>!/^[-a-zA-Z0-9_]+$/.test(id)||Object.prototype.hasOwnProperty.call(Object.prototype,id)))throw Error('archive id');
-if(d?.animals?.some(a=>Object.prototype.hasOwnProperty.call(Object.prototype,a.id)||a.species&&(!Number.isInteger(a.generation)||a.generation<1||!Array.isArray(a.parents)||![0,2].includes(a.parents.length)||a.parents.some(v=>typeof v!=='string')||!Number.isFinite(a.cooldown??0))))throw Error('family');
-if(ext.specialFood!=null&&(!Number.isSafeInteger(ext.specialFood)||ext.specialFood<0))throw Error('special');
-if(ext.breeding&&(!Number.isInteger(ext.breeding.child?.generation)||ext.breeding.child.generation<2||JSON.stringify(ext.breeding.child.parents)!==JSON.stringify(ext.breeding.parents)))throw Error('unborn');
-if(Object.values(ext.archive||{}).some(a=>!a||!species.some(sp=>sp.id===a.species)||typeof a.name!=='string'))throw Error('archive');
-if(d?.animals?.some(a=>typeof a.id!=='string'||! /^[a-zA-Z0-9_-]+$/.test(a.id)))throw Error('individual id');if(d?.animals?.some(a=>!species.some(sp=>sp.id===(a.species||a.id)))||new Set(d?.animals?.map(a=>a.id)).size!==d?.animals?.length)throw Error('individual');if(d?.animals?.some(a=>a.species&&(!['','M','F'].includes(a.sex??'')||!Number.isInteger(a.color??0)||(a.color??0)<0||(a.color??0)>4||!Number.isInteger(a.pattern??0)||(a.pattern??0)<0||(a.pattern??0)>3||!Number.isInteger(a.rarity??0)||(a.rarity??0)<0||(a.rarity??0)>4||!Array.isArray(a.parents??[])||!Number.isFinite(a.born??0))))throw Error('individual fields');if(d?.extra?.breeding){let b=d.extra.breeding;if(!Number.isFinite(b.end)||!Array.isArray(b.parents)||b.parents.length!==2||b.parents[0]===b.parents[1]||!b.parents.every(id=>d.animals.some(a=>a.id===id&&a.species===b.species))||!b.child||!['M','F'].includes(b.child.sex)||!Number.isInteger(b.child.color)||b.child.color<0||b.child.color>4||!Number.isInteger(b.child.pattern)||b.child.pattern<0||b.child.pattern>3||!Number.isInteger(b.child.rarity)||b.child.rarity<0||b.child.rarity>4)throw Error('breeding')}if(!d||![2,3].includes(d.version)||!Array.isArray(d.animals)||!Array.isArray(d.upgrades)||!Number.isFinite(d.coins)||d.coins<0)throw Error('invalid save');for(const a of [...d.animals,...d.upgrades])if(!Number.isInteger(a.level)||a.level<0||a.level>1000)throw Error('level');for(const k of ['lifetime','taps','farmXP','last','dailyStreak'])if(d[k]!=null&&(!Number.isFinite(d[k])||d[k]<0))throw Error(k);if(d.extra){const e=d.extra;for(const k of ['mat','evo','xp','pets','decor'])if(e[k]!=null&&(typeof e[k]!=='object'||Array.isArray(e[k])))throw Error(k);for(const n of Object.values(e.mat||{}))if(!Number.isFinite(n)||n<0)throw Error('material');if(e.job&&(!zones[e.job.z]||!d.animals.some(a=>a.id===e.job.id)||!Number.isFinite(e.job.end)))throw Error('job');if(e.jobs!=null){if(typeof e.jobs!=='object'||Array.isArray(e.jobs))throw Error('jobs');let ids=new Set();for(const [k,j] of Object.entries(e.jobs)){if(!j||String(j.z)!==k||!zones[j.z]||!d.animals.some(a=>a.id===j.id)||ids.has(j.id)||!Number.isFinite(j.end)||!Number.isFinite(j.qty)||j.qty<1)throw Error('jobs');ids.add(j.id)}}if(e.plots!=null&&(!Array.isArray(e.plots)||e.plots.length<3||e.plots.length>12||e.plots.some(v=>v!==null&&(!v||!Number.isInteger(v.crop)||v.crop<0||v.crop>5||!Number.isFinite(v.end)))))throw Error('plots');if(e.history!=null&&(!Array.isArray(e.history)||e.history.some(v=>!v||typeof v.text!=='string'||!Number.isFinite(v.at))))throw Error('history');if(e.harvested!=null&&(typeof e.harvested!=='object'||Object.values(e.harvested).some(v=>!Number.isInteger(v)||v<0)))throw Error('harvested');for(let k of ['feedStart','feedEnd','harvestCount'])if(e[k]!=null&&(!Number.isFinite(e[k])||e[k]<0))throw Error(k);if(e.food!=null&&(!Array.isArray(e.food)||e.food.length!==4||e.food.some(n=>!Number.isInteger(n)||n<0||!Number.isSafeInteger(n))))throw Error("food");if(e.care!=null&&(typeof e.care!=="object"||Array.isArray(e.care)||Object.entries(e.care).some(([id,c])=>!d.animals.some(a=>a.id===id)&&!species.some(a=>a.id===id)&&!e.archive?.[id]||!c||typeof c.name!=="string"||[c.full,c.aff].some(n=>!Number.isFinite(n)||n<0||n>100)||[c.at,c.start,c.end,c.strokes].some(n=>!Number.isFinite(n)||n<0)||![0,.1,.2,.3].includes(c.bonus))))throw Error("care");if(e.legacyAchievementRewards!=null&&(typeof e.legacyAchievementRewards!=='object'||Array.isArray(e.legacyAchievementRewards)||Object.entries(e.legacyAchievementRewards).some(([k,v])=>!/^a_(0|1|2|3|trip)(_[1-9][0-9]*)?$/.test(k)||!Number.isFinite(v)||v<1)))throw Error('legacy rewards');if(e.egg&&!Number.isFinite(e.egg.end))throw Error('egg')}return d}
-function apply(d){validate(d);chosen35.clear();walkers.clear();shop35=false;for(let k in filters35)filters35[k]=k==='food'?'0':'';coins=d.coins;lifetime=d.lifetime??coins;taps=d.taps??0;farmXP=d.farmXP??lifetime;lastDaily=d.lastDaily||'';dailyStreak=d.dailyStreak||0;claimed=d.claimed||{};questProgress=Object.assign({tap:0,earn:0,upgrade:0,animal:0},d.questProgress);animals.splice(0,animals.length,...d.animals.filter(a=>a.level>0).map(a=>makeIndividual(a.species||a.id,a.species?a:{id:a.id,level:a.level})));for(const a of upgrades)a.level=0;for(const [list,src] of [[upgrades,d.upgrades]])for(const a of list)a.level=src.find(b=>b.id===a.id)?.level||0;x=Object.assign(defaults(),d.extra||{});x.mat=Object.assign(defaults().mat,x.mat);if(x.job&&!x.jobs[x.job.z])x.jobs[x.job.z]=x.job;delete x.job;stamp=d.last||Date.now();migrateFarm(d);migrateAchievementRewards(d);for(let a of animals)if(a.level){care(a);remember(a)}tick();}
-function load(){try{let raw=localStorage.getItem(KEY),backup=localStorage.getItem(BACK),old=testMode?null:localStorage.getItem('dotFarmSave');let found=false;for(let [key,value] of [[KEY,raw],[BACK,backup],['dotFarmSave',old]]){if(!value)continue;if(key==='dotFarmSave'&&(raw||backup))continue;try{let d=validate(JSON.parse(value));if(d.playMode&&d.playMode!==(testMode?'test':'normal'))throw Error('mode');
-if(d.release!=='3.5'&&!localStorage.getItem(KEY+'Before35')){
- try{localStorage.setItem(KEY+'Before35',value)}catch(e){console.warn('移行前コピー失敗',e)}
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#285843"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.6</title><style>:root{--ink:#283e33;--green:#285843;--leaf:#87ac65;--paper:#fbf7e8;--linen:#eee7d4;--line:#c7c7aa;--peach:#eac77f;--shadow:#b8b6a0;--white:#fffdf6;--muted:#687868;font-family:ui-rounded,'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:var(--linen);font-size:15px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;padding-top:env(safe-area-inset-top);padding-bottom:calc(100px + env(safe-area-inset-bottom));overscroll-behavior:none}button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-weight:700;line-height:1.3}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.43;cursor:default}button:focus-visible{outline:3px solid #d79a3b;outline-offset:2px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:.025em}h3{font-size:15px}small,.subtext{font-size:12px;color:var(--muted);line-height:1.5}p{line-height:1.65}b,strong{font-variant-numeric:tabular-nums}.app{max-width:640px;margin:auto;padding:0 16px}#testBanner{background:#ffe4a4;color:#5d4b2b;padding:8px;text-align:center;font-size:12px;font-weight:800}header{display:flex;justify-content:space-between;align-items:center;padding:19px 0 15px}.brand{display:flex;align-items:center;gap:11px}.logo{display:grid;place-items:center;width:43px;height:43px;background:var(--green);color:#fbe9b2;border-radius:12px;font-size:29px;box-shadow:0 3px 0 #b0ba9c}h1{font-size:24px;letter-spacing:.07em;line-height:1.12}.brand small{font-size:10px}.version{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}.statusbar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);gap:0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px 4px;box-shadow:0 3px 0 #d7d0b7;margin-bottom:19px}.statusbar>div{padding:0 9px;min-width:0;display:flex;flex-direction:column;justify-content:center}.statusbar>div+div{border-left:1px solid #dedccc}.statusbar .balance{flex-direction:row;justify-content:flex-start;align-items:center;gap:7px}.statusbar small{display:block;font-size:10px}.statusbar strong{display:block;font-size:clamp(13px,4vw,22px);letter-spacing:-.035em;overflow-wrap:anywhere;line-height:1.32}.coinmark{color:#c99c36;font-size:24px;text-shadow:1px 1px #896525}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.quiet{background:transparent;color:var(--green);padding:7px 11px}.primary{color:white;background:var(--green);border:1px solid var(--green);box-shadow:0 2px 0 #1a4332}.scene{position:relative;background:#aecb84;overflow:hidden;border:3px solid #3e6547;border-radius:15px;box-shadow:0 4px 0 #aeb99b;aspect-ratio:720/636}.scene canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:manipulation}.sceneLabel{position:absolute;top:9px;left:10px;pointer-events:none;border-radius:7px;background:#fff8e5db;padding:4px 8px;font-size:11px;font-weight:700;color:#355741}.scene.full{position:fixed;inset:0;z-index:20;display:grid;place-items:center;border:0;border-radius:0;background:#172c25;aspect-ratio:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.scene.full canvas{width:min(100vw,calc(100dvh * 720 / 636));height:auto;max-height:100%;object-fit:contain}.scene.full #closeView{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));background:var(--paper)}.help{display:flex;justify-content:space-between;align-items:center;background:#f0d28c;border-color:#bf9a53;box-shadow:0 3px 0 #c0a46c;width:100%;margin-top:15px;min-height:54px;padding:13px 15px;color:#59452e;font-size:16px}.tapline{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:11px;margin:9px 0 16px}.float{pointer-events:none;position:absolute;top:43%;left:45%;color:#fff9ce;font-size:24px;font-weight:900;text-shadow:2px 2px #3b5937;opacity:0}.float.pop{animation:float .6s ease-out}@keyframes float{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:13px;box-shadow:0 2px 0 #d9d3bd}.card p{color:var(--muted);font-size:12px;margin-top:5px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.wrap{flex-wrap:wrap}.progress{height:8px;background:#e8e5d3;border-radius:99px;margin:10px 0;overflow:hidden}.progress>span{height:100%;display:block;border-radius:99px;background:#72a66c}.rowbuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rowbuttons button{flex:1;white-space:normal;min-width:90px;font-size:13px}.portrait{display:grid;place-items:center;background:#f1efd9;border:1px solid #e1ddc1;border-radius:12px;width:76px;height:76px;flex:none;overflow:hidden}.portrait img{image-rendering:pixelated;object-fit:contain}.petrow{display:flex;gap:12px;align-items:center}.petrow .desc{min-width:0;flex:1}.petrow h3{font-size:17px;overflow-wrap:anywhere}.traits{font-size:11px;color:var(--muted);line-height:1.5}.badge{display:inline-block;background:#e6edd6;border-radius:6px;color:#52724d;font-size:10px;padding:2px 6px;font-weight:800}.list{display:grid;gap:9px}.list .card{margin:0}.animalgroup{margin:14px 0 18px}.groupTitle{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}.groupTitle small{font-size:12px}.selectrow{display:flex;gap:8px;margin:10px 0 12px}select,input[type=text]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:8px}.selection{display:flex;align-items:center;gap:6px;font-size:12px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}.smallcheck{width:44px;height:44px;display:grid;place-items:center}.catalog{display:grid;gap:12px}.bookheader{display:flex;align-items:center;justify-content:space-between;gap:10px}.bookheader h3{font-size:18px}.notecount{background:var(--green);color:#fff;padding:6px 10px;border-radius:9px;font-size:13px;font-weight:800;white-space:nowrap}.bookrow{margin-top:13px}.bookrow>h3{font-size:12px;margin-bottom:7px;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tile{min-width:0;padding:4px 1px 6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border-radius:8px;font-size:9px;line-height:1.2;overflow-wrap:anywhere;font-weight:700;min-height:70px;border-color:#d9d9bb;background:#f5f4e7}.tile img{image-rendering:pixelated;object-fit:contain}.tile.missing{background:#eae8db;color:#777c6e;border-style:dashed}.tile.missing img{filter:brightness(0) opacity(.24)}.tile span{max-width:100%;text-align:center}.sheet .portrait{width:112px;height:112px}.sheet .petrow{align-items:flex-start}.parents{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.parent{background:#f3f2e4;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px;min-width:0}.parent .portrait{margin:auto auto 7px}.parent select{font-size:12px}.previewline{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.bigportrait{display:grid;place-items:center;height:150px;background:#e6edcf;border-radius:14px;margin:10px 0}.bigportrait img{image-rendering:pixelated;object-fit:contain}.newtraits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.newtraits span{background:#f8e1a6;border-radius:8px;padding:6px;font-size:12px}.missionrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e3dfcf}.missionrow:first-of-type{border-top:0}.missionrow button{font-size:12px}.warning{padding:11px;background:#fff0d0;border:1px solid #e2c28c;border-radius:10px;font-size:12px;line-height:1.5;margin-bottom:10px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fdfaf0f7;box-shadow:0 -2px 12px #3e523820;border-top:1px solid #c6cbb4;padding:7px max(9px,calc((100vw - 620px)/2)) calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(9px)}#tabs button{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;color:#738072;min-height:54px;padding:5px 1px}#tabs button.selected{background:#e2ebd1;color:#285843}.navicon{font-size:25px;font-weight:900;line-height:1}#tabs i{position:absolute;right:10%;top:2px;background:#be604e;color:#fff;border-radius:12px;font-size:10px;font-style:normal;padding:3px 6px}.shade{position:fixed;inset:0;z-index:30;background:#23352ab0;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--paper);max-width:620px;width:100%;border-radius:19px 19px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 -5px 20px #16251e55}.sheet .sectionhead{position:sticky;top:-18px;background:var(--paper);padding:5px 0;z-index:2}#toast{pointer-events:none;position:fixed;z-index:45;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));max-width:90vw;transform:translate(-50%,12px);opacity:0;transition:opacity .16s,transform .16s;background:#294a38;color:white;border-radius:10px;padding:10px 15px;white-space:normal;text-align:center;font-weight:700;font-size:13px;box-shadow:0 2px 8px #23352a55}#toast.show{opacity:1;transform:translate(-50%,0)}.saveInfo{font-size:12px;color:var(--muted);margin:6px 0}.setting{display:flex;align-items:center;justify-content:space-between;min-height:48px}.setting input[type=range]{width:50%}@media(min-width:550px){.scene{max-height:540px}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style></head>
+<body><div id="testBanner" hidden>テスト牧場　通常プレイとは別保存</div>
+<div class="app"><header><div class="brand"><span class="logo">✿</span><div><h1>ドット牧場</h1><small>動物たちと、のんびり暮らそう。</small></div></div><span class="version">Ver.3.6</span></header>
+<div class="statusbar"><div class="balance"><span class="coinmark">●</span><div><small>コイン</small><strong id="coins">0</strong></div></div><div><small>毎秒</small><strong id="rate">0</strong></div><div><small>牧場 Lv.</small><strong id="farmLevel">1</strong></div></div>
+<main id="main">
+<section id="farm" class="page"><div class="sectionhead"><div><h2>わたしの牧場</h2><span id="farmCount" class="subtext"></span></div><button data-act="view" class="quiet">鑑賞 ⛶</button></div>
+<div id="sceneWrap" class="scene"><canvas id="field" width="720" height="636" aria-label="動物たちが散歩する牧場"></canvas><div class="sceneLabel" id="timeLabel">牧場</div><button id="closeView" class="quiet" data-act="view" hidden>✕ 閉じる</button><div id="float" class="float" aria-live="off"></div></div>
+<button id="tap" class="help" data-act="tap"><span>✦　牧場のお手伝い</span><b id="tapGain">+1 G</b></button><div class="tapline"><span id="combo">コンボ 0</span><span>動物をタップしてもお手伝い♪</span></div><div id="farmContent"></div>
+</section>
+<section id="animals" class="page" hidden><div class="sectionhead"><div><h2>どうぶつ</h2><span id="animalCount" class="subtext"></span></div><button data-act="shop" class="primary">＋ お迎え</button></div><div id="animalContent"></div></section>
+<section id="book" class="page" hidden><div class="sectionhead"><div><h2>どうぶつ図鑑</h2><span class="subtext">色・柄・形・大きさを集めよう</span></div><span class="notecount" id="bookCount">0 / 136</span></div><div id="bookContent"></div></section>
+<section id="other" class="page" hidden><h2>その他</h2><div id="otherContent"></div></section>
+</main></div>
+<nav id="tabs" aria-label="メインメニュー"><button data-act="tab:farm" data-tab="farm" class="selected"><span class="navicon">⌂</span>牧場</button><button data-act="tab:animals" data-tab="animals"><span class="navicon">♡</span>どうぶつ<i id="birthBadge" hidden>1</i></button><button data-act="tab:book" data-tab="book"><span class="navicon">▤</span>図鑑</button><button data-act="tab:other" data-tab="other"><span class="navicon">☷</span>その他<i id="missionBadge" hidden>0</i></button></nav>
+<div id="modal" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sectionhead"><h2 id="modalTitle"></h2><button class="quiet" data-act="close" aria-label="閉じる">✕</button></div><div id="modalBody"></div></div></div><div id="toast" role="status" aria-live="polite"></div><input id="file" type="file" accept=".json,application/json" hidden>
+<script>'use strict';
+const VERSION='3.6', TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
+const SPEC=[
+ ['chicken','にわとり',10,1,0,10,['白','茶','黒','クリーム','金'],['ふつう','巨大トサカ','ふわふわ羽毛','豪華な尾羽']],
+ ['rabbit','うさぎ',60,2,0,15,['白','茶','灰','黒','ピンク'],['ふつう','長い耳','垂れ耳','まんまる体型']],
+ ['cow','うし',250,5,0,60,['白','茶','黒','クリーム','金'],['ふつう','大きな角','もふもふ前髪','大きな耳']],
+ ['sheep','ひつじ',900,12,0,30,['白','灰','茶','黒','ピンク'],['ふつう','超もふもふ','巻き角','アフロ']],
+ ['pig','ぶた',3000,30,0,45,['ピンク','白','茶','黒','金'],['ふつう','大きな鼻','垂れ耳','ぽっちゃり']],
+ ['duck','あひる',12000,75,10000,20,['黄','白','茶','黒','青'],['ふつう','大きなくちばし','頭の飾り羽','カールした尾羽']],
+ ['horse','うま',60000,180,60000,120,['茶','黒','白','灰','金'],['ふつう','長いたてがみ','ふわふわ足毛','立派なしっぽ']],
+ ['fox','きつね',300000,450,300000,90,['赤茶','白','黒','灰','金'],['ふつう','巨大なしっぽ','大きな耳','ふわふわ胸毛']]
+].map(([id,name,base,rate,unlock,minutes,colors,shapes])=>({id,name,base,rate,unlock,minutes,colors,shapes}));
+const TYPES=Object.fromEntries(SPEC.map(s=>[s.id,s])), DIMS=['color','pattern','shape','size'], LIMITS=[5,4,4,4], PATTERNS=['単色','まだら','部分色','しま'], SIZE_NAMES=['ちび','ふつう','おおきい','でっかい'], SCALE=[.75,1,1.25,1.5], SIZE_ODDS=[.10,.75,.12,.03];
+const fmt=n=>Math.floor(n).toLocaleString('ja-JP'), money=n=>fmt(n)+' G', pick=a=>a[Math.floor(Math.random()*a.length)], clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
+const dateKey=(t=Date.now())=>new Date(t).toLocaleDateString('sv-SE'), clone=o=>JSON.parse(JSON.stringify(o)), own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), idOK=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(id)&&!own(Object.prototype,id), rawNum=(n)=>Number.isFinite(n)&&n>=0;
+const label=(k,d,i)=>({color:TYPES[k].colors,pattern:PATTERNS,shape:TYPES[k].shapes,size:SIZE_NAMES})[d][i];
+function traits(a){return DIMS.map(d=>label(a.species,d,a[d])).join('・')}
+let idCounter=0;function newId(){return 'a'+(++idCounter).toString(36)+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,13)}
+function animal(k,o={}){return {...o,id:o.id||newId(),species:k,name:typeof o.name==='string'&&o.name.trim()?o.name:TYPES[k].name,level:o.level||1,born:o.born||0,acquired:o.acquired||Date.now(),parents:o.parents||[],generation:o.generation||1,color:o.color??0,pattern:o.pattern??0,shape:o.shape??0,size:o.size??1,aff:o.aff??0,favorite:!!o.favorite,petDay:o.petDay||'',pets:o.pets||0}}
+function fresh(mode='normal',now=Date.now()){return {version:3,release:VERSION,playMode:mode,coins:0,lifetime:0,farmXP:0,taps:0,last:now,lastDaily:'',dailyStreak:0,animals:[],archive:{},book:{},miss:{},breeding:null,births:[],away:{},careCount:0,missionClaims:{},settings:{sfx:true,bgm:false,volume:.35},legacy:null}}
+function stage(a,t=Date.now()){return !a.born||t>=a.born+ADULT?1:t>=a.born+BABY?.5:0}
+function life(a,t=Date.now()){return stage(a,t)===1?'成体':stage(a,t)===.5?'子ども':'赤ちゃん'}
+function level(s){return 1+Math.floor(Math.sqrt(s.farmXP/500))}
+function capacity(s){let l=level(s);return l>=100?60:l>=75?50:l>=50?40:l>=30?32:l>=20?24:l>=10?16:l>=5?12:8}
+function key(k,d,i){return k+':'+d+':'+i}
+function remember(s,a){let news=[];for(let d of DIMS){let k=key(a.species,d,a[d]);if(!s.book[k]){s.book[k]=true;news.push(d)}}return news}
+function discoveries(s,k){return DIMS.reduce((n,d,i)=>n+Array.from({length:LIMITS[i]},(_,j)=>Number(!!s.book[key(k,d,j)])).reduce((a,b)=>a+b,0),0)}
+function bookCount(s){return SPEC.reduce((n,k)=>n+discoveries(s,k.id),0)}
+function missing(s,k){return DIMS.flatMap((d,i)=>Array.from({length:LIMITS[i]},(_,j)=>({d,i:j})).filter(v=>!s.book[key(k,d,v.i)]))}
+function inherit(a,b,n,prob){const r=Math.random();return r<prob?a:r<prob*2?b:pick(Array.from({length:n},(_,i)=>i).filter(i=>i!==a&&i!==b))}
+function rollSize(r=Math.random()){return r<.10?0:r<.85?1:r<.97?2:3}
+function childTraits(s,a,b){let k=a.species,child=animal(k,{parents:[a.id,b.id],generation:Math.max(a.generation,b.generation)+1,color:inherit(a.color,b.color,5,.4),pattern:inherit(a.pattern,b.pattern,4,.4),shape:inherit(a.shape,b.shape,4,.35),size:rollSize()});let absent=missing(s,k),guarantee=(s.miss[k]||0)>=3&&absent.length>0;
+ if(guarantee&&!DIMS.some(d=>!s.book[key(k,d,child[d])])){let v=pick(absent);child[v.d]=v.i}return child}
+function related(a,b){return a.parents.includes(b.id)||b.parents.includes(a.id)||a.parents.some(id=>b.parents.includes(id))}
+function away(s,a,t=Date.now()){return !!s.away[a.id]&&s.away[a.id].end>t}
+function busy(s,a,t=Date.now()){return !!s.breeding?.parents.includes(a.id)||away(s,a,t)}
+function partners(s,a,t=Date.now()){return s.animals.filter(b=>a&&a.id!==b.id&&a.species===b.species&&stage(a,t)===1&&stage(b,t)===1&&!busy(s,a,t)&&!busy(s,b,t)&&!related(a,b))}
+function purchasePrice(s,k){return Math.floor(TYPES[k].base*1.5**s.animals.filter(a=>a.species===k).length)}
+function levelPrice(a){return Math.floor(TYPES[a.species].base*1.48**a.level)}
+function room(s){return s.animals.length+Number(!!s.breeding)<capacity(s)}
+function unlocked(s,k){return s.lifetime>=TYPES[k].unlock||s.animals.some(a=>a.species===k)||discoveries(s,k)>0}
+function rate(a,t){return TYPES[a.species].rate*.5*a.level*stage(a,t)}
+function totalRate(s,t=Date.now()){return s.animals.reduce((n,a)=>n+rate(a,t),0)}
+function earn(s,n){if(!Number.isFinite(n)||n<=0)return;s.coins+=n;s.lifetime+=n;s.farmXP+=n}
+function birth(s){let b=s.breeding;if(!b)return;const a=animal(b.species,{...b.child,born:b.end,acquired:b.end});if(b.guarantee&&missing(s,a.species).length&&DIMS.every(d=>s.book[key(a.species,d,a[d])])){let v=pick(missing(s,a.species));a[v.d]=v.i}if(!s.animals.some(v=>v.id===a.id)){s.animals.push(a);let news=remember(s,a);s.miss[a.species]=news.length||!missing(s,a.species).length?0:Math.min(3,(s.miss[a.species]||0)+1);s.births.push({id:a.id,news,time:b.end})}s.breeding=null}
+function income(s,start,end,calc=rate,extraCuts=[]){let n=0;for(let a of s.animals){let cuts=[start,end,...[a.born,a.born+BABY,a.born+ADULT,...extraCuts].filter(t=>t>start&&t<end)].sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++)n+=calc(a,(cuts[i]+cuts[i-1])/2)*(cuts[i]-cuts[i-1])/1000}return n}
+function tick(s,now=Date.now()){let start=Math.max(Math.min(s.last||now,now),now-8*HOUR);let before=s.breeding?.end;if(before!=null&&before<=start)birth(s);
+ if(s.breeding&&s.breeding.end<=now){let mid=Math.max(start,s.breeding.end);earn(s,income(s,start,mid));birth(s);earn(s,income(s,mid,now))}else earn(s,income(s,start,now));
+ s.last=Math.max(s.last||0,now);for(let j of Object.values(s.away))if(j.end<=now)j.returned=true}
+function buy(s,k){if(!TYPES[k]||!room(s)||!unlocked(s,k))return false;let p=purchasePrice(s,k);if(s.coins<p)return false;let a=animal(k);s.coins-=p;s.animals.push(a);remember(s,a);return a}
+function startBreed(s,a,b,t=Date.now()){if(s.breeding||!room(s)||!partners(s,a,t).includes(b))return false;let k=a.species,p=TYPES[k].base;if(s.coins<p)return false;s.coins-=p;s.breeding={species:k,parents:[a.id,b.id],child:childTraits(s,a,b),guarantee:(s.miss[k]||0)>=3&&missing(s,k).length>0,end:t+TYPES[k].minutes*60000};return true}
+function comboMult(n){return n>=100?1.5:n>=50?1.3:n>=25?1.2:n>=10?1.1:1}
+function tapGain(s,n){return Math.max(1,Math.floor((1+totalRate(s)*.05)*comboMult(n)))}
+const FOOD_PRICE=10;
+function careFor(s,a,kind,t=Date.now()){if(!s.animals.includes(a)||away(s,a,t)||a.aff>=100)return false;let day=dateKey(t);if(kind==='pet'){if(a.petDay!==day){a.petDay=day;a.pets=0}if(a.pets>=3)return false;a.pets++;a.aff=Math.min(100,a.aff+2)}else if(kind==='feed'){if(s.coins<FOOD_PRICE)return false;s.coins-=FOOD_PRICE;a.aff=Math.min(100,a.aff+10)}else return false;s.careCount++;return true}
+function adopt(s,a){if(a.favorite||busy(s,a)||!s.animals.includes(a))return false;s.archive[a.id]=clone(a);s.animals=s.animals.filter(v=>v!==a);s.births=s.births.filter(v=>v.id!==a.id);return true}
+const MISSIONS=[['care5','お世話を5回',5,10,s=>s.careCount],['care20','お世話を20回',20,20,s=>s.careCount],['care50','お世話を50回',50,30,s=>s.careCount],...[[8,10],[17,15],[40,25],[80,40],[136,60]].map(([n,g])=>['book'+n,'図鑑を'+n+'種類の特徴で埋めよう',n,g,s=>bookCount(s)])];
+function ready(s){return MISSIONS.filter(([id,,goal,,metric])=>!s.missionClaims[id]&&metric(s)>=goal)}
+function claim(s,id){let m=ready(s).find(v=>v[0]===id);if(!m)return false;s.missionClaims[id]=true;earn(s,m[3]);return true}
+function validate(s){
+ if(!s||s.version!==3||s.release!==VERSION||!['normal','test'].includes(s.playMode)||!['coins','lifetime','farmXP','last','taps','careCount','dailyStreak'].every(k=>rawNum(s[k]))||!Array.isArray(s.animals)||s.animals.length>1000)throw Error('セーブの基本構造');
+ for(let k of ['book','miss','archive','away','missionClaims','settings'])if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))throw Error(k);
+ function av(a){if(!a||!idOK(a.id)||!own(TYPES,a.species)||typeof a.name!=='string'||a.name.length>300||!Number.isInteger(a.level)||a.level<1||a.level>1000||!rawNum(a.born)||!rawNum(a.acquired)||!rawNum(a.aff)||a.aff>100||!Number.isInteger(a.generation)||a.generation<1||!Array.isArray(a.parents)||![0,2].includes(a.parents.length)||a.parents.some(p=>!idOK(p)||p===a.id)||new Set(a.parents).size!==a.parents.length||!DIMS.every((d,i)=>Number.isInteger(a[d])&&a[d]>=0&&a[d]<LIMITS[i])||!Number.isInteger(a.pets)||a.pets<0||a.pets>3||typeof a.petDay!=='string')throw Error('個体データ');}
+ let ids=new Set();for(let a of s.animals){av(a);if(ids.has(a.id))throw Error('duplicate');ids.add(a.id)}for(let [id,a] of Object.entries(s.archive)){av(a);if(id!==a.id||ids.has(id))throw Error('archive');ids.add(id)}
+ if(s.breeding){let b=s.breeding;av(b.child);if(!rawNum(b.end)||b.child.species!==b.species||JSON.stringify(b.parents)!==JSON.stringify(b.child.parents)||b.parents.length!==2||!b.parents.every(id=>s.animals.some(a=>a.id===id&&a.species===b.species))||ids.has(b.child.id))throw Error('交配データ')}
+ if(!Array.isArray(s.births)||s.births.some(b=>!b||!s.animals.some(a=>a.id===b.id)||!Array.isArray(b.news)||!b.news.every(d=>DIMS.includes(d))))throw Error('誕生記録');
+ for(let [id,j] of Object.entries(s.away))if(!s.animals.some(a=>a.id===id)&&!s.archive[id]||!rawNum(j?.end))throw Error('旧おでかけ');
+ for(let [k,v] of Object.entries(s.miss))if(!own(TYPES,k)||!Number.isInteger(v)||v<0||v>3)throw Error('miss');
+ if(!rawNum(s.settings.volume)||s.settings.volume>1)throw Error('volume');return s
 }
-apply(d);lastGood=value;found=true;if(key!==KEY)toast('バックアップから復旧しました');break}catch(e){console.warn('Invalid save',key,e)}}if(!found&&(raw||backup||old))throw Error('no valid save');if(!found)apply(fresh());save(false)}catch(e){blocked=true;$('status').textContent='保存領域またはデータの読み込み失敗：上書き停止中';toast('保存データを確認してください')}}
-function tick(){let now=Date.now(),start=Math.max(stamp,now-3600000*(8+upgrades[2].level*2));stamp=now;finishBirth(now);let income=0;for(let a of animals){let c=x.care[a.id],cuts=[start,now,a.born,a.born+900000,a.born+7200000,x.feedStart,x.feedEnd,c?.start,c?.end].filter(v=>Number.isFinite(v)&&v>=start&&v<=now).sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++){let t=(cuts[i]+cuts[i-1])/2;income+=rawAnimalRate(a)*growth(a,t)*(1+(t>=x.feedStart&&t<x.feedEnd?.25:0)+(c&&t>=c.start&&t<c.end?c.bonus:0))*(cuts[i]-cuts[i-1])/1000}}if(income>0)addCoins(income)}
-function btn(label,action,disabled=false){return `<button class="buy" data-act="${action}" ${disabled?'disabled':''}>${label}</button>`}function card(title,desc,button=''){return `<div class="quest"><b>${title}</b><div class="qdesc" style="font-size:12px">${desc}</div>${button}</div>`}function options(value){if(!owned(value))value=animals[0]?.id;return animals.filter(a=>a.level>0).map(a=>`<option value="${a.id}" ${a.id===value?'selected':''}>${tag(a)} ${a.sex==='M'?'♂':a.sex==='F'?'♀':'?'} Lv.${a.level}</option>`).join('')}
-function inventory(){return Object.entries(mats).map(([k,v])=>`${v} ${fmt(x.mat[k])}`).join(' / ')}function owned(id){return animals.find(a=>a.id===id&&a.level>0)}function remaining(end){return Math.max(0,Math.ceil((end-Date.now())/1000))}function clockText(end){let t=remaining(end);return `${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
-function oldExtraRender(){if(!owned(selected))selected=animals.find(a=>a.level>0)?.id||'chicken';renderAdventure();let season=seasonName();$('worldContent').innerHTML=card('季節イベント：'+season,'毎日、木の実と木材を3個ずつ獲得',btn('イベント報酬','event',x.event===day()))+['柵','花','池','小屋'].map((d,i)=>card(d,'木材 '+(i+1)*5+' / 全生産+3%',btn(x.decor[d]?'設置済':'設置','decor:'+i,!!x.decor[d]||x.mat.wood<(i+1)*5))).join('')+card('転生 '+x.rebirth+'回','累計1億コイン・おでかけ20回で解放。コイン・動物Lv・施設・素材・進化・XP・仕事・実績をリセット。全員Lv.1で残り、枠超過中は新規購入・交配を停止。図鑑・装飾・ログイン・季節報酬・音設定を保持。永久生産+25%/回。',btn('転生','rebirth',lifetime<1e8||x.trips<20||Object.keys(x.jobs).length>0||!!x.egg||!!x.breeding))}
-function day(){return new Date().toLocaleDateString('sv-SE')}function seasonName(){let m=new Date().getMonth()+1;return m>=3&&m<=5?'桜':m<=8&&m>=6?'花火':m>=9&&m<=11?'収穫祭':'クリスマス'}
-function action(cmd){tick();if(handle35(cmd))return;if(cmd==='nameBaby'){$('modal').classList.remove('show');let a=owned(x.naming);if(a){careId=a.id;careAction('rename');delete x.naming;save(false);render()}return}
-if(individualAction(cmd))return;let [op,arg]=cmd.split(':'),a=owned(arg),e=a?(x.evo[arg]||0):0;if(careAction(op,arg))return;if(op==='go'){let z=zones[+arg],a=owned(selected);if(!z||!a||a.level<z[2]||x.jobs[+arg]||busy(a.id)||growth(a,Date.now())<1||breedingBusy(a.id))return;let speed=['chicken','horse','sheep'].includes(a.species||a.id)?.8:1;let power=a.level+5*(x.evo[a.id]||0);let success=Math.random()<Math.min(.98,.7+(power-z[2])*.015+((a.species||a.id)==='cow'?.12:0));x.jobs[+arg]={z:+arg,id:a.id,end:Date.now()+z[1]*1000*speed,success,qty:Math.max(1,Math.floor(2+power/5+( ['rabbit','duck'].includes(a.species||a.id)?2:0))),rare:Math.random()<(['pig','fox'].includes(a.species||a.id)?.25:.1)};sound('go')}else if(op==='cancel'){let j=x.jobs[+arg];if(!j||!remaining(j.end)||!confirm('おでかけを中止しますか？ 報酬は獲得できません。'))return;delete x.jobs[+arg];toast('動物が帰還しました')}else if(op==='collect'){let j=x.jobs[+arg];if(!j||remaining(j.end))return;let z=zones[j.z],xp=j.success?j.z+2:1,primary=j.success?j.qty:1,secondary=j.success?Math.max(1,Math.floor(j.qty/2)):0,money=j.success?Math.floor(z[5]*j.qty*.5):0,pet=j.success&&j.z===3&&j.rare&&!x.pets['古代ドラゴン'];delete x.jobs[+arg];x.trips++;x.xp[j.id]=(x.xp[j.id]||0)+xp;x.mat[z[3]]+=primary;if(secondary)x.mat[z[4]]+=secondary;if(money)addCoins(money);if(pet)x.pets['古代ドラゴン']=true;let text=[z[0]+' / '+esc(care(animals.find(a=>a.id===j.id)).name),j.success?'素敵なお土産！':'お土産は少なめでした','コイン +'+fmt(money),mats[z[3]]+' +'+primary,...(secondary?[mats[z[4]]+' +'+secondary]:[]),'おでかけXP +'+xp,...(pet?['新発見：古代ドラゴン']:[])].join('\n');x.history.unshift({text,at:Date.now()});x.history=x.history.slice(0,20);let rare=pet||(j.success&&z[4]==='gem');sound(rare?'rare':'win');modal('おかえりなさい！',text);if(rare){let m=document.querySelector('.modal');m.classList.remove('rareflash');void m.offsetWidth;m.classList.add('rareflash')}}else if(op==='evo'){let k=['wood','gem','relic'][e],n=5*(e+1);if(!a||e>=3||a.level<n||(x.xp[arg]||0)<3*(e+1)||x.mat[k]<n)return;x.mat[k]-=n;x.evo[arg]=e+1;sound('rare')}else if(op==='hatch'){if(!x.egg||remaining(x.egg.end))return;x.pets[x.egg.name]=true;modal('孵化！',x.egg.name+' が図鑑に仲間入り');x.egg=null;sound('rare')}else if(op==='decor'){let d=['柵','花','池','小屋'][+arg],n=(+arg+1)*5;if(!d||x.decor[d]||x.mat.wood<n)return;x.mat.wood-=n;x.decor[d]=true}else if(op==='event'){if(x.event===day())return;x.event=day();x.mat.seed+=3;x.mat.wood+=3}else if(op==='rebirth'){if(lifetime<1e8||x.trips<20||Object.keys(x.jobs).length||x.egg||x.breeding||!confirm('転生しますか？ 全員Lv.1で残ります。所持金・エサ・進化・素材・施設・実績・お仕事は未受取分もリセットします。旧版の保証コインのみ繰り越します。'))return;let keep=x;let guaranteed=Object.values(keep.legacyAchievementRewards||{}).reduce((a,b)=>a+b,0);let savedAnimals=animals.map(a=>({...a,level:1}));coins=lifetime=taps=farmXP=0;claimed={};questProgress={tap:0,earn:0,upgrade:0,animal:0};for(let a of [...animals,...upgrades])a.level=0;x=Object.assign(defaults(),{rebirth:keep.rebirth+1,pets:keep.pets,decor:keep.decor,event:keep.event,sfx:keep.sfx,bgm:keep.bgm,volume:keep.volume,care:Object.fromEntries(Object.entries(keep.care).map(([k,c])=>[k,{...c,end:0,start:0,bonus:0}])),farmMigrated:true,achievementMaterialMigrated:true,archive:keep.archive,discoveries:keep.discoveries,raritySeen:keep.raritySeen,legacyAchievementRewards:{}});animals.splice(0,animals.length,...savedAnimals);coins=guaranteed}save(false);render()}
-let ac;function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}function tone(f,t=.09,delay=0,vol=.12){if(!ac||ac.state!=='running')return;let o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+delay;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.0001,vol*x.volume),at);g.gain.exponentialRampToValueAtTime(.0001,at+t);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+t)}function sound(k){if(!x.sfx)return;let seq={tap:[880,1320],buy:[440,660],go:[330,440,550],rare:[523,659,784,1047,1568,2093],win:[440,660,880],combo:[660,880,1100,1320],material:[523,784,1047],pet:[523,659,784],eat:[330,392,330],click:[660]}[k]||[660];seq.forEach((f,i)=>tone(f,.09,i*.07))}let beat=0;setInterval(()=>{if(x.bgm&&!document.hidden){let seq=$('adventure').classList.contains('active')?[220,330,440,392,330,262,294,392]:[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
-document.addEventListener('click',e=>{audio();let b=e.target.closest('button');if(b){sound(b.id==='tap'?'tap':b.classList.contains('buy')?'buy':b.classList.contains('claim')?'win':'click');if(b.dataset.act)action(b.dataset.act)}},true);document.addEventListener('change',e=>{if(e.target.id==='scout'){selected=e.target.value;extraRender();renderHistory()}if(e.target.id==='pa')parentA=e.target.value;if(e.target.id==='pb')parentB=e.target.value;if(['pa','pb'].includes(e.target.id))extraRender();if(e.target.dataset.sex)sexChoice[e.target.dataset.sex]=e.target.value;});
-function importText(raw){try{let d=validate(JSON.parse(raw));if((d.playMode==='test')!==testMode)return toast("通常とテストの保存先が違います");if(!confirm('現在の'+(testMode?'テスト':'通常')+'牧場を置き換えますか？'))return;if(!blocked)localStorage.setItem(KEY+'ImportBackup',JSON.stringify(snapshot()));apply(d);blocked=false;if(!save(false))throw Error('storage');render();$('modal').classList.remove('show');toast('読み込み完了')}catch(e){toast('読み込み失敗：JSONまたは保存領域を確認')}}
-$('export').onclick=()=>{tick();let data=JSON.stringify(snapshot());modal('セーブ書き出し','JSONファイルを保存するか、全文をコピーしてください。');let t=document.createElement('textarea');t.value=data;t.rows=6;$('modalText').append(t);let b=document.createElement('button');b.textContent='JSONファイルを保存';b.onclick=()=>{let url=URL.createObjectURL(new Blob([data],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=testMode?'dot-farm-test-save.json':'dot-farm-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};$('modalText').append(b);let c=document.createElement('button');c.textContent='全文コピー';c.onclick=async()=>{try{await navigator.clipboard.writeText(data);toast('コピーしました')}catch(e){t.focus();t.select();toast('選択した全文をコピーしてください')}};$('modalText').append(c)};
-$('import').onclick=()=>{modal('セーブ読み込み','旧版のJSONを貼り付けるか、保存ファイルを選択してください。');let t=document.createElement('textarea');t.rows=6;t.placeholder='セーブJSON';$('modalText').append(t);let f=document.createElement('input');f.type='file';f.accept='.json,application/json,text/plain';f.onchange=async()=>{try{if(f.files[0])t.value=await f.files[0].text()}catch(e){toast('ファイルを読めません')}};$('modalText').append(f);let b=document.createElement('button');b.textContent='読み込む';b.onclick=()=>importText(t.value);$('modalText').append(b)};$('sound').onclick=()=>{modal('音設定','');$('modalText').innerHTML=`<label><input type="checkbox" id="sfx" ${x.sfx?'checked':''}> 効果音</label><br><label><input type="checkbox" id="bgm" ${x.bgm?'checked':''}> BGM</label><br>音量 <input id="vol" type="range" min="0" max="1" step=".05" value="${x.volume}">`;for(let k of ['sfx','bgm','vol'])$(k).oninput=()=>{x.sfx=$('sfx').checked;x.bgm=$('bgm').checked;x.volume=+$('vol').value;save(false);sound('click')}};
-let spriteHits=[];const seenAway=new Set();
+function oldGrowth(d,a,t){if(!a.born)return 1;let v=t-a.born;return /^3\.4(?:$|[-.])/.test(d.release||'')?v<HOUR?0:v<6*HOUR?.5:1:stage(a,t)}
+function oldRate(d,a,t){let x=d.extra||{},u=id=>d.upgrades.find(v=>v.id===id)?.level||0,pre35=!/^3\.5(?:$|[-.])/.test(d.release||''),c=x.care?.[a.id];return TYPES[a.species].rate*(pre35?1:.5)*a.level*oldGrowth(d,a,t)*(1+[0,.02,.05,.1,.2][a.rarity||0])*(1+.5*(x.evo?.[a.id]||0))*((a.species==='duck'&&d.claimed?.pond||a.species==='fox'&&d.claimed?.forest)?1.25:1)*(1+u('windmill')*.1)*(1+.25*(x.rebirth||0)+.03*Object.keys(x.decor||{}).length+.05*Object.keys(x.pets||{}).length)*(1+(t>=x.feedStart&&t<x.feedEnd?.25:0)+(c&&t>=c.start&&t<c.end?c.bonus||0:0))}
+function migrate(d,mode,now=Date.now()){
+ if(d?.release===VERSION){validate(d);if(d.playMode!==mode)throw Error('別モード');return clone(d)}
+ if(!d||![2,3].includes(d.version)||!rawNum(d.coins)||!Array.isArray(d.animals)||!Array.isArray(d.upgrades)||d.playMode&&d.playMode!==mode)throw Error('旧セーブ');
+ for(let a of d.animals)if(!a||!idOK(a.id)||!Number.isInteger(a.level)||a.level<0||a.level>1000||!own(TYPES,a.species||a.id))throw Error('旧個体');if(new Set(d.animals.map(a=>a.id)).size!==d.animals.length)throw Error('旧ID重複');
+ let s=fresh(mode,now),x=d.extra||{};for(let k of ['coins','lifetime','farmXP','taps','dailyStreak'])if(d[k]!=null){if(!rawNum(d[k]))throw Error(k);s[k]=d[k]}s.lifetime=d.lifetime??d.coins;s.farmXP=d.farmXP??s.lifetime;s.lastDaily=d.lastDaily||'';s.settings={sfx:x.sfx!==false,bgm:!!x.bgm,volume:x.volume??.35};s.legacy={source:clone(d),migratedAt:now,accrued:0};
+ function from(a,k=a.species||a.id){if(!own(TYPES,k))throw Error('種類');let c=x.care?.[a.id]||{};return animal(k,{id:a.id,level:a.level||1,name:c.name||a.name,born:a.born||0,acquired:a.acquired||now,parents:a.parents||[],generation:a.generation||1,color:a.color??0,pattern:a.pattern??0,shape:0,size:1,aff:c.aff??a.aff??0,favorite:a.favorite,petDay:c.day||'',pets:clamp(c.strokes||0,0,3),rarity:a.rarity||0})}
+ s.animals=d.animals.filter(a=>a.level>0).map(a=>from(a));for(let [id,a] of Object.entries(x.archive||{})){if(!idOK(id))throw Error('archive');s.archive[id]=from({...a,id})}
+ for(let [str,yes] of Object.entries(x.discoveries||{})){let [k,c,p]=str.split(':');if(yes&&own(TYPES,k)&&/^[0-4]$/.test(c)&&/^[0-3]$/.test(p)){s.book[key(k,'color',+c)]=true;s.book[key(k,'pattern',+p)]=true;s.book[key(k,'shape',0)]=true;s.book[key(k,'size',1)]=true}}
+ for(let a of [...s.animals,...Object.values(s.archive)])remember(s,a);
+ for(let j of [...Object.values(x.jobs||{}),...(x.job?[x.job]:[])])if(j&&s.animals.some(a=>a.id===j.id))s.away[j.id]={...clone(j),returned:j.end<=now};
+ if(x.breeding){let b=x.breeding;s.breeding={species:b.species,parents:[...b.parents],child:from(b.child,b.species),end:b.end};if(!s.breeding.child.id)s.breeding.child.id=newId()}
+ if(x.birthNotice&&s.animals.some(a=>a.id===x.birthNotice))s.births.push({id:x.birthNotice,news:[],time:s.animals.find(a=>a.id===x.birthNotice).born});
+ // Settle only pre-existing idle income, using old multipliers and old clock cap. No reward/inventory conversion.
+ let start=Math.max(Math.min(d.last||now,now),now-HOUR*(8+2*(d.upgrades.find(u=>u.id==='clock')?.level||0))),cut=[x.feedStart,x.feedEnd,...Object.values(x.care||{}).flatMap(c=>[c.start,c.end])];
+ if(/^3\.[45](?:$|[-.])/.test(d.release||'')){
+  // Old 3.4 used 1h/6h; add those boundaries to the integration.
+  if(/^3\.4(?:$|[-.])/.test(d.release||''))cut.push(...[...s.animals,...(s.breeding?[{born:s.breeding.end}]:[])].flatMap(a=>[a.born+HOUR,a.born+6*HOUR]));
+  let mid=s.breeding&&s.breeding.end<=now?Math.max(start,s.breeding.end):now;let n=income(s,start,mid,(a,t)=>oldRate(d,a,t),cut);
+  if(s.breeding&&s.breeding.end<=now){birth(s);n+=income(s,mid,now,(a,t)=>oldRate(d,a,t),cut)}earn(s,n);s.legacy.accrued=n
+ }else if(s.breeding&&s.breeding.end<=now)birth(s);
+ s.last=now;return validate(s)
+}
+
 // Pixel renderer. Inputs are visual traits, not saved game objects.
 const sizes={chicken:32,duck:32,rabbit:32,fox:32,cow:48,pig:48,horse:48,sheep:48};
 const coats={chicken:'fff6de b97143 514756 e5be87 ffbe24',duck:'ffdf68 fff9ed b5622d 4c535e 6caeee',cow:'fff8df a95e32 494553 eac487 ffae1c',rabbit:'fff6ef ad6945 999caf 494353 ff99b1',fox:'ee722d fff9ee 514557 9ba3bc ffb818',sheep:'fff8e4 a1a0ac ac704e 514655 f699b2',pig:'ff9da4 fff8e0 b57345 594952 ffb128',horse:'b4693a 484458 fff8ec a3a2af fdb82f'};
@@ -170,26 +124,33 @@ function tools35(c){
 function surface(w,h){let el=document.createElement('canvas');el.width=w;el.height=h;return el}
 const sprites=new Map();
 function sprite(a,stage=1,frame=-1,pose=''){
- let {species:k,color=0,pattern=0,rarity=0}=a, key=[k,color,pattern,rarity,stage,frame,pose].join('/');
+ let {species:k,color=0,pattern=0,shape=0}=a, key=[k,color,pattern,shape,stage,frame,pose].join('/');
  if(sprites.has(key))return sprites.get(key);
  let N=sizes[k],big=N===48,baby=stage===0,young=stage===.5;
  let pic=surface(N,N),c=pic.getContext('2d'),[r,o,l]=tools35(c);
  let ink='#432c33',fur='#'+coats[k].split(' ')[color],shade=tint(fur,-35),glow=tint(fur,24),mark=parseInt(fur.slice(1,3),16)<185?'#fff1d0':'#693c33',pink='#fa9692',gold='#ffb632';
- let bird=k==='chicken'||k==='duck',sleep=pose==='sleep',eat=pose==='eat',joy=pose==='joy';
+ let bird=k==='chicken'||k==='duck',sleep=pose==='sleep',eat=pose==='eat',joy=pose==='joy'||pose==='complete',complete=pose==='complete';
  let step=frame<0?0:[-1,0,1,0][frame],lift=frame<0?0:[0,1,0,1][frame];
+ if(complete){step=1;lift=2}
  let foot=N-3,legs=(big?(k==='horse'?10:6):bird?4:3)-(baby?2:young?1:0);
  let w=(big?29:18)-(baby?big?10:6:young?big?5:3:0),h=(big?19:12)-(baby?4:young?2:0);
+ if(shape===1&&k==='sheep'){w+=5;h+=5}
+ if(shape===2&&k==='chicken'){w+=3;h+=3}
+ if(shape===3&&['rabbit','pig'].includes(k)){w+=3;h+=4}
  let x0=Math.floor((N-w)/2)-(big?4:2),y0=foot-legs-h+(sleep?legs:0)-lift;
  function puff(x,y,w,h,f=fur,s=tint(f,-34)){o(x,y,w,h,ink);o(x+1,y+1,w-2,h-2,s);o(x+1,y+1,w-2,h-4,f)}
  function ear(x,y,w,h){puff(x,y,w,h);r(x+2,y+2,Math.max(1,w-4),Math.max(1,h-4),pink)}
  let tail=y0+3+(frame===2?1:0);
- if(k==='fox'){puff(0,tail-3,11,8);o(1,tail-2,4,5,'#fff6dc')}
- if(bird){puff(x0-2,tail-4,7,8);if(!baby&&k==='chicken')puff(x0,tail-6,5,9)}
+ if(k==='fox'){puff(0,tail-(shape===1?10:3),shape===1?15:11,shape===1?17:8);o(1,tail-(shape===1?9:2),shape===1?6:4,shape===1?13:5,'#fff6dc')}
+ if(bird){puff(x0-2,tail-4,7,8);if(!baby&&k==='chicken')puff(x0,tail-6,5,9);
+ if(k==='chicken'&&shape===3){for(let j=0;j<3;j++)puff(Math.max(0,x0-6+j*2),Math.max(0,tail-13+j*2),6,15)}
+ if(k==='duck'&&shape===3){puff(x0-4,tail-7,8,9);puff(x0-2,tail-8,6,6,'#fff2c3');o(x0,tail-6,3,3,shade)}
+ }
  if(k==='rabbit'||k==='sheep')puff(x0-3,tail,7,7,'#fff6e6');
- if(k==='horse'||k==='cow'){l(x0+4,tail,x0-3,tail+3,ink,2);puff(x0-5,tail+3,6,k==='horse'?14:7,'#774434')}
+ if(k==='horse'||k==='cow'){l(x0+4,tail,x0-3,tail+3,ink,2);puff(x0-5,tail+3,k==='horse'&&shape===3?11:6,k==='horse'?shape===3?18:14:7,'#774434')}
  if(k==='pig'){o(x0-4,tail,6,6,ink);o(x0-3,tail+1,4,4,pink);r(x0-2,tail+2,2,2,ink)}
  if(!sleep)for(let i=0;i<(bird?2:4);i++){
- let near=i%2,dx=near?step:-step,j=frame===(near?1:3)?2:0;
+ let near=i%2,dx=near?step:-step,j=complete&&near?3:frame===(near?1:3)?2:0;
  let fx=x0+(bird?Math.floor(w/2)-3+4*i:(i<2?2:w-7)+near*3)+dx,fy=foot-j;
  r(fx,y0+h-4, big?5:3,fy-y0-h+4,ink);r(fx+1,y0+h-3,big?3:1,fy-y0-h+1,bird?gold:near?fur:shade);
  r(fx,fy-2,big?6:4,2,ink);if(bird)r(fx,fy-2,4,1,gold)
@@ -205,16 +166,21 @@ function sprite(a,stage=1,frame=-1,pose=''){
  if(bird){l(x0+3,y0+h-5,x0+6,y0+h-3,shade);l(x0+6,y0+h-3,x0+9,y0+h-5,shade)}
  let hw=big?(baby?21:young?20:19):(baby?14:13),hh=big?17:12;
  let X=Math.min(N-hw-(bird?4:big?3:1),x0+w-Math.floor(hw*.47)),Y=y0-(big?7:4)+(eat?5:0)+(sleep?2:0);
- if(k==='rabbit')Y=Math.max(10,Y);
- if(k==='rabbit'){ear(X+1,Y-(baby?5:10),5,baby?8:13);ear(X+7,Y-(baby?6:9),5,baby?9:12)}
- if(k==='fox'){for(let i of [X,X+8]){for(let j=0;j<7;j++)r(i+Math.floor((6-j)/3),Y-5+j,2+Math.floor(j/2),1,ink);r(i+2,Y-2,2,4,pink)}}
- if(k==='cow'||k==='sheep'){puff(X-5,Y+2,9,6);puff(X+hw-5,Y+2,8,6);if(k==='cow'&&!baby)for(let i of [X+2,X+hw-6])puff(i,Y-4,5,8,'#ffe4a1')}
- if(k==='horse'||k==='pig'){ear(X+1,Y-5,7,10);ear(X+hw-8,Y-5,7,10)}
- if(k==='chicken'&&!baby){for(let i=0;i<(young?2:3);i++)puff(X+2+3*i,Y-4+i%2,5,6,'#ed5140')}
+ if(k==='rabbit')Y=Math.max(shape===1?14:10,Y);
+ if(k==='rabbit'){if(shape===2){ear(X-4,Y-1,7,15);ear(X+9,Y-1,7,15)}else{let len=shape===1?18:baby?7:10;ear(X+1,Math.max(0,Y-len+3),5,len);ear(X+7,Math.max(0,Y-len+4),5,len-1)}}
+ if(k==='fox'){for(let i of [X,X+8]){for(let j=0;j<(shape===2?13:7);j++)r(i+Math.max(0,Math.floor(((shape===2?12:6)-j)/3)),Math.max(0,Y-(shape===2?11:5)+j),2+Math.floor(j/2),1,ink);r(i+2,Math.max(0,Y-(shape===2?6:2)),2,shape===2?8:4,pink)}}
+ if(k==='cow'||k==='sheep'){let e=k==='cow'&&shape===3?13:9;puff(X-e+4,Y+2,e,e-3);puff(X+hw-5,Y+2,e,e-3);if(k==='cow'&&(!baby||shape===1))for(let i of [X+2,X+hw-6])puff(i,Y-(shape===1?11:4),shape===1?7:5,shape===1?14:8,'#ffe4a1');
+ if(k==='sheep'&&shape===2)for(let i of [X-5,X+hw-5]){puff(i,Y-5,10,12,'#e2ae74');o(i+3,Y-2,5,6,'#8c624d');o(i+4,Y-1,3,3,'#f6d6a0')}}
+ 
+ if(k==='horse'||k==='pig'){if(k==='pig'&&shape===2){ear(X-4,Y+1,9,14);ear(X+hw-6,Y+2,9,13)}else{ear(X+1,Y-5,7,10);ear(X+hw-8,Y-5,7,10)}}
+ if(k==='chicken'&&(!baby||shape===1)){for(let i=0;i<(shape===1?4:young?2:3);i++)puff(X+1+3*i,Math.max(0,Y-(shape===1?10:4)+i%2),5,shape===1?12:6,'#ed5140')}
+ if(k==='duck'&&shape===2)for(let j=0;j<3;j++)puff(X+2+j*3,Math.max(0,Y-8+j*2),4,10,glow);
  let face=k==='sheep'?'#b58769':fur;
  puff(X,Y,hw,hh,face);
- if(k==='horse')for(let i=0;i<3;i++)puff(X-2+4*i,Y-1,7,6,'#714132');
- if(k==='sheep')for(let i=0;i<3;i++)puff(X+5*i,Y-2,9,7);
+ if(k==='horse'){for(let i=0;i<3;i++)puff(X-2+4*i,Y-1,7,6,'#714132');if(shape===1)for(let j=0;j<4;j++)puff(X-7+j%2,Y+4*j,9,10,'#714132');if(shape===2)for(let j=0;j<4;j++)puff(x0+2+j*7,foot-6,8,7,'#fff4de')}
+ if(k==='sheep')for(let i=0;i<3;i++)puff(X+5*i,Y-(shape===3?9:2),shape===3?12:9,shape===3?15:7);
+ if(k==='cow'&&shape===2)for(let j=0;j<4;j++)puff(X+j*4,Y-3,8,9,shade);
+ if(k==='fox'&&shape===3)puff(X+1,Y+hh-3,12,9,'#fff0db');
  if(pattern===2)r(X+Math.floor(hw/2)-1,Y+2,3,hh-5,mark);
  if(k==='fox')o(X+1,Y+7,11,4,'#fff2d6');
  let by=Y+Math.floor(hh*.45);
@@ -223,16 +189,14 @@ function sprite(a,stage=1,frame=-1,pose=''){
  else{r(xx,by,2,big||baby?4:3,'#302131');r(xx,by,1,1,'#fffbea')}
  r(xx-1,by+4,3,1,pink)
  }
- if(bird){r(X+8,by+3,8,eat?4:3,ink);r(X+9,by+3,6,2,gold)}
- else if(big){let m=k==='pig'||k==='cow'?'#ffb0aa':'#ebc298';puff(X+5,by+4,12,7,m);for(let v of [8,13])r(X+v,by+6,2,2,ink)}
+ if(bird){let large=k==='duck'&&shape===1;r(X+8,by+3,large?11:8,large?6:eat?4:3,ink);r(X+9,by+3,large?9:6,large?4:2,gold)}
+ else if(big){let m=k==='pig'||k==='cow'?'#ffb0aa':'#ebc298';puff(X+(k==='pig'&&shape===1?2:5),by+4,k==='pig'&&shape===1?18:12,k==='pig'&&shape===1?10:7,m);for(let v of [8,13])r(X+v,by+6,2,2,ink)}
  else{r(X+6,by+3,3,2,k==='rabbit'?pink:ink);r(X+7,by+5,1,1,ink)}
  if(eat){l(X+hw-2,Y+hh-1,X+hw-4,Y+hh+3,'#447c3e',2);r(X+hw-6,Y+hh,4,2,'#93c448')}
- if(rarity){let gem=['','#71e7aa','#61c6ff','#dca2ff','#ffd131'][rarity];o(X-1,Y+hh-4,6,6,ink);o(X,Y+hh-3,4,4,gem);r(X+1,Y+hh-3,1,1,'white');if(rarity>=3){let ty=Math.max(1,Y-7);r(X+2,ty+2,10,3,ink);for(let j=0;j<3;j++)r(X+3+j*3,ty+(j===1?0:1),2,4,gem)}}
- if(sprites.size>720)sprites.clear();sprites.set(key,pic);return pic
+ if(complete){let xx=N-6,yy=3;r(xx,yy+2,5,1,'#cf9845');r(xx+2,yy,1,5,'#cf9845');r(xx+2,yy+2,1,1,'#fff5ba');if(k==='rabbit'||k==='sheep'||k==='fox'){r(3,3,2,2,'#f3b46b');r(2,4,4,1,'#f3b46b')}else{r(2,4,4,1,'#e7af56');r(3,3,2,3,'#e7af56')}}
+ if(sprites.size>800)sprites.clear();sprites.set(key,pic);return pic
 }
-function portrait(a,st=growth(a,Date.now())){let pic=sprite(a,st);return '<img alt="'+appearance34(a)+'" class="pet35" src="'+(pic.url35??=pic.toDataURL())+'">'}
-const land={width:360,height:318,blocks:[{x:0,y:0,w:360,h:123},{x:254,y:114,w:106,h:53}]};
-let lastScene='',backdrop,walkers=new Map(),lastFrame=0;
+
 function daylight(hour){return hour<5||hour>=19?3:hour<9?0:hour>=16?2:1}
 function landscape(s,decor={}){
  const layer=surface(360,318),ctx=layer.getContext('2d'),[r,o,l]=tools35(ctx);
@@ -293,289 +257,223 @@ function landscape(s,decor={}){
  if(s===3)for(let x of [98,163]){r(x,81,13,13,'#ffcc66');r(x+6,81,1,13,'#a56133');r(x,87,13,2,'#a56133')}
  return layer
 }
-// Positions are the centres of 48px cells reserved at adult size.
-function validSpot(px,py,id){
- if(px<25||px>335||py<146||py>280)return false;
- if(land.blocks.some(b=>px+24>b.x&&px-24<b.x+b.w&&py+21>b.y&&py-22<b.y+b.h))return false;
- for(let [k,v] of walkers)if(k!==id&&Math.abs(v.x-px)<49&&Math.abs(v.y-py)<43)return false;
- return true
+
+// World space, size-aware collision rectangles. Larger reserve sizes include idle bobbing.
+const WORLD={w:720,h:636,blocks:[{x:0,y:0,w:720,h:232},{x:505,y:225,w:215,h:111},{x:0,y:608,w:720,h:28}]};
+let walkers=new Map(),hits=[],sceneBg=null,sceneHour=-1,lastFrame=0,sceneSig='',fieldScale=1,reactions={};
+function displayAnimals(s,t=Date.now()){
+ let list=s.animals.filter(a=>!away(s,a,t));if(list.length<=20)return list;
+ let baby=list.filter(a=>stage(a,t)<1).at(-1),focus=baby?[baby,...list.filter(a=>baby.parents.includes(a.id))]:[],offset=Math.floor(t/18000)%list.length;
+ return [...new Set([...focus,...Array.from({length:20},(_,i)=>list[(offset+i)%list.length])])].slice(0,20)
 }
-function layout(list){
- walkers.clear();
- let spots=[];
- for(let y of [146,190,234,278])for(let x of [27,78,129,180,231,282,333])if(validSpot(x,y))spots.push({x,y});
+function spriteSize(a,t,displayScale){return Math.round(sizes[a.species]*SCALE[a.size]*(stage(a,t)===0?.77:stage(a,t)===.5?.89:1)*displayScale)}
+function overlaps(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function footprint(x,y,r){return {x:x-r,y:y-r,w:2*r,h:2*r}}
+function validSpot(x,y,r,id,map=walkers){
+ let f=footprint(x,y,r);if(f.x<2||f.y<232||f.x+f.w>718||f.y+f.h>606||WORLD.blocks.some(b=>overlaps(f,b)))return false;
+ for(let [k,v] of map)if(k!==id&&overlaps(f,footprint(v.x,v.y,v.r)))return false;return true
+}
+function layout(list,t,scale,keep=false){
+ let old=walkers;walkers=new Map();
+ if(keep)for(let a of list){let p=old.get(a.id),r=Math.ceil(spriteSize(a,t,scale)/2)+5;if(p&&validSpot(p.x,p.y,r,a.id))walkers.set(a.id,{...p,r})}let grid=[];
+ for(let y of [282,372,462,552])for(let x of [44,134,224,314,404,494,584,674])grid.push({x,y});
  let index=0;
+ // parents first, choose a nearby free spot for offspring
  for(let a of [...list].sort((a,b)=>a.generation-b.generation)){
- let parent=a.parents.map(k=>walkers.get(k)).find(Boolean),tx=parent?.x??(list.length<4?180+60*index%170:30+(index*117)%297),ty=parent?.y??(list.length<4?190:146+(index*79)%135);
- spots.sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty));
- let spot=spots.shift();if(!spot)throw Error('牧場の表示枠不足');
- walkers.set(a.id,{...spot,dir:index%2?-1:1,wait:0,phase:index++*283})
+  if(walkers.has(a.id))continue;let p=a.parents.map(id=>walkers.get(id)).find(Boolean),r=Math.ceil(spriteSize(a,t,scale)/2)+5,tx=p?.x??(list.length<5?220+index*95:80+(index*157)%560),ty=p?.y??(list.length<5?385:282+(index*91)%245);
+  let spots=grid.filter(v=>validSpot(v.x,v.y,r,a.id)).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-Math.hypot(b.x-tx,b.y-ty));
+  let v=spots[0];if(!v)continue;walkers.set(a.id,{...v,r,dir:index%2?-1:1,wait:t+index*70,phase:index++*283})
  }
 }
-function draw(){
- let c=$('pixel').getContext('2d'),t=Date.now(),s=daylight(new Date(t).getHours()),bg=s+JSON.stringify(x.decor),dt=Math.max(0,Math.min(.16,(t-lastFrame)/1000));lastFrame=t;
- if(bg!==lastScene){backdrop=landscape(s,x.decor);lastScene=bg}
- c.imageSmoothingEnabled=false;c.drawImage(backdrop,0,0);
- for(let j=0;j<4;j++)c.fillStyle='#defaf5',c.fillRect(273+j*16+Math.floor(3*Math.sin(t/910+j)),134+j*3,6,1);
- if(s===3){c.fillStyle='#fff889';for(let i=0;i<12;i++)c.fillRect((i*113+Math.floor(Math.sin(t/1600+i)*6))%360,116+i*15,2,2)}
- for(let j of Object.values(x.jobs))if(remaining(j.end)>0)seenAway.add(j.id);
- let list=visibleAnimals(),ids=new Set(list.map(a=>a.id));
- for(let id of walkers.keys())if(!ids.has(id))walkers.delete(id);
- if(!walkers.size||list.some(a=>growth(a,t)===0&&!walkers.has(a.id)))layout(list);
- for(let a of list)if(!walkers.has(a.id)){
- let p=[...Array(28)].map((_,i)=>({x:27+i%7*51,y:146+44*Math.floor(i/7)})).find(v=>validSpot(v.x,v.y));
- if(p)walkers.set(a.id,{...p,dir:1,wait:0,phase:walkers.size*123});else {layout(list);break}
- }
- spriteHits=[];
- for(let a of list.sort((a,b)=>walkers.get(a.id).y-walkers.get(b.id).y)){
- let v=walkers.get(a.id),age=growth(a,t),p=a.parents.map(id=>walkers.get(id)).find(Boolean),clock=t+v.phase;
- if(seenAway.delete(a.id))react(a,'heart');
- let reaction=reactions[a.id]?.until>t?reactions[a.id].type:'',sleep=!reaction&&s===3&&clock%26000<5700;
- if(!sleep&&!reaction&&t>=v.wait){
- if(!v.goal){let near=age===0&&p;v.goal={x:near?p.x+(p.x>180?-53:53):25+Math.random()*309,y:near?p.y:147+Math.random()*132};v.until=t+1800+Math.random()*4000}
- let dx=v.goal.x-v.x,dy=v.goal.y-v.y,len=Math.hypot(dx,dy),f=dt*(age===0?12:9)/Math.max(1,len);
- let moves=[[dx*f,dy*f],[dx*f,0],[0,dy*f]],m=moves.find(([u,w])=>Math.hypot(u,w)>.01&&validSpot(v.x+u,v.y+w,a.id));
- if(m&&t<v.until&&len>2){v.x+=m[0];v.y+=m[1];if(Math.abs(m[0])>.03)v.dir=Math.sign(m[0])}
- else if(dt){v.goal=null;v.wait=t+700+Math.random()*3400}
- }
- let pose=reaction==='heart'?'joy':reaction==='eat'?'eat':sleep?'sleep':clock%4700<180?'blink':'';
- let moving=v.goal&&!sleep&&!reaction,frame=moving?Math.floor(clock/180)%4:-1;
- let pic=sprite(a,age,frame,pose),size=Math.round(pic.width*(age===0?.77:age===.5?.89:1)),px=Math.round(v.x),py=Math.round(v.y+19);
- c.fillStyle='#3766424a';c.fillRect(px-size*.35|0,py-3,Math.round(size*.7),4);
- let top=py-size-(reaction==='heart'?Math.round(2+2*Math.sin(t/110)):0),breath=!moving&&clock%2700<800?1:0;
- c.save();c.translate(px,top);c.scale(v.dir,1);c.drawImage(pic,-Math.floor(size/2),breath,size,size-breath);c.restore();
- if(reaction==='heart'){c.fillStyle='#ff577b';c.fillRect(px-4,top-3,3,3);c.fillRect(px,top-3,3,3);c.fillRect(px-3,top,5,2);c.fillRect(px-1,top+2,1,1)}
- if(a.rarity>=2&&clock%1800<700){c.fillStyle=['','','#cbffff','#ffd0fc','#fff690'][a.rarity];c.fillRect(px-14,top+5,7,1);c.fillRect(px-11,top+2,1,7)}
- spriteHits.push({id:a.id,cx:px,cy:py-size*.44,x:px-23,y:py-43,w:46,h:46})
+function drawField(c,s,t=Date.now()){
+ let hh=daylight(new Date(t).getHours());if(sceneHour!==hh||!sceneBg){sceneBg=landscape(hh);sceneHour=hh}
+ c.imageSmoothingEnabled=false;c.drawImage(sceneBg,0,0,WORLD.w,WORLD.h);
+ let list=displayAnimals(s,t),signature=list.map(a=>a.id+'@'+stage(a,t)+'@'+a.size).join(',');
+ if(signature!==sceneSig||walkers.size!==list.length){let candidates=list.length<=8?[1.8,1.6,1.4,1.2,1]:list.length<=14?[1.5,1.3,1.15,1]:[1.2,1.1,1];if(walkers.size){layout(list,t,fieldScale,true)}if(!walkers.size||walkers.size!==list.length){for(let factor of candidates){layout(list,t,factor);fieldScale=factor;if(walkers.size===list.length)break}}sceneSig=signature}let scale=fieldScale;
+ let dt=clamp((t-lastFrame)/1000,0,.12);lastFrame=t;hits=[];
+ for(let j=0;j<4;j++){c.fillStyle='#e2f6e3';c.fillRect(546+j*32+Math.round(5*Math.sin(t/910+j)),268+j*6,10,2)}
+ for(let a of list.filter(a=>walkers.has(a.id)).sort((a,b)=>walkers.get(a.id).y-walkers.get(b.id).y)){
+  let v=walkers.get(a.id),age=stage(a,t),p=a.parents.map(id=>walkers.get(id)).find(Boolean),clock=t+v.phase,react=reactions[a.id]?.until>t?reactions[a.id].type:'',sleep=!react&&clock%(hh===3?15000:34000)<(hh===3?5000:1800);
+  if(t>=v.wait&&!sleep&&!react){
+   if(!v.goal){let follow=age<1&&p;v.goal={x:follow?p.x+(p.x>360?-1:1)*(p.r+v.r+10):40+Math.random()*640,y:follow?p.y:260+Math.random()*300};v.until=t+1800+Math.random()*4300}
+   let dx=v.goal.x-v.x,dy=v.goal.y-v.y,len=Math.hypot(dx,dy),f=dt*(age<1?22:16)/Math.max(1,len);
+   let m=[[dx*f,dy*f],[dx*f,0],[0,dy*f]].find(([u,w])=>Math.hypot(u,w)>.01&&validSpot(v.x+u,v.y+w,v.r,a.id));
+   if(m&&t<v.until&&len>2){v.x+=m[0];v.y+=m[1];if(Math.abs(m[0])>.03)v.dir=Math.sign(m[0])}else if(dt){v.goal=null;v.wait=t+500+Math.random()*3300}
+  }
+  let moving=!!v.goal&&!sleep&&!react,pose=react==='pet'?'joy':react==='feed'?'eat':sleep?'sleep':clock%4700<180?'blink':'',frame=moving?Math.floor(clock/180)%4:-1,pic=sprite(a,age,frame,pose),size=spriteSize(a,t,scale);
+  let px=Math.round(v.x),py=Math.round(v.y+size/2),top=py-size-(react==='pet'?Math.round(2+2*Math.sin(t/110)):0),breath=!moving&&clock%2700<800?1:0;
+  c.fillStyle='#37664255';c.fillRect(px-Math.round(size*.35),py-3,Math.round(size*.7),5);
+  c.save();c.translate(px,top);c.scale(v.dir,1);c.drawImage(pic,-Math.floor(size/2),breath,size,size-breath);c.restore();
+  if(react==='pet'){c.fillStyle='#ef5577';c.fillRect(px-6,top-4,5,4);c.fillRect(px+1,top-4,5,4);c.fillRect(px-4,top,8,2);c.fillRect(px-2,top+2,4,2)}
+  hits.push({id:a.id,x:px-size/2,y:top,w:size,h:size})
  }
 }
 
-
-
-
-
-
-$('pixel').onclick=e=>{let b=$('pixel').getBoundingClientRect(),px=(e.clientX-b.left)*360/b.width,py=(e.clientY-b.top)*318/b.height,hit=[...spriteHits].sort((a,b)=>Math.hypot(px-a.cx,py-a.cy)-Math.hypot(px-b.cx,py-b.cy)).find(v=>px>=v.x&&px<=v.x+v.w&&py>=v.y&&py<=v.y+v.h);if(hit){let a=owned(hit.id);if(a){react(a,'heart');helpTap(true);inspect35(a)}}};
-function busy(id){return Object.values(x.jobs).some(j=>j.id===id)||breedingBusy(id)}
-function renderAdventure(){let a=owned(selected);$('adv').innerHTML=card('🎒 素材倉庫',inventory())+card('おでかけ隊を選ぶ（各エリア1匹）',`<select id="scout">${animals.filter(a=>a.level>0).map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${tag(a)} Lv.${a.level}${breedingBusy(a.id)?'（交配中）':busy(a.id)?'（おでかけ中）':growth(a,Date.now())<1?'（成長中）':''}</option>`).join('')}</select> 同時おでかけ ${Object.keys(x.jobs).length}/4。帰還報酬を受け取ると再派遣できます。`)+zones.map((z,i)=>{let j=x.jobs[i];return card(z[0],j?`${esc(care(animals.find(a=>a.id===j.id)).name)} / <span id="jobTime${i}">${remaining(j.end)?clockText(j.end):'帰還済み'}</span>`:`必要 Lv.${z[2]} / 基本 ${z[1]}秒 / ${mats[z[3]]}・${mats[z[4]]}`,j?btn('報酬受取','collect:'+i,remaining(j.end)>0)+' '+btn('キャンセル','cancel:'+i,!remaining(j.end)):btn('出発','go:'+i,!a||a.level<z[2]||busy(a.id)||growth(a,Date.now())<1))}).join('')}
-function stage(key){let n=0;while(claimed[n===0?key:key+'_'+n])n++;return n}
-const achievementMaterials={a_0:['wood',3,'🪵'],a_1:['seed',2,'🌰'],a_2:['ore',2,'🪨'],a_3:['relic',1,'💎'],a_care:['seed',3,'🌰'],a_trip:['wood',5,'🪵']};
-function oldAchievementCoins(reward,n){return Math.min(1e300,Math.floor(Math.max(1,Math.floor(Math.min(1e300,reward*Math.pow(2,n)*.7)/3))))}
-function migrateAchievementRewards(d){if(x.achievementMaterialMigrated)return;if(Object.keys(x.legacyAchievementRewards||{}).length){x.achievementMaterialMigrated=true;return}
-x.legacyAchievementRewards={};if(d.release!=='3.3.2'&&!/^3[.][45](?:-|$)/.test(d.release)&&d.release!=='3.4-rc2'&&d.release!=='3.4-rc'&&d.release!=='3.4-test'){let total=animals.reduce((s,a)=>s+a.level,0);for(let [key,base,reward,progress,first] of [['a_0',1,50,taps],['a_1',10,300,total],['a_2',10000,1000,lifetime],['a_3',10,2500,total,achievements[3].check()],['a_trip',5,1000,x.trips]]){for(let n=stage(key);n<1000;n++){let ready=key==='a_3'&&n===0?first:progress>=Math.min(1e300,base*Math.pow(2,n));if(!ready)break;x.legacyAchievementRewards[n?key+'_'+n:key]=oldAchievementCoins(reward,n)}}}x.achievementMaterialMigrated=true;}
-function achievementReward(key,n){let id=n?key+'_'+n:key;let legacy=x.legacyAchievementRewards[id];if(legacy!==undefined)return {amount:legacy,label:'🪙 '+fmt(legacy)+' G（旧報酬）',legacy:true};let [mat,base,icon]=achievementMaterials[key];let amount=Math.min(20,Math.floor(base*Math.pow(1.2,n)));return {mat,amount,label:icon+' '+mats[mat]+' ×'+amount};}
-function stageCard(box,key,name,base, reward,progress,unit,firstCheck){let n=stage(key),goal=Math.min(1e300,base*Math.pow(2,n)),pr=progress(),ready=n===0&&firstCheck?firstCheck():pr>=goal,r=Math.min(1e300,Math.floor(key.startsWith('q_')?reward*Math.pow(1.5,n):Math.max(1,Math.floor(Math.min(1e300,reward*Math.pow(2,n)*.7)/3))));let ar=achievementMaterials[key]?achievementReward(key,n):null;let el=document.createElement('div');el.className='quest';el.innerHTML=`<div class="qtop"><span>${name} 第${n+1}段階</span><span class="badge">${ar?ar.label:'🪙 '+fmt(r)}</span></div><div class="qdesc">${unit} ${fmt(goal)} / 達成済 ${n}段階</div><div class="qbottom"><div class="progress"><div class="bar" style="width:${ready?100:Math.min(100,pr/goal*100)}%"></div></div><small>${fmt(Math.min(pr,goal))} / ${fmt(goal)}</small><button class="claim" ${ready?'':'disabled'}>受け取る</button></div>`;el.classList.toggle('reward-ready',ready);el.dataset.rewardKey=key;if(ar&&!ar.legacy)el.classList.add('material-reward');el.claimReward=()=>{if(stage(key)!==n||!(n===0&&firstCheck?firstCheck():progress()>=goal))return;claimed[n===0?key:key+'_'+n]=true;if(ar){if(ar.legacy){addCoins(ar.amount);delete x.legacyAchievementRewards[n?key+'_'+n:key]}else{x.mat[ar.mat]+=ar.amount}sound('material');}else addCoins(r,key.startsWith('q_'));return true};el.querySelector('button').onclick=()=>{if(el.claimReward()){save(false);render();toast(ar?'実績達成！ '+ar.label+' を獲得！':'達成！ 次の段階が解放されたよ！')}};box.appendChild(el)}
-function renderQuests(){let box=$('questList');box.innerHTML='';for(const q of quests)stageCard(box,'q_'+q.id,q.name,q.goal,q.reward,q.progress,q.desc.split(/\d/)[0]+' 累計目標');stageCard(box,'q_crop','お世話上手',3,20,()=>x.careCount,'エサを与えた回数');stageCard(box,'q_trip','おでかけのお仕事',1,30,()=>x.trips,'おでかけ完了回数')}
-function renderAchievements(){let box=$('achievementList');box.innerHTML='';let metrics=[()=>taps,()=>Math.max(x.bestLevel||0,animals.reduce((s,a)=>s+a.level,0)),()=>lifetime,()=>species.filter(unlocked).length];for(let i=0;i<4;i++){let a=achievements[i];if(i===3){let n=stage('a_3');if(n===0){stageCard(box,'a_3',a.name,5,a.reward,metrics[i],'解放種類',a.check)}else{stageCard(box,'a_3','牧場マスター',10,a.reward,metrics[1],'動物合計Lv.')}}else stageCard(box,'a_'+i,a.name,[1,10,10000][i],a.reward,metrics[i],['タップ回数','動物合計Lv.','累計コイン'][i],a.check)}if(stage('a_crop'))box.insertAdjacentHTML('beforeend',card('農業の達人（記念）','達成済 '+stage('a_crop')+'段階'));stageCard(box,'a_care','お世話の達人',10,0,()=>x.careCount,'エサを与えた回数');stageCard(box,'a_trip','おでかけの達人',5,1000,()=>x.trips,'おでかけ完了回数')}
-
-function organizeRewards(box){if(box.firstElementChild?.dataset.bulk==='yes')return;let rows=[...box.children].filter(e=>e.classList.contains('quest')),ready=rows.filter(e=>e.classList.contains('reward-ready'));box.replaceChildren(...ready,...rows.filter(e=>!ready.includes(e)));if(ready.length){let b=document.createElement('button');b.className='utility';b.dataset.bulk='yes';b.textContent='一括受取（'+ready.length+'件）';b.onclick=()=>{let n=0;for(let e of ready)if(e.claimReward())n++;save(false);render();sound('win');toast(n+'件の報酬を受け取ったよ！')};box.prepend(b)}}
-let previousReady=null;function rewardUI(){let q=$('questList'),a=$('achievementList');organizeRewards(q);organizeRewards(a);let counts=[q.querySelectorAll('.reward-ready').length,a.querySelectorAll('.reward-ready').length];let keys=new Set([...q.querySelectorAll('.reward-ready'),...a.querySelectorAll('.reward-ready')].map(e=>e.dataset.rewardKey+':'+stage(e.dataset.rewardKey)));if(previousReady&&[...keys].some(k=>!previousReady.has(k))){sound('win');toast('新しい報酬を受け取れます！')}previousReady=keys;for(let b of $('subnav').children){if(b.dataset.rewardGroup){let i=b.dataset.rewardGroup==='quests'?0:1;b.textContent=(i===0?'お仕事':'実績')+(counts[i]?' 🔴'+counts[i]:'')}}let tab=document.querySelector('[data-tab="quests"]');let total=counts[0]+counts[1];tab.dataset.count=total>99?'99+':total?String(total):'';tab.setAttribute('aria-label','お仕事 未受取'+total+'件');}
-function updateCombo(){let n=currentCombo();$('comboStatus').textContent='コンボ '+n+'｜×'+comboMultiplier(n);$('tapGain').textContent=fmt(tapPower())}function render(){renderOld();updateCombo();extraRender();renderCrops();renderHistory();navReady();draw()}let lastGrowth34='';function refresh(){let signature=[farmLevel(),species.filter(unlocked).length,...animals.map(a=>a.id+':'+growth(a,Date.now())+':'+(a.cooldown>Date.now()))].join(',');if(signature!==lastGrowth34){lastGrowth34=signature;render()}if(x.birthNotice&&!$('modal').classList.contains('show')&&!document.hidden){let a=owned(x.birthNotice);delete x.birthNotice;if(a){welcome35(a);render();save(false)}}if($('specialBuy'))$('specialBuy').disabled=farmLevel()<15||coins<1000;if($('birthTimer')&&x.breeding)$('birthTimer').textContent=clockText(x.breeding.end);document.querySelectorAll("[data-until]").forEach(el=>el.textContent=clockText(+el.dataset.until));updateCombo();navReady();refreshCrops(); $('coins').textContent=compact35(coins);$('coins').title=fmt(coins)+' G';$('rate').textContent=fmtRate(rate3());checkLevel();let active=document.querySelector('.panel.active')?.id;if(active==='animals'){draw();document.querySelectorAll("#shop [data-price]").forEach(b=>b.disabled=coins<Number(b.dataset.price)||b.dataset.block==="1")}if(active==='upgrade'){document.querySelectorAll('#upgradeList .buy').forEach((b,i)=>b.disabled=coins<Math.floor(upgrades[i].buy(upgrades[i].level)));document.querySelectorAll('#areaList .buy').forEach((b,i)=>b.disabled=!!claimed[areas[i].id]||coins<areas[i].cost)}if(!document.querySelector('.claim:active')){renderQuests();renderAchievements();navReady()}if(active==='adventure'){for(const [i,j] of Object.entries(x.jobs)){let t=$('jobTime'+i);if(t)t.textContent=remaining(j.end)?clockText(j.end):'帰還済み';let b=document.querySelector('[data-act="collect:'+i+'"]');if(b)b.disabled=remaining(j.end)>0;let c=document.querySelector('[data-act="cancel:'+i+'"]');if(c)c.disabled=!remaining(j.end)}}if(active==='lab'&&x.egg){let b=document.querySelector('[data-act="hatch"]');if(b){b.disabled=remaining(x.egg.end)>0;b.textContent='孵化 '+clockText(x.egg.end)}}}
-const crops=[['🌾 小麦',60,60,1],['🥕 にんじん',300,360,5],['🍅 トマト',900,1200,10],['🍓 いちご',1800,3000,15],['🎃 かぼちゃ',7200,15000,25],['🌽 黄金とうもろこし',28800,90000,40]];
-const cropChoice={};const farmLevel=()=>1+Math.floor(Math.sqrt(farmXP/500));
-const foods=[['ふつうのエサ',30,.1,1800,1],['栄養たっぷりエサ',100,.2,3600,5],['ごちそうエサ',300,.3,7200,10],['なかよしエサ',500,0,0,15]];
-let careId='chicken';
-function care(a){return x.care[a.id]||(x.care[a.id]={name:a.name,full:50,at:Date.now(),aff:0,day:'',strokes:0,start:0,end:0,bonus:0})}
-function full(c){return Math.max(0,c.full-5*Math.floor(Math.max(0,Date.now()-c.at)/3600000))}
-function esc(v){return String(v).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))}
-function migrateFarm(d){if(x.farmMigrated||/^3[.][345](?:[.-]|$)/.test(d.release)){x.farmMigrated=true;return}let money=0,wood=0;for(let [i,n] of Object.entries(x.harvested))money+=(crops[i]?.[2]||0)*n;for(let v of x.plots)if(v)money+=crops[v.crop][2];money+=5*x.mat.seed;for(let i=1;i<=x.plots.length-3;i++){money+=1000*i;wood+=5*i}for(let [key,base,reward,mult] of [['q_crop',3,20,1.5],['a_crop',10,700,2]]){let n=stage(key);while(x.harvestCount>=base*2**n&&n<1000){money+=Math.floor(reward*mult**n);claimed[n?key+'_'+n:key]=true;n++}}coins+=money;x.mat.wood+=wood;x.mat.seed=0;x.plots=[null,null,null];x.harvested={};x.farmMigrated=true;if(money||wood){x.migrationNotice='補償 '+fmt(money)+' G・木材 '+wood+'個';}}
-function renderCrops(){let a=owned(careId)||animals.find(a=>a.level);if(a)careId=a.id;let h=card('エサ屋さん','コインでエサを購入。生産用のエサは従来の必要個数を維持。必要数は各ボタンに表示されます。');h+=foods.map((f,i)=>card(f[0]+' × '+x.food[i],fmt(f[1])+' G / 個・牧場Lv.'+f[4]+' / '+(f[2]?'生産＋'+Math.round(f[2]*100)+'%・'+f[3]/60+'分':'なつき度＋10'),[1,10,100].map(n=>btn(n+'個購入','foodbuy:'+i+','+n,farmLevel()<f[4]||coins<f[1]*n||!Number.isSafeInteger(x.food[i]+n))).join(' '))).join('');if(a){let c=care(a),n=a.rate*a.level;h+=card('動物のお世話',`${portrait(a)}<select id="careSelect">${options(a.id)}</select><br>名前：${esc(c.name)} ${c.aff===100?'🏅':''}<br>満腹度 <span id="fullNow">${full(c)}</span>/100・なつき度 ${c.aff}/100<br>${['はじめまして','顔なじみ','なかよし','大のなかよし','大切な家族','最高のパートナー'][Math.floor(c.aff/20)]}<br>エサ効果：<span id="careTimer">${remaining(c.end)?clockText(c.end):'なし'}</span>`,btn('全員なでる','strokeall')+' '+foods.map((f,i)=>btn(f[0]+'をまとめて','giveall:'+i)).join(' ')+' '+btn('名前変更','rename')+' '+btn('💕 なでる','stroke')+' '+foods.map((f,i)=>btn(f[0]+' '+(i===3?1:n)+'個','give:'+i,x.food[i]<(i===3?1:n)||(i!==3&&(remaining(c.end)>0||remaining(x.feedEnd)>0)))).join(' '))}else h+=card('動物のお世話','まず動物を育てよう');if(x.migrationNotice)h+=card('牧場リニューアル',esc(x.migrationNotice));$('cropContent').innerHTML=h}
-function refreshCrops(){if(!$('crops').classList.contains('active'))return;let a=owned(careId);if(a){let c=care(a);if($('fullNow'))$('fullNow').textContent=full(c);if($('careTimer'))$('careTimer').textContent=remaining(c.end)?clockText(c.end):'なし'}for(let b of document.querySelectorAll('[data-act^="foodbuy:"]')){let [i,n]=b.dataset.act.split(':')[1].split(',').map(Number),f=foods[i];b.disabled=farmLevel()<f[4]||coins<f[1]*n||!Number.isSafeInteger(x.food[i]+n)}for(let b of document.querySelectorAll('[data-act^="give:"]')){let i=+b.dataset.act.split(':')[1];b.disabled=!a||x.food[i]<(i===3?1:a.rate*a.level)||(i!==3&&(remaining(care(a).end)>0||remaining(x.feedEnd)>0))}}
-function careFlash(symbol){let e=document.createElement('div');e.className='careflash';e.textContent=symbol;document.body.append(e);setTimeout(()=>e.remove(),900)}
-const reactions={};
-function react(a,type){reactions[a.id]={type,until:Date.now()+1800}}
-function strokeOne(a){let c=care(a);if(c.day!==day()){c.day=day();c.strokes=0}if(c.strokes<3){c.strokes++;c.aff=Math.min(100,c.aff+2)}react(a,'heart')}
-function canGive(a,i){let c=care(a),n=i===3?1:a.rate*a.level;return !!foods[i]&&x.food[i]>=n&&(i===3||(!remaining(c.end)&&!remaining(x.feedEnd)))}
-function giveOne(a,i){if(!canGive(a,i))return false;let c=care(a),f=foods[i],n=i===3?1:a.rate*a.level;x.food[i]-=n;c.full=Math.min(100,full(c)+20);c.at=Date.now();c.aff=Math.min(100,c.aff+(i===3?10:2));if(i!==3){c.start=Date.now();c.end=c.start+f[3]*1000;c.bonus=f[2]}x.careCount++;react(a,'eat');return true}
-function careAction(op,arg){if(!['foodbuy','give','rename','stroke','strokeall','giveall'].includes(op))return false;let a=owned(careId),list=animals.filter(a=>a.level>0);if(op==='foodbuy'){let [i,n]=arg.split(',').map(Number),f=foods[i];if(!f||![1,10,100].includes(n)||farmLevel()<f[4]||coins<f[1]*n||!Number.isSafeInteger(x.food[i]+n))return true;coins-=f[1]*n;x.food[i]+=n;sound('buy')}else if(op==='strokeall'){list.forEach(strokeOne);sound('pet');careFlash('💕');toast(list.length+'匹と触れ合いました')}else if(op==='giveall'){let i=+arg,eligible=list.filter(a=>i===3||(!remaining(care(a).end)&&!remaining(x.feedEnd))),need=eligible.reduce((n,a)=>n+(i===3?1:a.rate*a.level),0);if(!foods[i]||!need||x.food[i]<need){toast('対象全員分のエサがありません、または効果中です');return true}if(!confirm(foods[i][0]+' '+need+'個を'+eligible.length+'匹に与えますか？'))return true;eligible.forEach(a=>giveOne(a,i));sound('eat');careFlash('🌾');toast(eligible.length+'匹がもぐもぐ！')}else if(a){let c=care(a);if(op==='rename'){let name=prompt('名前（12文字まで）',c.name);if(name&&name.trim())c.name=Array.from(name.trim()).slice(0,12).join('')}else if(op==='stroke'){strokeOne(a);sound('pet');careFlash('💕');toast(c.name+['がしっぽを振っています！','が目を細めています！','がそばに寄ってきました！'][Math.floor(Math.random()*3)])}else{if(!giveOne(a,+arg))return true;sound('eat');careFlash('🌾');toast(c.name+'がもぐもぐ！')}}save(false);render();return true}
-document.addEventListener('change',e=>{if(e.target.id==='careSelect'){careId=e.target.value;renderCrops()}});
-function renderHistory(){let el=document.createElement('div');el.innerHTML=card('おでかけ履歴（直近20回）',x.history.length?'':'まだ記録はありません');for(let h of x.history){let d=document.createElement('div');d.className='quest rewardtext';d.textContent=new Date(h.at).toLocaleString('ja-JP')+'\n'+h.text;el.append(d)}$('adv').append(el)}
-const groups={animals:[['animals','動物管理'],['upgrade','施設'],['crops','エサ屋・お世話']],adventure:[['adventure','おでかけ']],quests:[['quests','お仕事'],['collection','実績']],lab:[['lab','交配所'],['book35','図鑑・進化']],world:[['world','イベント・装飾・転生・設定']]};let group='animals';function navigate(g,id=g){group=g;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===g));document.querySelectorAll('.panel').forEach(b=>b.classList.toggle('active',b.id===id));$('subnav').replaceChildren();for(let [key,label] of groups[g]){let b=document.createElement('button');b.className='utility';b.textContent=label;if(g==='quests')b.dataset.rewardGroup=key;b.disabled=key===id;b.onclick=()=>navigate(g,key);$('subnav').append(b)}document.querySelectorAll('.footer').forEach(e=>e.classList.toggle('visible',g==='world'));for(let e of [document.querySelector('.scene'),$('tap'),$('tap').nextElementSibling])e.classList.toggle('farmhidden',id!=='animals');render();modeUI();window.scrollTo(0,0)}
-function navReady(){rewardUI();for(let b of document.querySelectorAll('.tab')){let g=b.dataset.tab;let ready=g==='adventure'?Object.values(x.jobs).some(j=>!remaining(j.end)):g==='animals'?false:g==='quests'?false:g==='lab'?!!x.egg&&!remaining(x.egg.end):g==='world'?x.event!==day():false;b.dataset.ready=String(ready)}}
-document.addEventListener('change',e=>{if(e.target.dataset.plot!==undefined)cropChoice[e.target.dataset.plot]=+e.target.value});
-function modeUI(){ $('modeBanner').hidden=!testMode; $('modeControls').style.display=ENABLE_TEST_MODE&&group==='world'?'flex':'none'; $('reset').hidden=!testMode; $('normalMode').disabled=!testMode; $('resumeTest').disabled=testMode; }
-function switchMode(target,reset=false){if(!ENABLE_TEST_MODE)return;if(reset&&!confirm('テスト牧場だけを初期化します。通常牧場は変更しません。よろしいですか？'))return;if(!reset&&target===testMode)return;if(!save(false)){toast('保存できないため切替を中止しました');return}try{if(reset){localStorage.removeItem(TEST_KEY+'Before35');localStorage.setItem(TEST_KEY,JSON.stringify({...fresh(),playMode:'test'}));localStorage.removeItem(TEST_KEY+'Backup');localStorage.removeItem(TEST_KEY+'ImportBackup')}localStorage.setItem(MODE_KEY,target?'test':'normal');testMode=target;KEY=target?TEST_KEY:NORMAL_KEY;BACK=KEY+'Backup';lastGood=null;blocked=false;saveError=false;combo=lastTap=0;previousReady=null;careId=selected=parentA='chicken';parentB='rabbit';for(const k of Object.keys(cropChoice))delete cropChoice[k];apply(fresh());load();navigate('animals');if(x.migrationNotice)modal("牧場リニューアル",x.migrationNotice);toast(target?'テストプレイ':'通常プレイ')}catch(e){toast('切替失敗：保存領域を確認してください')}}
-$('normalMode').onclick=()=>switchMode(false);$('newTest').onclick=()=>switchMode(true,true);$('resumeTest').onclick=()=>switchMode(true);
-const colors34=['#fff4db','#a87851','#53505a','#d9c5aa','#e6b84e'];
-const palettes34={chicken:['#fff4db','#a87851','#53505a','#d9c5aa','#e6b84e'],rabbit:['#ddd4cf','#a87851','#8d929a','#53505a','#e9a1b9'],cow:['#fff4db','#a87851','#53505a','#d9c5aa','#e6b84e'],sheep:['#f0e5d1','#8d929a','#a87851','#53505a','#e9a1b9'],pig:['#f2a3a7','#fff4db','#a87851','#53505a','#e6b84e'],duck:['#f5e5a0','#fff4db','#a87851','#53505a','#759fc5'],horse:['#a87851','#53505a','#fff4db','#8d929a','#e6b84e'],fox:['#d68b49','#fff4db','#53505a','#8d929a','#e6b84e']};function paletteFor(a){return palettes34[a.species][a.color||0]}
-function makeIndividual(kind,data={}){let sp=species.find(s=>s.id===kind);if(!sp)throw Error('species');return {...sp,...data,species:kind,id:data.id||'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,10),level:data.level||1,sex:data.sex||'',born:data.born??0,generation:data.generation||1,parents:data.parents||[],color:data.color||0,pattern:data.pattern||0,rarity:data.rarity||0}}
-function growth(a,t){if(!a.born)return 1;let age=t-a.born;return age<900000?0:age<7200000?.5:1}
-function capacity(){let l=farmLevel();return l>=100?60:l>=75?50:l>=50?40:l>=30?32:l>=20?24:l>=10?16:l>=5?12:8}
-function breedingBusy(id){return !!x.breeding?.parents.includes(id)}
-function visibleAnimals(){let list=animals.filter(a=>a.level&&!Object.values(x.jobs).some(j=>j.id===a.id&&remaining(j.end)>0));if(list.length<=20)return list;let offset=Math.floor(Date.now()/15000)%list.length;let baby=list.filter(a=>growth(a,Date.now())===0).at(-1);
-let focus=baby?[baby,...list.filter(a=>baby.parents.includes(a.id))]:[];
-return [...new Set([...focus,...Array.from({length:20},(_,i)=>list[(offset+i)%list.length])])].slice(0,20)}
-function remember(a){x.discoveries??={};x.discoveries[a.species+':'+a.color+':'+a.pattern]=true;x.raritySeen??={};x.raritySeen[a.rarity]=true}
-function finishBirth(now){let b=x.breeding;if(!b||now<b.end)return;let a=makeIndividual(b.species,{...b.child,born:b.end});animals.push(a);care(a).at=b.end;x.newLook35=!x.discoveries?.[[a.species,a.color,a.pattern].join(':')];remember(a);opened34.add(a.species);for(let id of b.parents){let p=owned(id);if(p)p.cooldown=b.end+86400000}x.breeding=null;x.birthNotice=a.id;x.naming=a.id;}
-function related(a,b){return a.parents.includes(b.id)||b.parents.includes(a.id)||a.parents.some(id=>b.parents.includes(id))}
-function rollRarity(special,r=Math.random()){return (special?[.6,.85,.96,.996,1]:[.65,.9,.98,.998,1]).findIndex(v=>r<v)}
-function inherit(a,b,n,rarity=0){let r=Math.random();if(r<.45)return a;if(r<.9)return b;let v=Array.from({length:n},(_,i)=>i).filter(i=>i!==a&&i!==b);if(v.includes(n-1))for(let i=0;i<rarity;i++)v.push(n-1);return v[Math.floor(Math.random()*v.length)]}
-function eligible(a,b){return a&&b&&a.id!==b.id&&a.species===b.species&&a.sex==='M'&&b.sex==='F'&&a.level>=5&&b.level>=5&&care(a).aff>=20&&care(b).aff>=20&&growth(a,Date.now())===1&&growth(b,Date.now())===1&&!busy(a.id)&&!busy(b.id)&&!related(a,b)&&!(a.cooldown>Date.now())&&!(b.cooldown>Date.now())}
-const colorNames34={chicken:['白','茶','黒','クリーム','金'],rabbit:['白','茶','灰','黒','ピンク'],cow:['白','茶','黒','クリーム','金'],sheep:['白','灰','茶','黒','ピンク'],pig:['ピンク','白','茶','黒','金'],duck:['黄','白','茶','黒','青'],horse:['茶','黒','白','灰','金'],fox:['赤茶','白','黒','灰','金']};
-function appearance34(a){return colorNames34[a.species][a.color]+'・'+['単色','まだら','部分色','しま'][a.pattern]}
-function identity34(a){return appearance34(a)+' / '+(a.born||a.acquired?new Date(a.born||a.acquired).toLocaleDateString('ja-JP'):'誕生日不明')+' / 親：'+(a.parents.map(id=>esc(x.care[id]?.name||x.archive?.[id]?.name||id)+' #'+esc(id.slice(-5))).join('・')||'なし')}
-const chosen35=new Set(),filters35={kind:'',mood:'',grade:'',stage:'',order:'',food:'0'};
-let shop35=false,view35=false;
-const life=a=>growth(a,Date.now())===0?'赤ちゃん':growth(a,Date.now())===.5?'子ども':'成体';
-function select35(key,label,opts){
- return '<select aria-label="'+label+'" data-filter="'+key+'">'+opts.map(([v,n])=>'<option value="'+v+'" '+(filters35[key]===String(v)?'selected':'')+'>'+n+'</option>').join('')+'</select>'
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OLD='dotFarmSaveV3', NEW='dotFarmSaveV36', MODE='dotFarmPlayMode';
+let mode='normal';try{mode=TEST_ENABLED&&localStorage.getItem(MODE)==='test'?'test':'normal'}catch{}
+let state=fresh(mode),blocked=false,lastGood=null,saveError='',offlineStatus='準備中',page='farm',speciesFilter='',favoriteFilter=false,selected=new Set(),selectionMode=false,bookOpen='chicken',combo=0,lastTap=0,modalType='',view=false,lastSignature='',lastSave=0,toastTimer=0,bootNotice='';
+const storageKey=()=>NEW+(mode==='test'?'Test':''), oldKey=()=>OLD+(mode==='test'?'Test':'');
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function save(say=false){
+ if(blocked){if(say)toast('保存停止中です。JSONから復旧してください');return false}
+ try{tick(state);validate(state);let k=storageKey(),raw=JSON.stringify(state);let current=localStorage.getItem(k);
+  if(current!==lastGood){blocked=true;throw Error('別画面で更新されています')}
+  // Commit main first. A failed backup is visible but does not discard the verified main.
+  localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('保存確認に失敗');
+  lastGood=raw;lastSave=Date.now();saveError='';
+  try{localStorage.setItem(k+'Backup',raw)}catch{saveError='バックアップ容量不足（本体保存済み）'}
+  if(say)toast(saveError||'セーブしました');updateSaveInfo();return true
+ }catch(e){saveError=String(e.message||e);updateSaveInfo();if(say||blocked)toast('保存できません。書き出しをお願いします');return false}
 }
-function filtered35(){
- let f=filters35;
- let v=animals.filter(a=>(!f.kind||a.species===f.kind)&&(!f.stage||life(a)===f.stage)&&(f.grade===''||a.rarity===+f.grade)&&(!f.mood||(f.mood==='fav'?a.favorite:f.mood==='hungry'?full(care(a))<50:care(a).aff<50)));
- let metric=a=>({aff:care(a).aff,full:full(care(a)),rare:-a.rarity,lv:-a.level,fav:-Number(!!a.favorite),birth:-(a.born||a.acquired||0)})[f.order]||0;
- return v.sort((a,b)=>metric(a)-metric(b))
+function load(){
+ let k=storageKey();try{
+  let current=localStorage.getItem(k),backup=localStorage.getItem(k+'Backup'),prior=localStorage.getItem(oldKey()),priorBackup=localStorage.getItem(oldKey()+'Backup');
+  lastGood=current;let candidates=current||backup?[[current,false],[backup,true]]:[[prior,false],[priorBackup,true],...(mode==='normal'?[[localStorage.getItem('dotFarmSave'),true]]:[])];
+  let present=candidates.some(([v])=>v!==null),ok=false;
+  for(let [raw,recovery] of candidates){if(!raw)continue;try{let d=JSON.parse(raw);if(d.playMode&&d.playMode!==mode)throw Error('モード');state=migrate(d,mode);if(d.release!==VERSION){bootNotice='3.6へ引き継ぎました。旧データ・素材・未精算の旧報酬はそのまま保管しています。'}
+    if(recovery)bootNotice='バックアップから復旧しました。';ok=true;break
+   }catch(e){console.warn('save rejected',e.message)}}
+  if(present&&!ok)throw Error('読み込みできるデータがありません');
+  if(!present)state=fresh(mode);tick(state);if(!save())throw Error(saveError||'初期保存失敗')
+ }catch(e){blocked=true;saveError=String(e.message||e);bootNotice='保存を停止しました。既存データは上書きしません。その他からバックアップを読み込んでください。'}
 }
-function petInfo(a){
- let c=care(a);return '<div class="petline">'+portrait(a)+'<div><b>'+tag(a)+' '+(a.sex==='M'?'♂':a.sex==='F'?'♀':'？')+'</b><br>'+a.name+' ・ '+life(a)+' ・ Lv.'+a.level+'<br>'+appearance34(a)+' ／ '+ranks[a.rarity]+'<br>♥ '+c.aff+'　満腹 '+full(c)+'%　'+fmtRate(animalRate(a))+' G/秒</div></div>'
+function replaceData(d){let candidate=migrate(d,mode);if(d.playMode==='test'&&mode!=='test'||mode==='test'&&d.playMode!=='test')throw Error('通常・テストの保存先が異なります');let k=storageKey(),prev=localStorage.getItem(k),raw=JSON.stringify(candidate);if(prev)localStorage.setItem(k+'ImportBackup',prev);localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('読み込み後の保存に失敗');state=candidate;lastGood=raw;blocked=false;saveError='';lastSave=Date.now();tick(state);selected.clear();walkers.clear();sceneSig='';lastSignature='';closeModal();save();render();toast('読み込みました')}
+function switchMode(target,reset=false){
+ if(!TEST_ENABLED)return;if(reset&&!confirm('テスト牧場だけを初期化します。通常牧場のデータは変わりません。'))return;
+ if(!save(true))return;
+ try{if(reset){let k=NEW+'Test',raw=localStorage.getItem(k);if(raw)localStorage.setItem(k+'ResetBackup',raw);localStorage.setItem(k,JSON.stringify(fresh('test')));localStorage.removeItem(k+'Backup')}
+  localStorage.setItem(MODE,target);mode=target;state=fresh(mode);blocked=false;lastGood=null;saveError='';lastSave=0;combo=lastTap=0;selected.clear();selectionMode=false;speciesFilter='';favoriteFilter=false;bookOpen='chicken';walkers.clear();sceneSig='';closeModal();load();navigate('farm');toast(mode==='test'?'テスト牧場':'通常牧場')
+ }catch(e){toast('切替に失敗しました')}
 }
-function inspect35(a){
- modal('第'+a.generation+'世代の'+a.name,'');
- $('modalText').innerHTML=petInfo(a)+'<div class="hint">'+identity34(a)+'</div>'+btn('お世話する','care35:'+a.id)+btn('名前を変更','rename35:'+a.id)+btn(a.favorite?'★ 解除':'☆ お気に入り','star35:'+a.id);
+function download(d,name){let url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function get(id){return state.animals.find(a=>a.id===id)}
+function storeAndRender(){save();render()}
+function nameFor(a){return esc(a.name)}
+const clock=(end,t=Date.now())=>{let n=Math.max(0,Math.ceil((end-t)/1000));return [Math.floor(n/3600),String(Math.floor(n/60)%60).padStart(2,'0'),String(n%60).padStart(2,'0')].join(':')};
+function img(a,g=1,box=66,pose=''){let pic=sprite(a,g,-1,pose),n=pic.url36??=pic.toDataURL(),size=Math.round(box*(SCALE[a.size??1]/1.5)*(g===0?.77:g===.5?.89:1));return '<img alt="'+esc(traits(a))+'" width="'+size+'" height="'+size+'" src="'+n+'">'}
+function portrait(a,g=stage(a),box=94,pose=''){return '<div class="portrait">'+img(a,g,box,pose)+'</div>'}
+function btn(label,act,{disabled=false,price,kind=''}={}){return '<button '+(kind?'class="'+kind+'" ':'')+'data-act="'+esc(act)+'" '+(disabled?'disabled data-lock="1" ':'')+(price!=null?'data-price="'+price+'" '+(!disabled&&price>state.coins?'disabled ':''):'')+'>'+label+'</button>'}
+function progress(n,d){return '<div class="progress"><span style="width:'+clamp(n/d*100,0,100)+'%"></span></div>'}
+function card(html){return '<div class="card">'+html+'</div>'}
+function petline(a){return '<div class="petrow">'+portrait(a)+'<div class="desc"><h3>'+nameFor(a)+(a.favorite?' ★':'')+'</h3><div class="traits">'+esc(TYPES[a.species].name)+' ・ '+life(a)+' ・ Lv.'+a.level+'</div><div class="traits">'+esc(traits(a))+'</div><div class="traits">♡ '+a.aff+'/100　 '+(away(state,a)?'おでかけ中':Number(rate(a,Date.now()).toFixed(1))+' G/秒')+'</div></div></div>'}
+function openModal(title,html,type=''){modalType=type;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').hidden=false}
+function closeModal(){modalType='';$('modal').hidden=true}
+function navigate(p){if(!['farm','animals','book','other'].includes(p))return;if(view)toggleView();page=p;for(let k of ['farm','animals','book','other'])$(k).hidden=k!==p;for(let b of document.querySelectorAll('[data-tab]'))b.classList.toggle('selected',b.dataset.tab===p);window.scrollTo(0,0);render()}
+function toggleView(){view=!view;$('sceneWrap').classList.toggle('full',view);$('closeView').hidden=!view}
+function formatRate(n){return Number(n.toFixed(2)).toLocaleString('ja-JP')}
+function currentCombo(){return Date.now()-lastTap<3000?combo:0}
+function updateSaveInfo(){let el=$('saveInfo');if(el)el.textContent=blocked?'保存停止中：'+saveError:saveError?'保存エラー：'+saveError:lastSave?'保存済み '+new Date(lastSave).toLocaleTimeString('ja-JP'):'未保存';let of=$('offlineInfo');if(of)of.textContent=offlineStatus}
+function update(){
+ $('coins').textContent=fmt(state.coins);$('rate').textContent=formatRate(totalRate(state));$('farmLevel').textContent=fmt(level(state));$('farmCount').textContent=state.animals.length+'匹の仲間'+(state.animals.length>20?'（交代で20匹表示）':'');$('animalCount').textContent=state.animals.length+' / '+capacity(state)+'匹'+(state.breeding?' ＋ 誕生枠1':'');$('bookCount').textContent=bookCount(state)+' / 136';$('tapGain').textContent='+'+money(tapGain(state,currentCombo()+1));$('combo').textContent='コンボ '+currentCombo()+'　×'+comboMult(currentCombo());let h=new Date().getHours();$('timeLabel').textContent=['朝','昼','夕方','夜'][daylight(h)]+'の牧場';$('testBanner').hidden=mode!=='test';let b=$('birthBadge');b.hidden=!state.births.length;b.textContent=String(state.births.length);let m=$('missionBadge');m.hidden=!ready(state).length;m.textContent=ready(state).length;
+ for(let b of document.querySelectorAll('[data-price]'))if(!b.dataset.lock)b.disabled=+b.dataset.price>state.coins;
+ for(let e of document.querySelectorAll('[data-end]'))e.textContent=clock(+e.dataset.end);
+ updateSaveInfo()
 }
-function renderAnimals(){
- let f=filters35,items=filtered35(),shop=$('shop');
- for(let id of chosen35)if(!owned(id))chosen35.delete(id);
- $('heads35').textContent=animals.length+' / '+capacity()+'匹'+(x.breeding?'　予約 1':'');
- let h=owned(x.naming)?card('新しい家族が仲間入り',petInfo(owned(x.naming)),btn('名前をつける','nameBaby')):'';
- let show=shop35||!animals.length;
- if(!animals.length)h+=card('はじめての牧場','上の「牧場のお手伝い」を10回タップして、最初のにわとりを迎えましょう。');else h+='<div class="row35"><b>牧場の仲間　'+animals.length+' / '+capacity()+'</b>'+btn(show&&animals.length?'一覧に戻る':'＋ 仲間を迎える','shop35')+'</div>';
- if(show){
- h+=species.map(sp=>{let n=animals.filter(a=>a.species===sp.id).length,price=Math.floor(sp.base*1.5**n),block=!unlocked(sp)||animals.length+Number(!!x.breeding)>=capacity();
- return card(sp.name+' ・ '+n+'匹','<div class="petline">'+portrait({species:sp.id,color:0,pattern:0},1)+'<div>'+(unlocked(sp)?fmtRate(sp.rate*.5)+' G/秒 ／ '+fmt(price)+' G'+sexPicker(sp.id):'累計 '+fmt(sp.unlock)+' Gで解放')+'</div></div>',block?(unlocked(sp)?'空き枠が必要です':''):'<button class="buy" data-act="purchase:'+sp.id+'" data-price="'+price+'" '+(coins<price?'disabled':'')+'>迎える</button>')}).join('');
- shop.innerHTML=h;return
- }
- h+='<div class="filters35">'+select35('kind','種類',[['','全種類'],...species.map(a=>[a.id,a.name])])+select35('mood','状態',[['','全員'],['hungry','満腹度50未満'],['aff','なつき度50未満'],['fav','★ お気に入り']])+select35('grade','希少度',[['','全希少度'],...ranks.map((v,i)=>[i,v])])+select35('stage','成長段階',[['','全成長段階'],...['赤ちゃん','子ども','成体'].map(v=>[v,v])])+select35('order','並び順',[['','加入順'],['birth','新しい順'],['full','満腹度が低い順'],['aff','なつき度が低い順'],['lv','高レベル順'],['rare','希少度順'],['fav','★ 優先']])+btn('条件をクリア','clear35')+'</div>';
- h+=card('選択中 '+chosen35.size+'匹 ／ 表示 '+items.length+'匹',btn('表示中を選択','all35')+btn('解除','none35')+select35('food','エサ',foods.map((f,i)=>[i,f[0]+' × '+x.food[i]])),btn('選んでなでる','pet35',!chosen35.size)+btn('選んで給餌','feed35',!chosen35.size));
- h+=items.map(a=>'<article class="quest">'+
- '<label class="pick35"><input type="checkbox" data-pick="'+a.id+'" '+(chosen35.has(a.id)?'checked':'')+'>'+petInfo(a)+'</label>'+
- (!a.sex?sexPicker('old_'+a.id)+btn('性別を確定','sex:'+a.id):'')+
- '<button class="buy" data-act="level:'+a.id+'" data-price="'+cost(a)+'" data-block="'+Number(a.level>=1000)+'" '+(coins<cost(a)||a.level>=1000?'disabled':'')+'>強化 '+fmt(cost(a))+' G</button>'+
- btn('詳細','detail35:'+a.id)+btn(a.favorite?'★':'☆','favorite:'+a.id)+btn('里親','release:'+a.id,a.favorite||busy(a.id))+'</article>').join('');
- shop.innerHTML=h
+function breedCard(){let b=state.breeding;if(b){let a=get(b.parents[0]),z=get(b.parents[1]);return card('<div class="row"><h3>赤ちゃんを待っています</h3><span class="badge" data-end="'+b.end+'">'+clock(b.end)+'</span></div><div class="parents"><div class="parent">'+portrait(a,1,75)+'<b>'+nameFor(a)+'</b></div><div class="parent">'+portrait(z,1,75)+'<b>'+nameFor(z)+'</b></div></div><p>誕生までの間も、いつも通り過ごします。</p>')}
+ return card('<div class="row"><div><h3>赤ちゃんを迎える</h3><p>同じ種類の成体2匹を選ぼう</p></div>'+btn('交配','breed',{disabled:!room(state)||!state.animals.some(a=>partners(state,a).length),kind:'primary'})+'</div>'+(room(state)?'':'<p>空き枠が必要です。</p>'))}
+function renderFarm(){let n=bookCount(state),h=!state.animals.length?card('<h3>はじめての牧場</h3><p>お手伝いを10回タップして、にわとりをお迎えしましょう。</p><div class="rowbuttons">'+btn('にわとりをお迎え　10 G','buy:chicken',{price:10,kind:'primary'})+'</div>'):'';
+ if(state.births.length)h+=card('<div class="row"><div><h3>新しい家族が仲間入り！</h3><p>赤ちゃん '+state.births.length+'匹</p></div>'+btn('会いにいく','birth',{kind:'primary'})+'</div>');
+ h+=card('<div class="row"><div><h3>図鑑のあしあと</h3><p>'+n+' / 136 の特徴を発見</p></div>'+btn('図鑑を見る','tab:book')+'</div>'+progress(n,136));
+ if(state.animals.length)h+=card('<div class="row"><div><h3>今日ものんびり</h3><p>お世話はいつでも、好きなときに。</p></div>'+btn('どうぶつ','tab:animals')+'</div>');
+ $('farmContent').innerHTML=h
 }
-function toggle35(){
- view35=!view35;document.body.classList.toggle('view35',view35);$('viewButton').textContent=view35?'✕ 戻る':'⛶ 鑑賞';draw()
+function filterList(){return state.animals.filter(a=>(!speciesFilter||a.species===speciesFilter)&&(!favoriteFilter||a.favorite))}
+function renderAnimals(){let list=filterList(),n=selected.size;let h=state.births.length?card('<div class="row"><b>赤ちゃんが生まれました！</b>'+btn('会いにいく','birth',{kind:'primary'})+'</div>'):'';
+ h+=breedCard();h+='<div class="selectrow"><select id="speciesFilter" aria-label="種類"><option value="">全種類</option>'+SPEC.map(k=>'<option value="'+k.id+'" '+(speciesFilter===k.id?'selected':'')+'>'+k.name+'</option>').join('')+'</select>'+btn(favoriteFilter?'★ お気に入り':'☆ すべて','favoriteFilter')+btn(selectionMode?'選択を終了':'まとめて','selectionMode')+'</div>';
+ if(selectionMode)h+=card('<div class="row"><b>'+n+'匹を選択中</b>'+btn('表示中を選択','selectAll')+'</div><div class="rowbuttons">'+btn('なでる','batch:pet',{disabled:!n})+btn('エサ　'+money(state.animals.filter(a=>selected.has(a.id)&&a.aff<100&&!away(state,a)).length*FOOD_PRICE),'batch:feed',{disabled:!n,price:state.animals.filter(a=>selected.has(a.id)&&a.aff<100&&!away(state,a)).length*FOOD_PRICE})+'</div>');
+ for(let sp of SPEC){let animals=list.filter(a=>a.species===sp.id);if(!animals.length)continue;
+ h+='<div class="animalgroup"><div class="groupTitle"><h3>'+sp.name+'</h3><small>'+animals.length+'匹</small></div><div class="list">';
+ for(let a of animals){let p=levelPrice(a);h+=card('<div class="row">'+(selectionMode?'<label class="smallcheck"><input type="checkbox" data-select="'+a.id+'" aria-label="'+nameFor(a)+'を選択" '+(selected.has(a.id)?'checked':'')+'></label>':'')+petline(a)+'</div><div class="rowbuttons">'+btn('詳細','detail:'+a.id)+btn('なでる','pet:'+a.id,{disabled:away(state,a)||a.aff>=100||a.petDay===dateKey()&&a.pets>=3})+btn('Lv.UP '+money(p),'level:'+a.id,{price:p,disabled:a.level>=1000})+'</div>')}
+ h+='</div></div>'}
+ if(!list.length)h+=card('<p>'+(!state.animals.length?'まずは動物をお迎えしましょう。':'表示する動物がいません。')+'</p>'+btn('＋ お迎え','shop',{kind:'primary'}));
+ $('animalContent').innerHTML=h
 }
-function handle35(cmd){
- let [op,id]=cmd.split(':'),a=owned(id);
- if(op==='view35'){toggle35();return true}
- if(op==='shop35')shop35=!shop35;
- else if(op==='clear35'){for(let k in filters35)if(k!=='food')filters35[k]='';chosen35.clear()}
- else if(op==='all35'){chosen35.clear();filtered35().forEach(a=>chosen35.add(a.id))}
- else if(op==='none35')chosen35.clear();
- else if(op==='detail35'&&a){inspect35(a);return true}
- else if(['care35','rename35','star35'].includes(op)&&a){
- $('modal').classList.remove('show');careId=id;
- if(op==='star35')individualAction('favorite:'+id);
- if(op==='rename35')careAction('rename');
- if(op==='care35'){if(view35)toggle35();navigate('animals','crops');$('careSelect')?.scrollIntoView?.({block:'center'})}
- return true
- }else if(op==='pet35'||op==='feed35'){
- let list=animals.filter(v=>chosen35.has(v.id));if(!list.length)return true;
- if(op==='pet35'){list.forEach(strokeOne);sound('pet');toast(list.length+'匹をなでました')}
- else{
- let i=+filters35.food;list=list.filter(v=>i===3||(!remaining(care(v).end)&&!remaining(x.feedEnd)));
- let need=list.reduce((sum,v)=>sum+(i===3?1:v.rate*v.level),0);
- if(!need||need>x.food[i]){toast(!need?'エサ効果が継続中です':'必要なエサは '+fmt(need)+' 個です');return true}
- if(!confirm(list.length+'匹に'+foods[i][0]+'を'+need+'個使いますか？'))return true;
- list.forEach(v=>giveOne(v,i));sound('eat');toast(list.length+'匹にエサをあげました')
- }
- save(false);render();return true
- }else return false;
- renderAnimals();return true
+function shop(){let html='<p class="subtext">迎えるたびに、同じ種類の購入価格が1.5倍になります。</p>';
+ for(let k of SPEC){let a=animal(k.id),p=purchasePrice(state,k.id),yes=unlocked(state,k.id);html+=card('<div class="petrow">'+portrait(a,1,82)+'<div class="desc"><h3>'+k.name+'</h3><small>'+(yes?formatRate(k.rate*.5)+' G/秒　'+money(p):'累計 '+money(k.unlock)+' で解放')+'</small></div></div><div class="rowbuttons">'+btn('お迎えする　'+money(p),'buy:'+k.id,{disabled:!room(state)||!yes,price:p,kind:'primary'})+'</div>')}
+ if(!room(state))html='<div class="warning">飼育枠がいっぱいです。</div>'+html;openModal('新しい仲間を迎える',html,'shop')
 }
-document.addEventListener('change',e=>{
- let {filter,pick}=e.target.dataset;
- if(filter){filters35[filter]=e.target.value;if(!['food','order'].includes(filter))chosen35.clear();renderAnimals()}
- if(pick){if(e.target.checked)chosen35.add(pick);else chosen35.delete(pick);renderAnimals()}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view35)toggle35()});
-function compare35(p,q){
- const parent=(a,title)=>'<div><b>'+title+'</b>'+(a?portrait(a)+'<br>'+esc(care(a).name)+'<br>'+appearance34(a)+'<br>'+ranks[a.rarity]:'<br>未選択')+'</div>';
- let h='<div class="pair35">'+parent(p,'父')+parent(q,'母')+'</div>';
- if(!p||!q)return h;
- let alt=(a,b,n)=>Array.from({length:n},(_,i)=>i).find(i=>i!==a&&i!==b);
- let samples=[[p.color,p.pattern],[q.color,q.pattern],[p.color,q.pattern],[alt(p.color,q.color,5),q.pattern],[q.color,alt(p.pattern,q.pattern,4)]],seen=new Set();
- return h+'<b>生まれる姿の例</b><div class="pair35">'+samples.map(([color,pattern])=>{
- let a={species:p.species,color,pattern},key=appearance34(a);if(seen.has(key))return '';seen.add(key);
- return '<div>'+portrait(a,0)+'<br>'+key+'</div>'
- }).join('')+'</div>毛色と模様はそれぞれ父45%・母45%・突然変異10%。例は一部です。<br>'
+function detail(id){let a=get(id);if(!a)return;let t=Date.now(),left=a.petDay===dateKey()?3-a.pets:3,parents=a.parents.map(id=>get(id)||state.archive[id]).filter(Boolean);
+ let html=petline(a)+progress(a.aff,100)+'<p class="subtext">なつき度 '+a.aff+' / 100'+(a.aff===100?'　♡ なかよし記念':'')+'</p>';
+ if(stage(a)<1)html+='<p class="subtext">成体まで <span data-end="'+(a.born+ADULT)+'">'+clock(a.born+ADULT)+'</span></p>';
+ html+='<div class="rowbuttons">'+btn('なでる（あと'+left+'回）','pet:'+id,{disabled:away(state,a)||a.aff>=100||!left})+btn('エサをあげる　10 G','feed:'+id,{disabled:away(state,a)||a.aff>=100,price:FOOD_PRICE})+'</div><div class="rowbuttons">'+btn('Lv.UP　'+money(levelPrice(a)),'level:'+id,{price:levelPrice(a),disabled:a.level>=1000})+btn(a.favorite?'★ お気に入り':'☆ お気に入り','star:'+id)+'</div><div class="rowbuttons">'+btn('名前を変える','rename:'+id)+btn('交配相手を探す','breed:'+id,{disabled:!room(state)||!!state.breeding||!partners(state,a).length})+'</div>';
+ html+=card('<h3>家族の記録</h3><p>第'+a.generation+'世代　'+new Date(a.born||a.acquired).toLocaleDateString('ja-JP')+'</p><p>親：'+(parents.length?parents.map(p=>nameFor(p)+(state.archive[p.id]?'（里親）':'')).join('・'):'記録なし')+'</p>');
+ html+='<div class="rowbuttons">'+btn('里親に送り出す','adopt:'+id,{disabled:a.favorite||busy(state,a)})+'</div>';openModal(a.name,html,'detail:'+id)
 }
-function welcome35(a){
- let rare=a.rarity>=2;sound(rare?'rare':'win');
- modal(rare?'輝く新しい家族！':'赤ちゃんが生まれました');
- $('modalText').innerHTML='<div class="birth35 '+(rare?'spark35':'')+'">'+portrait(a,0)+'<br><b>'+appearance34(a)+' ・ '+ranks[a.rarity]+'</b><br>'+a.name+' '+(a.sex==='M'?'♂':'♀')+'　第'+a.generation+'世代<br>親　'+a.parents.map(k=>esc(x.care[k]?.name||k)).join(' と ')+'<br>'+(x.newLook35?'✨ 図鑑に初登録！':'図鑑に登録済み')+'</div>'+btn('名前をつける','nameBaby');
+const tabsDim=['色','模様','形','大きさ'];
+function bookTile(k,d,i){let a=animal(k,{[d]:i}),found=!!state.book[key(k,d,i)];return '<button class="tile '+(found?'':'missing')+'" data-act="hint:'+k+':'+d+':'+i+'" aria-label="'+esc(label(k,d,i))+(found?' 登録済み':' 未登録')+'">'+img(a,1,62)+'<span>'+esc(label(k,d,i))+'</span></button>'}
+function renderBook(){let n=bookCount(state),h=card('<div class="row"><h3>見つけた特徴</h3><b>'+n+' / 136</b></div>'+progress(n,136)+'<p>各種類17項目。組み合わせではなく、特徴を1つずつ集めよう。</p>');for(let k of SPEC){let n=discoveries(state,k.id),open=bookOpen===k.id;h+=card('<div class="bookheader"><div class="petrow">'+portrait(animal(k.id),1,60)+'<div><h3>'+k.name+(n===17?'　✿':'')+'</h3><small>'+n+' / 17　残り '+(17-n)+'</small></div></div>'+btn(open?'閉じる':'見る','bookOpen:'+k.id)+'</div>'+progress(n,17)+(open?DIMS.map((d,i)=>'<div class="bookrow"><h3>'+tabsDim[i]+'</h3><div class="tiles">'+Array.from({length:LIMITS[i]},(_,j)=>bookTile(k.id,d,j)).join('')+'</div></div>').join('')+(n===17?'<div class="rowbuttons">'+btn('完成記念ポーズ','pose:'+k.id,{kind:'primary'})+'</div>':''):'') )}
+ $('bookContent').innerHTML=h
 }
-
-function compact35(n){return n>=1e8?(n/1e8).toFixed(2)+'億':n>=1e6?(n/1e4).toFixed(1)+'万':fmt(n)}
-$('coins').onclick=()=>toast(fmt(coins)+' G');
-
-const opened34=new Set();
-const sexChoice=Object.create(null),minutes34={chicken:10,rabbit:15,duck:20,sheep:30,pig:45,cow:60,fox:90,horse:120};
-const ranks=['通常','アンコモン','レア','エピック','レジェンド'];
-function shortID(a){return '#'+a.id.slice(-5)}
-function tag(a){return esc(care(a).name)+' '+shortID(a)}
-function sexPicker(key){return '<select aria-label="性別" data-sex="'+key+'"><option value="F">♀ メス</option><option value="M" '+(sexChoice[key]==='M'?'selected':'')+'>♂ オス</option></select>'}
-function parentSelect(list,id,value){
- return '<select id="'+id+'" aria-label="'+(id==='pa'?'父親':'母親')+'">'+(list.map(a=>`<option value="${a.id}" ${a.id===value?'selected':''}>${tag(a)} Lv.${a.level} ♥${care(a).aff}</option>`).join('')||'<option value="">候補なし</option>')+'</select>'
+let pa='',pb='';
+function breed(id){if(state.breeding||!room(state))return toast('今は交配できません');let options=state.animals.filter(a=>partners(state,a).length);if(!options.length)return toast('同種の成体2匹が必要です');pa=options.some(a=>a.id===id)?id:options.some(a=>a.id===pa)?pa:options[0].id;let a=get(pa),list=partners(state,a);pb=list.some(b=>b.id===pb)?pb:list[0].id;let b=get(pb),sp=TYPES[a.species],op=(a,sel)=>'<option value="'+a.id+'" '+(a.id===sel?'selected':'')+'>'+nameFor(a)+'（'+esc(traits(a))+'）</option>';
+ let h='<p class="subtext">同じ種類の成体2匹を選ぶだけ。性別・Lv・なつき度の条件はありません。</p><div class="parents"><div class="parent">'+portrait(a,1,108)+'<select id="parentA">'+options.map(v=>op(v,pa)).join('')+'</select></div><div class="parent">'+portrait(b,1,108)+'<select id="parentB">'+list.map(v=>op(v,pb)).join('')+'</select></div></div>';
+ let previews=[animal(sp.id,{...a,size:1}),animal(sp.id,{...b,size:1}),animal(sp.id,{color:a.color,pattern:b.pattern,shape:b.shape,size:2})];
+ h+=card('<h3>こんな姿になるかも</h3><div class="previewline">'+previews.map(v=>portrait(v,1,80)).join('')+'</div><p>見た目の例です。色・模様・形は親から引き継いだり変化したり、大きさは独立して決まります。</p>');
+ let m=missing(state,sp.id).length,streak=state.miss[sp.id]||0;h+=card('<div class="row"><h3>初発見サポート</h3><b>'+streak+' / 3</b></div><p>'+(m===0?'全特徴を発見済み！':streak>=3?'今回の誕生で未登録の特徴が1つ以上見つかります。':'新発見がない誕生が3回続くと、その次に新しい特徴が見つかります。')+'</p>');
+ h+=card('<div class="row"><b>'+money(sp.base)+'</b><small>誕生まで '+sp.minutes+'分　枠1匹</small></div><div class="rowbuttons">'+btn('交配をはじめる','startBreed',{price:sp.base,kind:'primary'})+'</div>');
+ openModal('交配する2匹を選ぶ',h,'breed')
 }
-function breedPanel(){
- let males=animals.filter(a=>a.sex==='M'),p=males.find(a=>a.id===parentA)||males[0];
- let females=animals.filter(a=>a.sex==='F'&&a.species===p?.species),q=females.find(a=>a.id===parentB)||females[0];
- parentA=p?.id||'';parentB=q?.id||'';
- if(x.breeding)return card('新しい家族を待っています',x.breeding.parents.map(id=>portrait(owned(id))+tag(owned(id))).join(' × ')+'<br>誕生まで <b id="birthTimer">'+clockText(x.breeding.end)+'</b> ・ 1枠予約済み');
- let why=[];
- if(farmLevel()<5)why.push('牧場Lv.5で解放');
- if(x.egg)why.push('旧交配の卵を孵化させてください');
- if(animals.length>=capacity())why.push('飼育枠がいっぱいです');
- if(!p||!q)why.push('牧場で同種のオスとメスをそろえましょう。旧版の仲間は性別を設定できます');
- if(p&&q&&related(p,q))why.push('親子・兄弟姉妹は選べません');
- for(let a of [p,q].filter(Boolean)){
-   let reasons=[];
-   if(growth(a,Date.now())<1)reasons.push('成長中');
-   if(a.level<5)reasons.push('Lv.5まで育てよう');
-   if(care(a).aff<20)reasons.push('なつき度20までお世話しよう');
-   if(busy(a.id))reasons.push('おでかけの完了待ち');
-   if(a.cooldown>Date.now())reasons.push('再交配まで <span data-until="'+a.cooldown+'">'+clockText(a.cooldown)+'</span>');
-   if(reasons.length)why.push(tag(a)+'　'+reasons.join('・'));
- }
- if(x.mat.seed<5)why.push('木の実があと'+(5-x.mat.seed)+'個必要です');
- return card('交配所　'+(p?minutes34[p.species]+'分':''),compare35(p,q)+'同種の成体・各Lv.5以上・なつき度20以上<br>木の実 5個 ／ 所持 '+fmt(x.mat.seed)+'個 ・ 成功率100%<br>♂ お父さん'+parentSelect(males,'pa',parentA)+'♀ お母さん'+parentSelect(females,'pb',parentB)+'<div class="hint">'+(why.join('<br>')||'出産後、両親は24時間お休みします')+'</div>',btn('交配する','newbreed',!!why.length)+' '+btn('特製エサを1個使って交配','specialbreed',!!why.length||farmLevel()<15||!x.specialFood));
+function birthModal(){let n=state.births[0];if(!n)return;let a=get(n.id);if(!a)return;let html='<div class="bigportrait">'+img(a,stage(a),200,'joy')+'</div><h3 style="text-align:center">'+nameFor(a)+'が生まれました！</h3><p class="subtext" style="text-align:center">'+esc(traits(a))+'</p>';
+ if(n.news.length)html+='<div class="newtraits">'+n.news.map(d=>'<span>新発見！ '+esc(label(a.species,d,a[d]))+'</span>').join('')+'</div>';
+ html+='<p class="subtext">赤ちゃんは15分で子ども、2時間で成体になります。</p><div class="rowbuttons">'+btn('名前をつける','birthName:'+a.id)+btn('牧場へ','birthDone:'+a.id,{kind:'primary'})+'</div>';
+ openModal('おめでとう！',html,'birth:'+a.id)
 }
-function book34(){
- let records=x.discoveries||{};
- return card('外見図鑑　'+Object.keys(records).length+' / 160',species.map(sp=>{
- let cells='',n=0;
- for(let c=0;c<5;c++)for(let p=0;p<4;p++){
- let a={species:sp.id,color:c,pattern:p},found=records[sp.id+':'+c+':'+p];
- if(found)n++;
- cells+='<div class="sample">'+(found?portrait(a,1):'？')+'<br>'+appearance34(a).replace('・','<br>')+'</div>'
- }
- return '<details><summary>'+sp.emoji+' '+sp.name+'　'+n+' / 20</summary><div class="swatches">'+cells+'</div></details>'
- }).join(''))
+function renderOther(){let sorted=[...ready(state),...MISSIONS.filter(v=>!ready(state).includes(v))];let h=card('<div class="row"><h3>ミッション</h3>'+btn('一括受取','claimAll',{disabled:!ready(state).length})+'</div>'+sorted.map(([id,title,goal,g,metric])=>'<div class="missionrow"><div><b>'+title+'</b><div class="traits">'+Math.min(metric(state),goal)+' / '+goal+'　'+money(g)+'</div></div>'+btn(state.missionClaims[id]?'受取済み':'受取','claim:'+id,{disabled:state.missionClaims[id]||metric(state)<goal})+'</div>').join(''));
+ h+=card('<h3>今日のプレゼント</h3><p>毎日のログイン記念</p>'+btn(state.lastDaily===dateKey()?'受け取り済み':'プレゼントを受け取る','daily',{disabled:state.lastDaily===dateKey()}));
+ h+=card('<h3>音と表示</h3><label class="setting">効果音<input id="sfx" type="checkbox" '+(state.settings.sfx?'checked':'')+'></label><label class="setting">BGM<input id="bgm" type="checkbox" '+(state.settings.bgm?'checked':'')+'></label><label class="setting">音量<input id="volume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"></label>');
+ h+=card('<h3>セーブ・オフライン</h3><p id="saveInfo" class="saveInfo"></p><p id="offlineInfo" class="saveInfo"></p><div class="rowbuttons">'+btn('今すぐ保存','save')+btn('書き出し','export')+btn('読み込み','import')+'</div>'+(state.legacy?'<div class="warning">旧バージョンの素材・報酬・施設等は保管中。精算方法・生産倍率は次回の確認事項です。現在の簡易収益のままテストできます。</div><div class="rowbuttons">'+btn('移行前データを書き出す','legacyExport')+'</div>':''));
+ let aw=Object.entries(state.away);if(aw.length)h+=card('<h3>旧おでかけの記録</h3>'+aw.map(([id,j])=>'<p>'+esc((get(id)||state.archive[id])?.name||id)+'：'+(j.returned?'帰還済み（報酬保管）':'帰還まで <span data-end="'+j.end+'">'+clock(j.end)+'</span>')+'</p>').join(''));
+ if(TEST_ENABLED)h+=card('<h3>テストプレイ</h3><p>通常牧場と完全に別のセーブです。</p><div class="rowbuttons">'+btn('通常牧場','mode:normal',{disabled:mode==='normal'})+btn('テスト再開','mode:test',{disabled:mode==='test'})+btn('新規テスト','resetTest')+'</div>');
+ if(blocked)h='<div class="warning">データ保護のため自動保存を停止しています。正常なバックアップを読み込んでください。</div>'+h;
+ $('otherContent').innerHTML=h;updateSaveInfo()
 }
-function extraRender(){
- oldExtraRender();
- let h=$('album35'),open=new Set([...h.querySelectorAll('details[open]')].map(v=>v.querySelector('summary').textContent));
- let html=breedPanel()+card('素材',inventory());
- if(x.egg)html+=card('旧交配',clockText(x.egg.end),btn('孵化','hatch',remaining(x.egg.end)>0));
- html+=card('特製エサ　'+(x.specialFood||0)+'個','牧場Lv.15で解放 ・ 交配専用<br>レア以上の確率が10%から15%に上がります。','<button class="buy" id="specialBuy" data-act="specialbuy" '+(farmLevel()<15||coins<1000?'disabled':'')+'>1個購入　1,000 G</button>');
- $('labContent').innerHTML=html;html='<details><summary>進化　'+animals.length+'匹</summary>'+animals.map(a=>{
- let e=x.evo[a.id]||0,n=5*(e+1),k=['wood','gem','relic'][e];
- return card(tag(a)+' ・ '+tiers[e],'おでかけXP '+(x.xp[a.id]||0)+(k?'<br>必要 Lv.'+n+' ／ XP '+3*(e+1)+' ／ '+mats[k]+n+'個':''),btn(k?'進化':'最大','evo:'+a.id,!k||a.level<n||(x.xp[a.id]||0)<3*(e+1)||x.mat[k]<n))
- }).join('')+'</details>';
- html+=book34()+card('希少度図鑑　'+Object.keys(x.raritySeen||{}).length+'/5',ranks.map((v,i)=>(x.raritySeen?.[i]?'✓ ':'？ ')+v+'　生産 +'+[0,2,5,10,20][i]+'%').join('<br>'));
- let all=[...animals,...Object.values(x.archive||{})];
- html+=card('なかよし記念',all.filter(a=>x.care[a.id]?.aff===100).map(a=>'🏅 '+tag(a)).join(' / ')||'なつき度100で記念マークを獲得');
- html+=card('里親に送り出した仲間',Object.values(x.archive||{}).map(a=>esc(a.name)+' '+shortID(a)+' ／ '+appearance34(a)+' ／ 第'+a.generation+'世代').join('<br>')||'なし')+card('旧図鑑',Object.keys(x.pets).map(esc).join(' / ')||'なし');
- h.innerHTML=html;
- h.querySelectorAll('details').forEach(v=>v.open=open.has(v.querySelector('summary').textContent))
+function render(){if(page==='farm')renderFarm();if(page==='animals')renderAnimals();if(page==='book')renderBook();if(page==='other')renderOther();update()}
+let ac,beat=0;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}}
+function tone(f,t=.09,delay=0,vol=.12){if(!ac||ac.state!=='running')return;let o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+delay;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.0001,vol*state.settings.volume),at);g.gain.exponentialRampToValueAtTime(.0001,at+t);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+t)}
+function sound(k){if(!state.settings.sfx)return;let seq={tap:[880,1320],buy:[440,660],birth:[523,659,784,1047,1568,2093],win:[440,660,880],combo:[660,880,1100,1320],pet:[523,659,784],feed:[330,392,330]}[k]||[660];seq.forEach((f,i)=>tone(f,.09,i*.07))}
+function helpTap(){if(blocked)return toast('保存停止中です');tick(state);let prev=currentCombo();combo=prev+1;lastTap=Date.now();let g=tapGain(state,combo);earn(state,g);state.taps++;if(comboMult(combo)>comboMult(prev)){sound('combo');toast(combo+' コンボ！ ×'+comboMult(combo))}else sound('tap');let f=$('float');f.textContent='+'+fmt(g);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');if(!state.animals.length)renderFarm();update();if(Date.now()-lastSave>1000)save()}
+function action(cmd){
+ let [op,id,d,i]=cmd.split(':'),a=get(id);
+ if(op==='tab')return navigate(id);if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup'),old:localStorage.getItem(oldKey()),oldBackup:localStorage.getItem(oldKey()+'Backup')},'dot_farm_recovery_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_6_'+mode+'.json')}
+ if(op==='legacyExport'&&state.legacy)return download(state.legacy.source,'dot_farm_before_3_6_'+mode+'.json');
+ if(op==='import')return $('file').click();if(op==='mode')return switchMode(id);if(op==='resetTest')return switchMode('test',true);
+ if(op==='bookOpen'){bookOpen=bookOpen===id?'':id;return render()}
+ if(op==='hint'){let found=state.book[key(id,d,+i)],v=animal(id,{[d]:+i});return openModal(label(id,d,+i),'<div class="bigportrait">'+img(v,1,190)+'</div><p>'+ (found?'図鑑に登録済みの特徴です。':d==='size'?'大きさは親のサイズと関係なく決まります。': 'この特徴を持つ親がいれば引き継ぎやすく、持っていなくても交配で変化することがあります。')+'</p>','hint')}
+ if(op==='pose'&&discoveries(state,id)===17)return openModal(TYPES[id].name+' コンプリート！','<div class="bigportrait">'+img(animal(id),1,190,'complete')+'</div><p style="text-align:center">✿ すべての特徴を発見！　おめでとう ✿</p>');
+ if(op==='detail')return detail(id);if(op==='shop')return shop();if(op==='breed')return breed(id);if(op==='birth')return birthModal();
+ if(op==='favoriteFilter'){favoriteFilter=!favoriteFilter;return render()}if(op==='selectionMode'){selectionMode=!selectionMode;selected.clear();return render()}if(op==='selectAll'){for(let a of filterList())selected.add(a.id);return render()}
+ if(blocked)return toast('保存を停止しています');tick(state);
+ if(op==='tap')return helpTap();
+ if(op==='buy'){let v=buy(state,id);if(!v)return toast('コイン・飼育枠を確認してください');sound('buy');storeAndRender();if(modalType==='shop')shop();return toast(v.name+'が仲間入り！')}
+ if(op==='startBreed'){if(!startBreed(state,get(pa),get(pb)))return toast('交配条件を確認してください');closeModal();sound('buy');storeAndRender();return toast('赤ちゃんを楽しみに待とう！')}
+ if(op==='birthDone'||op==='birthName'){if(!a)return;if(op==='birthName'){let str=prompt('赤ちゃんの名前',a.name);if(str===null)return;a.name=str.trim().slice(0,24)||a.name}state.births=state.births.filter(b=>b.id!==id);closeModal();storeAndRender();return}
+ if(op==='daily'){let day=dateKey();if(state.lastDaily===day)return;let y=new Date();y.setDate(y.getDate()-1);state.dailyStreak=state.lastDaily===dateKey(+y)?state.dailyStreak+1:1;state.lastDaily=day;let n=100*state.dailyStreak;earn(state,n);sound('win');toast('今日のプレゼント　+'+money(n))}
+ else if(op==='claim'||op==='claimAll'){let n=0;for(let m of ready(state))if(op==='claimAll'||m[0]===id){claim(state,m[0]);n+=m[3]}if(n){sound('win');toast('ミッション報酬　+'+money(n))}}
+ else if(op==='batch'){let need=state.animals.filter(a=>selected.has(a.id)&&a.aff<100&&!away(state,a)).length*FOOD_PRICE;if(id==='feed'&&state.coins<need)return toast('コインが足りません');let n=0;for(let v of state.animals.filter(v=>selected.has(v.id)))if(careFor(state,v,id)){n++;reactions[v.id]={type:id,until:Date.now()+1600}}sound(id);toast(n+'匹のお世話をしました')}
+ else if(a){
+  if(op==='pet'||op==='feed'){if(!careFor(state,a,op))return toast('お世話できる状態を確認してください');reactions[id]={type:op,until:Date.now()+1800};sound(op);toast(a.name+(op==='pet'?'が喜んでいます！':'がエサを食べました！'))}
+  else if(op==='level'){let p=levelPrice(a);if(state.coins<p||a.level>=1000)return;state.coins-=p;a.level++;sound('buy');toast(a.name+' Lv.'+a.level)}
+  else if(op==='rename'){let str=prompt('名前を変更',a.name);if(str===null)return;a.name=str.trim().slice(0,24)||a.name}
+  else if(op==='star')a.favorite=!a.favorite;
+  else if(op==='adopt'){if(a.favorite||busy(state,a)||!confirm(a.name+'を里親に送り出しますか？ 図鑑と親子の記録は残ります。'))return;if(adopt(state,a)){selected.delete(id);closeModal();toast('里親に送り出しました')}}
+  else return
+ }else return;
+ storeAndRender();if(modalType==='detail:'+id&&get(id))detail(id)
 }
-
-function individualAction(cmd){let [op,id]=cmd.split(':'),a=owned(id);if(!['purchase','level','sex','favorite','release','newbreed','specialbreed','specialbuy'].includes(op))return false;if(op==='purchase'){let sp=species.find(s=>s.id===id);if(!sp||!unlocked(sp)||animals.length+(x.breeding?1:0)>=capacity())return true;let price=Math.floor(sp.base*Math.pow(1.5,animals.filter(a=>a.species===id).length));if(coins<price)return true;let sex=sexChoice[id]||'F';if(!['M','F'].includes(sex))return true;coins-=price;shop35=false;chosen35.clear();for(let k in filters35)if(k!=="food")filters35[k]="";opened34.add(id);let n=makeIndividual(id,{sex,acquired:Date.now()});animals.push(n);care(n);let first=!x.discoveries?.[id+":0:0"];remember(n);if(first)toast("図鑑に初登録！ "+sp.name);questProgress.upgrade++;questProgress.animal++}else if(op==='level'&&a){if(coins<cost(a)||a.level>=1000)return true;coins-=cost(a);a.level++;questProgress.upgrade++;questProgress.animal++}else if(op==='sex'&&a&&!a.sex){let v=sexChoice['old_'+id]||'F';if(['M','F'].includes(v)&&confirm(care(a).name+'を'+(v==='M'?'オス':'メス')+'にします。あとから変更できません。'))a.sex=v}else if(op==='favorite'&&a)a.favorite=!a.favorite;else if(op==='release'&&a&&!a.favorite&&!busy(a.id)){if(!confirm(care(a).name+'（'+shortID(a)+'）を里親に送り出しますか？ 元に戻せません。図鑑と家系には残ります。'))return true;x.archive??={};x.archive[a.id]={id:a.id,species:a.species,color:a.color,pattern:a.pattern,rarity:a.rarity,generation:a.generation,parents:a.parents,sex:a.sex,born:a.born,acquired:a.acquired,name:care(a).name};remember(a);x.bestLevel=Math.max(x.bestLevel||0,animals.reduce((s,v)=>s+v.level,0));animals.splice(animals.indexOf(a),1)}else if(op==='specialbuy'){if(farmLevel()<15||coins<1000)return true;coins-=1000;x.specialFood=(x.specialFood||0)+1}else if(op==='newbreed'||op==='specialbreed'){let p=owned(parentA),q=owned(parentB);if(p?.sex==='F')[p,q]=[q,p];let special=op==='specialbreed';if(farmLevel()<5||x.breeding||x.egg||animals.length>=capacity()||x.mat.seed<5||!eligible(p,q)||special&&(farmLevel()<15||!(x.specialFood>0))){toast('交配条件を確認してください');return true}let rarity=rollRarity(special);x.mat.seed-=5;if(special)x.specialFood--;x.breeding={species:p.species,parents:[p.id,q.id],end:Date.now()+minutes34[p.species]*60000,child:{sex:Math.random()<.5?'M':'F',generation:Math.max(p.generation,q.generation)+1,parents:[p.id,q.id],color:inherit(p.color,q.color,5,rarity),pattern:inherit(p.pattern,q.pattern,4,rarity),rarity}}}save(false);render();return true}
-
-load();if(x.migrationNotice)modal("牧場リニューアル",x.migrationNotice);render();document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>navigate(b.dataset.tab));navigate('animals');setInterval(()=>{tick();refresh()},1000);setInterval(updateCombo,200);setInterval(()=>{if(!document.hidden&&group==='animals'&&$('animals').classList.contains('active'))draw()},100);setInterval(()=>save(false),5000);document.addEventListener('visibilitychange',()=>{tick();save(false);if(!document.hidden)render()});window.addEventListener('pagehide',()=>{tick();save(false)});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()},{passive:false});
-
-</script><script>
-(async()=>{let n=document.createElement('div');n.className='note';n.id='offlineStatus';n.textContent='オフライン準備中';document.getElementById('status').after(n);try{if(!('serviceWorker' in navigator))throw Error('unsupported');let reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let check=async()=>{let cache=await caches.open('dot-farm:'+reg.scope+':3.5');let ok=await cache.match(new URL('index.html',reg.scope));n.textContent=ok&&navigator.serviceWorker.controller?'オフライン準備完了':'オフライン準備中：オンラインで再起動してください'};navigator.serviceWorker.addEventListener('controllerchange',check);await check();if(navigator.onLine)reg.update().catch(()=>{});}catch(e){n.textContent='オフライン準備失敗：オンラインで再起動してください'}})();</script></body></html>
+function signature(){return [level(state),...SPEC.map(k=>unlocked(state,k.id)),state.breeding?.end||0,state.births.length,state.animals.map(a=>a.id+':'+stage(a)+':'+away(state,a)).join(','),ready(state).length,dateKey()].join('|')}
+document.addEventListener('click',e=>{let b=e.target.closest?.('button[data-act]');if(!b||b.disabled)return;audio();action(b.dataset.act)});
+document.addEventListener('change',e=>{let el=e.target;if(el.id==='speciesFilter'){speciesFilter=el.value;render()}else if(el.dataset?.select){el.checked?selected.add(el.dataset.select):selected.delete(el.dataset.select);render()}else if(el.id==='parentA'){pa=el.value;pb='';breed(pa)}else if(el.id==='parentB'){pb=el.value;breed(pa)}else if(['sfx','bgm','volume'].includes(el.id)&&!blocked){state.settings[el.id]=el.id==='volume'?+el.value:el.checked;audio();save()}});
+$('field').addEventListener('click',e=>{audio();let r=$('field').getBoundingClientRect(),x=(e.clientX-r.left)*WORLD.w/r.width,y=(e.clientY-r.top)*WORLD.h/r.height,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
+$('file').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!confirm('現在の'+(mode==='test'?'テスト':'通常')+'牧場を置き換えますか？'))return;replaceData(d)}catch(err){toast('読込エラー：'+err.message)}finally{e.target.value=''}});
+window.addEventListener('storage',e=>{if(e.key===storageKey()&&e.newValue!==lastGood){blocked=true;saveError='別画面で更新されました。再起動してください。';toast(saveError);updateSaveInfo()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{if(!blocked)tick(state);render()}});
+window.addEventListener('pagehide',()=>save());document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+async function setupOffline(){if(!('serviceWorker' in navigator)){offlineStatus='オフライン準備にはHTTPSの公開ページが必要です';updateSaveInfo();return}try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let expected='dot-farm:'+new URL('./',location.href).href+':3.6';if('caches' in window&&await caches.has(expected))offlineStatus='オフライン準備完了（3.6）';else offlineStatus='キャッシュ確認中。オンラインで再起動してください'}catch(e){offlineStatus='オフライン準備に失敗しました'}updateSaveInfo()}
+load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);if(state.births.length&&!blocked)birthModal();
+setInterval(()=>{if(!blocked){tick(state);let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
+setInterval(()=>{if(state.settings.bgm&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
+function animate(){if(!document.hidden&&page==='farm')drawField($('field').getContext('2d'),state);requestAnimationFrame(animate)}
+requestAnimationFrame(animate);setupOffline();
+</script></body></html>

@@ -1,5 +1,5 @@
 const PREFIX='dot-farm:'+self.registration.scope+':';
-const CACHE=PREFIX+'3.5';
+const CACHE=PREFIX+'3.6';
 const ROOT=new URL('./',self.location.href);
 const ASSETS=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(a=>new URL(a,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})));await self.skipWaiting()})()));
