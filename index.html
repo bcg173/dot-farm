@@ -1,13 +1,28 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#285843"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.6</title><style>:root{--ink:#283e33;--green:#285843;--leaf:#87ac65;--paper:#fbf7e8;--linen:#eee7d4;--line:#c7c7aa;--peach:#eac77f;--shadow:#b8b6a0;--white:#fffdf6;--muted:#687868;font-family:ui-rounded,'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:var(--linen);font-size:15px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#285843"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.6.1</title><style>:root{--ink:#283e33;--green:#285843;--leaf:#87ac65;--paper:#fbf7e8;--linen:#eee7d4;--line:#c7c7aa;--peach:#eac77f;--shadow:#b8b6a0;--white:#fffdf6;--muted:#687868;font-family:ui-rounded,'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:var(--linen);font-size:15px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;padding-top:env(safe-area-inset-top);padding-bottom:calc(100px + env(safe-area-inset-bottom));overscroll-behavior:none}button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-weight:700;line-height:1.3}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.43;cursor:default}button:focus-visible{outline:3px solid #d79a3b;outline-offset:2px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:.025em}h3{font-size:15px}small,.subtext{font-size:12px;color:var(--muted);line-height:1.5}p{line-height:1.65}b,strong{font-variant-numeric:tabular-nums}.app{max-width:640px;margin:auto;padding:0 16px}#testBanner{background:#ffe4a4;color:#5d4b2b;padding:8px;text-align:center;font-size:12px;font-weight:800}header{display:flex;justify-content:space-between;align-items:center;padding:19px 0 15px}.brand{display:flex;align-items:center;gap:11px}.logo{display:grid;place-items:center;width:43px;height:43px;background:var(--green);color:#fbe9b2;border-radius:12px;font-size:29px;box-shadow:0 3px 0 #b0ba9c}h1{font-size:24px;letter-spacing:.07em;line-height:1.12}.brand small{font-size:10px}.version{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}.statusbar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);gap:0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px 4px;box-shadow:0 3px 0 #d7d0b7;margin-bottom:19px}.statusbar>div{padding:0 9px;min-width:0;display:flex;flex-direction:column;justify-content:center}.statusbar>div+div{border-left:1px solid #dedccc}.statusbar .balance{flex-direction:row;justify-content:flex-start;align-items:center;gap:7px}.statusbar small{display:block;font-size:10px}.statusbar strong{display:block;font-size:clamp(13px,4vw,22px);letter-spacing:-.035em;overflow-wrap:anywhere;line-height:1.32}.coinmark{color:#c99c36;font-size:24px;text-shadow:1px 1px #896525}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.quiet{background:transparent;color:var(--green);padding:7px 11px}.primary{color:white;background:var(--green);border:1px solid var(--green);box-shadow:0 2px 0 #1a4332}.scene{position:relative;background:#aecb84;overflow:hidden;border:3px solid #3e6547;border-radius:15px;box-shadow:0 4px 0 #aeb99b;aspect-ratio:720/636}.scene canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:manipulation}.sceneLabel{position:absolute;top:9px;left:10px;pointer-events:none;border-radius:7px;background:#fff8e5db;padding:4px 8px;font-size:11px;font-weight:700;color:#355741}.scene.full{position:fixed;inset:0;z-index:20;display:grid;place-items:center;border:0;border-radius:0;background:#172c25;aspect-ratio:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.scene.full canvas{width:min(100vw,calc(100dvh * 720 / 636));height:auto;max-height:100%;object-fit:contain}.scene.full #closeView{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));background:var(--paper)}.help{display:flex;justify-content:space-between;align-items:center;background:#f0d28c;border-color:#bf9a53;box-shadow:0 3px 0 #c0a46c;width:100%;margin-top:15px;min-height:54px;padding:13px 15px;color:#59452e;font-size:16px}.tapline{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:11px;margin:9px 0 16px}.float{pointer-events:none;position:absolute;top:43%;left:45%;color:#fff9ce;font-size:24px;font-weight:900;text-shadow:2px 2px #3b5937;opacity:0}.float.pop{animation:float .6s ease-out}@keyframes float{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:13px;box-shadow:0 2px 0 #d9d3bd}.card p{color:var(--muted);font-size:12px;margin-top:5px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.wrap{flex-wrap:wrap}.progress{height:8px;background:#e8e5d3;border-radius:99px;margin:10px 0;overflow:hidden}.progress>span{height:100%;display:block;border-radius:99px;background:#72a66c}.rowbuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rowbuttons button{flex:1;white-space:normal;min-width:90px;font-size:13px}.portrait{display:grid;place-items:center;background:#f1efd9;border:1px solid #e1ddc1;border-radius:12px;width:76px;height:76px;flex:none;overflow:hidden}.portrait img{image-rendering:pixelated;object-fit:contain}.petrow{display:flex;gap:12px;align-items:center}.petrow .desc{min-width:0;flex:1}.petrow h3{font-size:17px;overflow-wrap:anywhere}.traits{font-size:11px;color:var(--muted);line-height:1.5}.badge{display:inline-block;background:#e6edd6;border-radius:6px;color:#52724d;font-size:10px;padding:2px 6px;font-weight:800}.list{display:grid;gap:9px}.list .card{margin:0}.animalgroup{margin:14px 0 18px}.groupTitle{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}.groupTitle small{font-size:12px}.selectrow{display:flex;gap:8px;margin:10px 0 12px}select,input[type=text]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:8px}.selection{display:flex;align-items:center;gap:6px;font-size:12px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}.smallcheck{width:44px;height:44px;display:grid;place-items:center}.catalog{display:grid;gap:12px}.bookheader{display:flex;align-items:center;justify-content:space-between;gap:10px}.bookheader h3{font-size:18px}.notecount{background:var(--green);color:#fff;padding:6px 10px;border-radius:9px;font-size:13px;font-weight:800;white-space:nowrap}.bookrow{margin-top:13px}.bookrow>h3{font-size:12px;margin-bottom:7px;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tile{min-width:0;padding:4px 1px 6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border-radius:8px;font-size:9px;line-height:1.2;overflow-wrap:anywhere;font-weight:700;min-height:70px;border-color:#d9d9bb;background:#f5f4e7}.tile img{image-rendering:pixelated;object-fit:contain}.tile.missing{background:#eae8db;color:#777c6e;border-style:dashed}.tile.missing img{filter:brightness(0) opacity(.24)}.tile span{max-width:100%;text-align:center}.sheet .portrait{width:112px;height:112px}.sheet .petrow{align-items:flex-start}.parents{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.parent{background:#f3f2e4;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px;min-width:0}.parent .portrait{margin:auto auto 7px}.parent select{font-size:12px}.previewline{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.bigportrait{display:grid;place-items:center;height:150px;background:#e6edcf;border-radius:14px;margin:10px 0}.bigportrait img{image-rendering:pixelated;object-fit:contain}.newtraits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.newtraits span{background:#f8e1a6;border-radius:8px;padding:6px;font-size:12px}.missionrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e3dfcf}.missionrow:first-of-type{border-top:0}.missionrow button{font-size:12px}.warning{padding:11px;background:#fff0d0;border:1px solid #e2c28c;border-radius:10px;font-size:12px;line-height:1.5;margin-bottom:10px}#tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fdfaf0f7;box-shadow:0 -2px 12px #3e523820;border-top:1px solid #c6cbb4;padding:7px max(9px,calc((100vw - 620px)/2)) calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(9px)}#tabs button{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;color:#738072;min-height:54px;padding:5px 1px}#tabs button.selected{background:#e2ebd1;color:#285843}.navicon{font-size:25px;font-weight:900;line-height:1}#tabs i{position:absolute;right:10%;top:2px;background:#be604e;color:#fff;border-radius:12px;font-size:10px;font-style:normal;padding:3px 6px}.shade{position:fixed;inset:0;z-index:30;background:#23352ab0;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--paper);max-width:620px;width:100%;border-radius:19px 19px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 -5px 20px #16251e55}.sheet .sectionhead{position:sticky;top:-18px;background:var(--paper);padding:5px 0;z-index:2}#toast{pointer-events:none;position:fixed;z-index:45;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));max-width:90vw;transform:translate(-50%,12px);opacity:0;transition:opacity .16s,transform .16s;background:#294a38;color:white;border-radius:10px;padding:10px 15px;white-space:normal;text-align:center;font-weight:700;font-size:13px;box-shadow:0 2px 8px #23352a55}#toast.show{opacity:1;transform:translate(-50%,0)}.saveInfo{font-size:12px;color:var(--muted);margin:6px 0}.setting{display:flex;align-items:center;justify-content:space-between;min-height:48px}.setting input[type=range]{width:50%}@media(min-width:550px){.scene{max-height:540px}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+
+/* Primary farm action and unobtrusive breeding status. */
+.farmActions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.farmActions button{padding:8px 10px;font-size:13px;white-space:nowrap}
+#farm .sectionhead{gap:6px}
+#farm .sectionhead h2{font-size:19px}
+.farmBreedStatus{display:flex;align-items:center;gap:10px;background:#fff4ed;border:1px solid #e7b9b5;border-radius:12px;margin-top:12px;padding:10px 12px;color:#804c4d}
+.farmheart{font-size:24px;color:#d65d73;flex-shrink:0}
+.farmBreedStatus>div:nth-child(2){min-width:0;flex:1}
+.farmBreedStatus b,.farmBreedStatus small{display:block;overflow-wrap:anywhere}
+.farmBreedStatus small{font-size:11px;color:#946c68}
+.breedtime{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.breedtime strong{font-size:18px;letter-spacing:.02em}
+@media(max-width:355px){.farmActions button{padding:8px 7px;font-size:12px}#farm .sectionhead h2{font-size:17px}.farmActions{gap:4px}}
 </style></head>
 <body><div id="testBanner" hidden>テスト牧場　通常プレイとは別保存</div>
-<div class="app"><header><div class="brand"><span class="logo">✿</span><div><h1>ドット牧場</h1><small>動物たちと、のんびり暮らそう。</small></div></div><span class="version">Ver.3.6</span></header>
+<div class="app"><header><div class="brand"><span class="logo">✿</span><div><h1>ドット牧場</h1><small>動物たちと、のんびり暮らそう。</small></div></div><span class="version">Ver.3.6.1</span></header>
 <div class="statusbar"><div class="balance"><span class="coinmark">●</span><div><small>コイン</small><strong id="coins">0</strong></div></div><div><small>毎秒</small><strong id="rate">0</strong></div><div><small>牧場 Lv.</small><strong id="farmLevel">1</strong></div></div>
 <main id="main">
-<section id="farm" class="page"><div class="sectionhead"><div><h2>わたしの牧場</h2><span id="farmCount" class="subtext"></span></div><button data-act="view" class="quiet">鑑賞 ⛶</button></div>
+<section id="farm" class="page"><div class="sectionhead"><div><h2>わたしの牧場</h2><span id="farmCount" class="subtext"></span></div><div class="farmActions"><button data-act="shop" class="primary">＋ お迎え</button><button data-act="view" class="quiet">鑑賞 ⛶</button></div></div>
 <div id="sceneWrap" class="scene"><canvas id="field" width="720" height="636" aria-label="動物たちが散歩する牧場"></canvas><div class="sceneLabel" id="timeLabel">牧場</div><button id="closeView" class="quiet" data-act="view" hidden>✕ 閉じる</button><div id="float" class="float" aria-live="off"></div></div>
+<div id="farmBreedStatus" class="farmBreedStatus" hidden></div>
 <button id="tap" class="help" data-act="tap"><span>✦　牧場のお手伝い</span><b id="tapGain">+1 G</b></button><div class="tapline"><span id="combo">コンボ 0</span><span>動物をタップしてもお手伝い♪</span></div><div id="farmContent"></div>
 </section>
 <section id="animals" class="page" hidden><div class="sectionhead"><div><h2>どうぶつ</h2><span id="animalCount" class="subtext"></span></div><button data-act="shop" class="primary">＋ お迎え</button></div><div id="animalContent"></div></section>
@@ -17,7 +32,7 @@
 <nav id="tabs" aria-label="メインメニュー"><button data-act="tab:farm" data-tab="farm" class="selected"><span class="navicon">⌂</span>牧場</button><button data-act="tab:animals" data-tab="animals"><span class="navicon">♡</span>どうぶつ<i id="birthBadge" hidden>1</i></button><button data-act="tab:book" data-tab="book"><span class="navicon">▤</span>図鑑</button><button data-act="tab:other" data-tab="other"><span class="navicon">☷</span>その他<i id="missionBadge" hidden>0</i></button></nav>
 <div id="modal" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sectionhead"><h2 id="modalTitle"></h2><button class="quiet" data-act="close" aria-label="閉じる">✕</button></div><div id="modalBody"></div></div></div><div id="toast" role="status" aria-live="polite"></div><input id="file" type="file" accept=".json,application/json" hidden>
 <script>'use strict';
-const VERSION='3.6', TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
+const VERSION='3.6.1', OFFLINE_MULTIPLIER=.05, OFFLINE_CAP=8*3600000, TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
 const SPEC=[
  ['chicken','にわとり',10,1,0,10,['白','茶','黒','クリーム','金'],['ふつう','巨大トサカ','ふわふわ羽毛','豪華な尾羽']],
  ['rabbit','うさぎ',60,2,0,15,['白','茶','灰','黒','ピンク'],['ふつう','長い耳','垂れ耳','まんまる体型']],
@@ -62,9 +77,15 @@ function totalRate(s,t=Date.now()){return s.animals.reduce((n,a)=>n+rate(a,t),0)
 function earn(s,n){if(!Number.isFinite(n)||n<=0)return;s.coins+=n;s.lifetime+=n;s.farmXP+=n}
 function birth(s){let b=s.breeding;if(!b)return;const a=animal(b.species,{...b.child,born:b.end,acquired:b.end});if(b.guarantee&&missing(s,a.species).length&&DIMS.every(d=>s.book[key(a.species,d,a[d])])){let v=pick(missing(s,a.species));a[v.d]=v.i}if(!s.animals.some(v=>v.id===a.id)){s.animals.push(a);let news=remember(s,a);s.miss[a.species]=news.length||!missing(s,a.species).length?0:Math.min(3,(s.miss[a.species]||0)+1);s.births.push({id:a.id,news,time:b.end})}s.breeding=null}
 function income(s,start,end,calc=rate,extraCuts=[]){let n=0;for(let a of s.animals){let cuts=[start,end,...[a.born,a.born+BABY,a.born+ADULT,...extraCuts].filter(t=>t>start&&t<end)].sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++)n+=calc(a,(cuts[i]+cuts[i-1])/2)*(cuts[i]-cuts[i-1])/1000}return n}
-function tick(s,now=Date.now()){let start=Math.max(Math.min(s.last||now,now),now-8*HOUR);let before=s.breeding?.end;if(before!=null&&before<=start)birth(s);
- if(s.breeding&&s.breeding.end<=now){let mid=Math.max(start,s.breeding.end);earn(s,income(s,start,mid));birth(s);earn(s,income(s,mid,now))}else earn(s,income(s,start,now));
- s.last=Math.max(s.last||0,now);for(let j of Object.values(s.away))if(j.end<=now)j.returned=true}
+// A settlement is atomic. Growth and births use real timestamps; only earned coins are scaled.
+function tick(s,now=Date.now(),offline=false){
+ let start=Math.max(Math.min(s.last||now,now),now-OFFLINE_CAP),mult=offline?OFFLINE_MULTIPLIER:1,n=0;
+ let before=s.breeding?.end;if(before!=null&&before<=start)birth(s);
+ if(s.breeding&&s.breeding.end<=now){let mid=Math.max(start,s.breeding.end);n+=income(s,start,mid);birth(s);n+=income(s,mid,now)}else n+=income(s,start,now);
+ let gain=n*mult;earn(s,gain);
+ s.last=Math.max(s.last||0,now);for(let j of Object.values(s.away))if(j.end<=now)j.returned=true;
+ return gain
+}
 function buy(s,k){if(!TYPES[k]||!room(s)||!unlocked(s,k))return false;let p=purchasePrice(s,k);if(s.coins<p)return false;let a=animal(k);s.coins-=p;s.animals.push(a);remember(s,a);return a}
 function startBreed(s,a,b,t=Date.now()){if(s.breeding||!room(s)||!partners(s,a,t).includes(b))return false;let k=a.species,p=TYPES[k].base;if(s.coins<p)return false;s.coins-=p;s.breeding={species:k,parents:[a.id,b.id],child:childTraits(s,a,b),guarantee:(s.miss[k]||0)>=3&&missing(s,k).length>0,end:t+TYPES[k].minutes*60000};return true}
 function comboMult(n){return n>=100?1.5:n>=50?1.3:n>=25?1.2:n>=10?1.1:1}
@@ -89,7 +110,9 @@ function validate(s){
 function oldGrowth(d,a,t){if(!a.born)return 1;let v=t-a.born;return /^3\.4(?:$|[-.])/.test(d.release||'')?v<HOUR?0:v<6*HOUR?.5:1:stage(a,t)}
 function oldRate(d,a,t){let x=d.extra||{},u=id=>d.upgrades.find(v=>v.id===id)?.level||0,pre35=!/^3\.5(?:$|[-.])/.test(d.release||''),c=x.care?.[a.id];return TYPES[a.species].rate*(pre35?1:.5)*a.level*oldGrowth(d,a,t)*(1+[0,.02,.05,.1,.2][a.rarity||0])*(1+.5*(x.evo?.[a.id]||0))*((a.species==='duck'&&d.claimed?.pond||a.species==='fox'&&d.claimed?.forest)?1.25:1)*(1+u('windmill')*.1)*(1+.25*(x.rebirth||0)+.03*Object.keys(x.decor||{}).length+.05*Object.keys(x.pets||{}).length)*(1+(t>=x.feedStart&&t<x.feedEnd?.25:0)+(c&&t>=c.start&&t<c.end?c.bonus||0:0))}
 function migrate(d,mode,now=Date.now()){
- if(d?.release===VERSION){validate(d);if(d.playMode!==mode)throw Error('別モード');return clone(d)}
+ if(d?.release===VERSION||d?.release==='3.6'){
+  if(d.playMode!==mode)throw Error('別モード');let migrated=clone(d);migrated.release=VERSION;return validate(migrated)
+ }
  if(!d||![2,3].includes(d.version)||!rawNum(d.coins)||!Array.isArray(d.animals)||!Array.isArray(d.upgrades)||d.playMode&&d.playMode!==mode)throw Error('旧セーブ');
  for(let a of d.animals)if(!a||!idOK(a.id)||!Number.isInteger(a.level)||a.level<0||a.level>1000||!own(TYPES,a.species||a.id))throw Error('旧個体');if(new Set(d.animals.map(a=>a.id)).size!==d.animals.length)throw Error('旧ID重複');
  let s=fresh(mode,now),x=d.extra||{};for(let k of ['coins','lifetime','farmXP','taps','dailyStreak'])if(d[k]!=null){if(!rawNum(d[k]))throw Error(k);s[k]=d[k]}s.lifetime=d.lifetime??d.coins;s.farmXP=d.farmXP??s.lifetime;s.lastDaily=d.lastDaily||'';s.settings={sfx:x.sfx!==false,bgm:!!x.bgm,volume:x.volume??.35};s.legacy={source:clone(d),migratedAt:now,accrued:0};
@@ -132,17 +155,54 @@ function sprite(a,stage=1,frame=-1,pose=''){
  let bird=k==='chicken'||k==='duck',sleep=pose==='sleep',eat=pose==='eat',joy=pose==='joy'||pose==='complete',complete=pose==='complete';
  let step=frame<0?0:[-1,0,1,0][frame],lift=frame<0?0:[0,1,0,1][frame];
  if(complete){step=1;lift=2}
- let foot=N-3,legs=(big?(k==='horse'?10:6):bird?4:3)-(baby?2:young?1:0);
- let w=(big?29:18)-(baby?big?10:6:young?big?5:3:0),h=(big?19:12)-(baby?4:young?2:0);
- if(shape===1&&k==='sheep'){w+=5;h+=5}
- if(shape===2&&k==='chicken'){w+=3;h+=3}
+ // Species-specific anatomy: width, depth, leg length and rear-to-front body profiles.
+ // The bitmap is still 32px / 48px. Color, pattern, shape and size indices do not change.
+ const anatomy={
+  chicken:[17,14,4],rabbit:[19,12,3],cow:[31,17,10],sheep:[30,20,7],
+  pig:[31,19,5],duck:[22,9,3],horse:[29,14,13],fox:[22,9,4]
+ };
+ let foot=N-3,[aw,ah,al]=anatomy[k],legs=Math.max(2,al-(baby?3:young?1:0));
+ let w=aw-(baby?big?9:5:young?big?5:3:0),h=ah-(baby?4:young?2:0);
+ if(shape===1&&k==='sheep'){w+=4;h+=5}
+ if(shape===2&&k==='chicken'){w+=2;h+=3}
  if(shape===3&&['rabbit','pig'].includes(k)){w+=3;h+=4}
- let x0=Math.floor((N-w)/2)-(big?4:2),y0=foot-legs-h+(sleep?legs:0)-lift;
+ let x0=Math.max(k==='fox'?6:3,Math.floor((N-w)/2)-(big?4:2)),y0=foot-legs-h+(sleep?legs:0)-lift;
+ // Each row has different left/right boundaries; squarer cattle, upright hens,
+ // flat ducks, tapered foxes and a deeper hindquarter for rabbits.
+ const profiles={
+ chicken:[[.42,.79],[.16,.96],[.03,1],[.04,.93],[.27,.76]],
+ rabbit:[[.12,.71],[.00,.91],[.00,1],[.04,.92],[.17,.71]],
+ cow:[[.13,.86],[.02,.99],[.02,.99],[.05,.95],[.14,.88]],
+ sheep:[[.17,.85],[.02,.98],[.0,1],[.02,.97],[.19,.86]],
+ pig:[[.21,.77],[.06,.93],[0,1],[.04,.97],[.20,.84]],
+ duck:[[.29,.61],[.11,.96],[.01,1],[.04,.9],[.30,.70]],
+ horse:[[.07,.87],[.01,.98],[.06,1],[.16,.88],[.29,.80]],
+ fox:[[.22,.81],[.03,.97],[.0,1],[.07,.95],[.32,.84]]
+ };
+ function bodyEdge(j){let t=clamp(j/Math.max(1,h-1),0,1)*4,i=Math.min(3,Math.floor(t)),f=t-i,p=profiles[k];return [Math.round(w*(p[i][0]*(1-f)+p[i+1][0]*f)),Math.round(w*(p[i][1]*(1-f)+p[i+1][1]*f))]}
+ function body(){
+  for(let j=0;j<h;j++){
+   let [L,R]=bodyEdge(j),lo=L+1,hi=R-1;
+   r(x0+L,y0+j,R-L,1,ink);
+   if(j===0||j===h-1||hi<=lo)continue;
+   for(let i=lo;i<hi;i++){
+    let u=(i+.5)/w,v=(j+.5)/h,q=(u-.42)**2/.19+(v-.31)**2/.24;
+    // A small curved highlight and shaded underside rather than identical horizontal stripes.
+    let lit=(j===h-2||i===hi-1||q>1.25&&v>.53)?shade:q<.40&&v<.46?glow:fur;
+    let patterned=j>=2&&j<h-2&&i>lo&&i<hi-1&&(
+      pattern===1&&(((u-.27)**2+(v-.32)**2<.038)||((u-.67)**2+(v-.60)**2<.038))||
+      pattern===2&&u<.44||pattern===3&&(i+Math.floor(j/3))%(big?8:5)<(big?3:2));
+    if(patterned)lit=lit===shade?tint(mark,-20):mark;
+    r(x0+i,y0+j,1,1,lit)
+   }
+  }
+ }
+ function poly(points,col){let min=Math.floor(Math.min(...points.map(p=>p[1]))),max=Math.ceil(Math.max(...points.map(p=>p[1])));for(let y=min;y<=max;y++){let xs=[];for(let i=0;i<points.length;i++){let [x1,y1]=points[i],[x2,y2]=points[(i+1)%points.length];if((y1<=y+.5&&y2>y+.5)||(y2<=y+.5&&y1>y+.5))xs.push(x1+(x2-x1)*(y+.5-y1)/(y2-y1))}xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2)r(Math.round(xs[i]),y,Math.max(1,Math.round(xs[i+1])-Math.round(xs[i])),1,col)}}
  function puff(x,y,w,h,f=fur,s=tint(f,-34)){o(x,y,w,h,ink);o(x+1,y+1,w-2,h-2,s);o(x+1,y+1,w-2,h-4,f)}
  function ear(x,y,w,h){puff(x,y,w,h);r(x+2,y+2,Math.max(1,w-4),Math.max(1,h-4),pink)}
  let tail=y0+3+(frame===2?1:0);
- if(k==='fox'){puff(0,tail-(shape===1?10:3),shape===1?15:11,shape===1?17:8);o(1,tail-(shape===1?9:2),shape===1?6:4,shape===1?13:5,'#fff6dc')}
- if(bird){puff(x0-2,tail-4,7,8);if(!baby&&k==='chicken')puff(x0,tail-6,5,9);
+ if(k==='fox'){let ty=tail-(shape===1?11:5),tw=shape===1?16:12,th=shape===1?17:10;puff(0,ty,tw,th);o(1,ty+1,shape===1?6:5,th-3,'#fff6dc');l(2,ty+th-3,tw-3,ty+th-4,shade)}
+ if(bird){if(k==='chicken'){puff(x0-3,tail-5,7,10);puff(x0-1,tail-8,6,12)}else{poly([[x0-3,tail-2],[x0+5,tail-3],[x0+8,tail+5],[x0+1,tail+4]],ink);poly([[x0-1,tail-1],[x0+5,tail-2],[x0+6,tail+3]],fur)}
  if(k==='chicken'&&shape===3){for(let j=0;j<3;j++)puff(Math.max(0,x0-6+j*2),Math.max(0,tail-13+j*2),6,15)}
  if(k==='duck'&&shape===3){puff(x0-4,tail-7,8,9);puff(x0-2,tail-8,6,6,'#fff2c3');o(x0,tail-6,3,3,shade)}
  }
@@ -153,19 +213,44 @@ function sprite(a,stage=1,frame=-1,pose=''){
  let near=i%2,dx=near?step:-step,j=complete&&near?3:frame===(near?1:3)?2:0;
  let fx=x0+(bird?Math.floor(w/2)-3+4*i:(i<2?2:w-7)+near*3)+dx,fy=foot-j;
  r(fx,y0+h-4, big?5:3,fy-y0-h+4,ink);r(fx+1,y0+h-3,big?3:1,fy-y0-h+1,bird?gold:near?fur:shade);
- r(fx,fy-2,big?6:4,2,ink);if(bird)r(fx,fy-2,4,1,gold)
+ r(fx,fy-2,big?6:4,2,ink);if(bird){r(fx,fy-2,k==='duck'?6:4,1,gold);if(k==='duck')r(fx-1,fy-1,7,1,ink)}if(k==='fox')r(fx,fy-5,3,4,ink);if(k==='cow'||k==='horse')r(fx,fy-3,5,3,'#48363a')
  }
- if(k==='horse')puff(x0+w-9,y0-8,11,h+4);
- if(k==='sheep')for(let j=0;j<w-3;j+=5)puff(x0+j-1,y0-3+(j%2),7,9);
- puff(x0,y0,w,h);l(x0+4,y0+2,x0+Math.floor(w/2),y0+2,glow);
- for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
- let u=(i+.5)/w,v=(j+.5)/h;
- if((2*u-1)**2+(2*v-1)**2>.68)continue;
- if(pattern===1&&(((u-.29)**2+(v-.38)**2<.023)||((u-.58)**2+(v-.7)**2<.025))||pattern===2&&u<.43||pattern===3&&(i+Math.floor(j/3))%(big?7:4)<(big?3:2))r(x0+i,y0+j,1,1,mark)
+ // Draw limbs before the trunk and species-specific structural details above it.
+ if(k==='horse'){
+  poly([[x0+w-12,y0+10],[x0+w-9,y0-12],[x0+w+2,y0-16],[x0+w+7,y0-4],[x0+w-1,y0+h]],ink);
+  poly([[x0+w-10,y0+9],[x0+w-7,y0-11],[x0+w+1,y0-14],[x0+w+5,y0-4],[x0+w-2,y0+h-2]],fur);
  }
- if(bird){l(x0+3,y0+h-5,x0+6,y0+h-3,shade);l(x0+6,y0+h-3,x0+9,y0+h-5,shade)}
- let hw=big?(baby?21:young?20:19):(baby?14:13),hh=big?17:12;
+ if(k==='sheep')for(let j=0;j<w-3;j+=5){puff(x0+j-1,y0-3+(j%3),8,9);puff(x0+j,y0+h-8+(j%2),8,9)}
+ body();
+ if(k==='chicken'){
+  // Breast and layered feathers; avoid overwriting the patterned center.
+  poly([[x0+2,y0+h-5],[x0+7,y0+h-3],[x0+w-3,y0+5],[x0+8,y0+6]],shade);
+  l(x0+4,y0+h-5,x0+9,y0+h-6,glow);
+  l(x0+5,y0+h-3,x0+9,y0+h-4,fur);
+ }
+ if(k==='duck'){
+  l(x0+3,y0+h-4,x0+12,y0+h-4,shade);l(x0+5,y0+h-2,x0+w-5,y0+h-3,glow);
+ }
+ if(k==='rabbit'){
+  // Rounded haunch and a visible rear foot, slender shoulder.
+  l(x0+2,y0+h-6,x0+6,y0+h-8,shade);l(x0+6,y0+h-8,x0+10,y0+h-3,shade);
+  if(!sleep){r(x0+1,foot-3,8,2,ink);r(x0+2,foot-3,6,1,fur)}
+ }
+ if(k==='cow'){l(x0+4,y0+2,x0+w-7,y0+2,glow);if(!sleep){o(x0+16,y0+h-2,9,5,'#cc8d87');r(x0+18,y0+h+1,1,3,ink);r(x0+22,y0+h+1,1,3,ink)}}
+ if(k==='sheep'){for(let yy=4;yy<h-4;yy+=6)for(let xx=4+(yy%4);xx<w-6;xx+=8){let [ll,rr]=bodyEdge(yy);if(xx>ll+2&&xx+4<rr-1){r(x0+xx,y0+yy,3,1,glow);r(x0+xx-1,y0+yy+1,1,2,glow);r(x0+xx+3,y0+yy+2,1,1,shade);r(x0+xx+1,y0+yy+3,2,1,shade)}}}
+ if(k==='pig'){l(x0+5,y0+h-4,x0+w-6,y0+h-3,shade);l(x0+4,y0+3,x0+12,y0+2,glow)}
+ if(k==='horse'){l(x0+3,y0+2,x0+w-10,y0+1,glow);l(x0+9,y0+h-3,x0+w-6,y0+h-4,shade)}
+ if(k==='fox'){l(x0+5,y0+h-2,x0+w-7,y0+h-2,'#fff5d9');l(x0+2,y0+2,x0+10,y0+1,glow)}
+ let hw=big?(baby?19:young?18:18):(baby?13:12),hh=big?16:11;
+ if(k==='horse'){hw=15;hh=16}
+ if(k==='cow'){hw=18;hh=17}
+ if(k==='pig'){hw=17;hh=16}
+ if(k==='sheep'){hw=16;hh=16}
+ if(k==='duck'){hw=11;hh=10}
+ if(k==='fox'){hw=11;hh=10}
  let X=Math.min(N-hw-(bird?4:big?3:1),x0+w-Math.floor(hw*.47)),Y=y0-(big?7:4)+(eat?5:0)+(sleep?2:0);
+ if(k==='horse')Y=Math.max(5,Y-8);
+ if(k==='duck'){Y=Math.max(7,Y-3);puff(X-2,Y+5,9,Math.max(8,y0+h-Y-4))}
  if(k==='rabbit')Y=Math.max(shape===1?14:10,Y);
  if(k==='rabbit'){if(shape===2){ear(X-4,Y-1,7,15);ear(X+9,Y-1,7,15)}else{let len=shape===1?18:baby?7:10;ear(X+1,Math.max(0,Y-len+3),5,len);ear(X+7,Math.max(0,Y-len+4),5,len-1)}}
  if(k==='fox'){for(let i of [X,X+8]){for(let j=0;j<(shape===2?13:7);j++)r(i+Math.max(0,Math.floor(((shape===2?12:6)-j)/3)),Math.max(0,Y-(shape===2?11:5)+j),2+Math.floor(j/2),1,ink);r(i+2,Math.max(0,Y-(shape===2?6:2)),2,shape===2?8:4,pink)}}
@@ -177,7 +262,7 @@ function sprite(a,stage=1,frame=-1,pose=''){
  if(k==='duck'&&shape===2)for(let j=0;j<3;j++)puff(X+2+j*3,Math.max(0,Y-8+j*2),4,10,glow);
  let face=k==='sheep'?'#b58769':fur;
  puff(X,Y,hw,hh,face);
- if(k==='horse'){for(let i=0;i<3;i++)puff(X-2+4*i,Y-1,7,6,'#714132');if(shape===1)for(let j=0;j<4;j++)puff(X-7+j%2,Y+4*j,9,10,'#714132');if(shape===2)for(let j=0;j<4;j++)puff(x0+2+j*7,foot-6,8,7,'#fff4de')}
+ if(k==='horse'){for(let i=0;i<3;i++)puff(X-2+4*i,Y-1,7,6,'#714132');for(let j=0;j<3;j++)puff(X-5-j,Y+4+j*5,6,8,'#714132');if(shape===1)for(let j=0;j<4;j++)puff(X-7+j%2,Y+4*j,9,10,'#714132');if(shape===2)for(let j=0;j<4;j++)puff(x0+2+j*7,foot-6,8,7,'#fff4de')}
  if(k==='sheep')for(let i=0;i<3;i++)puff(X+5*i,Y-(shape===3?9:2),shape===3?12:9,shape===3?15:7);
  if(k==='cow'&&shape===2)for(let j=0;j<4;j++)puff(X+j*4,Y-3,8,9,shade);
  if(k==='fox'&&shape===3)puff(X+1,Y+hh-3,12,9,'#fff0db');
@@ -189,9 +274,22 @@ function sprite(a,stage=1,frame=-1,pose=''){
  else{r(xx,by,2,big||baby?4:3,'#302131');r(xx,by,1,1,'#fffbea')}
  r(xx-1,by+4,3,1,pink)
  }
- if(bird){let large=k==='duck'&&shape===1;r(X+8,by+3,large?11:8,large?6:eat?4:3,ink);r(X+9,by+3,large?9:6,large?4:2,gold)}
- else if(big){let m=k==='pig'||k==='cow'?'#ffb0aa':'#ebc298';puff(X+(k==='pig'&&shape===1?2:5),by+4,k==='pig'&&shape===1?18:12,k==='pig'&&shape===1?10:7,m);for(let v of [8,13])r(X+v,by+6,2,2,ink)}
- else{r(X+6,by+3,3,2,k==='rabbit'?pink:ink);r(X+7,by+5,1,1,ink)}
+ if(bird){
+  let large=k==='duck'&&shape===1,ww=k==='duck'?(large?12:8):6;
+  r(X+7,by+3,ww+2,large?5:k==='duck'?4:3,ink);
+  r(X+8,by+3,ww,large?3:2,gold);if(k==='duck')r(X+10,by+4,1,1,'#9b6d2e')
+ }else if(k==='cow'||k==='pig'){
+  let giant=k==='pig'&&shape===1,mw=giant?18:k==='cow'?15:12,mh=giant?10:8;
+  puff(X+(giant?1:4),by+4,mw,mh,'#ffb0aa');for(let v of [7,12])r(X+v,by+6,2,2,ink)
+ }else if(k==='horse'){
+  poly([[X+6,by+2],[X+hw-2,by+1],[X+hw+1,by+8],[X+hw-5,by+11],[X+4,by+8]],ink);
+  poly([[X+7,by+3],[X+hw-3,by+2],[X+hw,by+7],[X+hw-5,by+9],[X+5,by+7]],glow);
+  r(X+hw-5,by+6,2,2,ink)
+ }else if(k==='sheep'){puff(X+5,by+4,10,7,'#e8c3a0');r(X+9,by+6,2,2,ink)}
+ else if(k==='fox'){
+  poly([[X+4,by+3],[X+hw+1,by+4],[X+hw+2,by+6],[X+6,by+8],[X+2,by+6]],ink);
+  poly([[X+5,by+4],[X+hw,by+5],[X+6,by+7],[X+3,by+6]],'#fff2d6');r(X+hw,by+5,2,2,ink)
+ }else{r(X+6,by+3,3,2,pink);r(X+7,by+5,1,1,ink)}
  if(eat){l(X+hw-2,Y+hh-1,X+hw-4,Y+hh+3,'#447c3e',2);r(X+hw-6,Y+hh,4,2,'#93c448')}
  if(complete){let xx=N-6,yy=3;r(xx,yy+2,5,1,'#cf9845');r(xx+2,yy,1,5,'#cf9845');r(xx+2,yy+2,1,1,'#fff5ba');if(k==='rabbit'||k==='sheep'||k==='fox'){r(3,3,2,2,'#f3b46b');r(2,4,4,1,'#f3b46b')}else{r(2,4,4,1,'#e7af56');r(3,3,2,3,'#e7af56')}}
  if(sprites.size>800)sprites.clear();sprites.set(key,pic);return pic
@@ -260,10 +358,11 @@ function landscape(s,decor={}){
 
 // World space, size-aware collision rectangles. Larger reserve sizes include idle bobbing.
 const WORLD={w:720,h:636,blocks:[{x:0,y:0,w:720,h:232},{x:505,y:225,w:215,h:111},{x:0,y:608,w:720,h:28}]};
-let walkers=new Map(),hits=[],sceneBg=null,sceneHour=-1,lastFrame=0,sceneSig='',fieldScale=1,reactions={};
+let walkers=new Map(),hits=[],sceneBg=null,sceneHour=-1,lastFrame=0,sceneSig='',fieldScale=1,reactions={},courtshipKey='',courtshipSince=0;
+function courtship(s,t=Date.now()){return s.breeding&&s.breeding.end>t?s.breeding.parents:[] }
 function displayAnimals(s,t=Date.now()){
  let list=s.animals.filter(a=>!away(s,a,t));if(list.length<=20)return list;
- let baby=list.filter(a=>stage(a,t)<1).at(-1),focus=baby?[baby,...list.filter(a=>baby.parents.includes(a.id))]:[],offset=Math.floor(t/18000)%list.length;
+ let pair=courtship(s,t).map(id=>list.find(a=>a.id===id)).filter(Boolean),baby=list.filter(a=>stage(a,t)<1).at(-1),focus=[...pair,...(baby?[baby,...list.filter(a=>baby.parents.includes(a.id))]:[])],offset=Math.floor(t/18000)%list.length;
  return [...new Set([...focus,...Array.from({length:20},(_,i)=>list[(offset+i)%list.length])])].slice(0,20)
 }
 function spriteSize(a,t,displayScale){return Math.round(sizes[a.species]*SCALE[a.size]*(stage(a,t)===0?.77:stage(a,t)===.5?.89:1)*displayScale)}
@@ -273,9 +372,19 @@ function validSpot(x,y,r,id,map=walkers){
  let f=footprint(x,y,r);if(f.x<2||f.y<232||f.x+f.w>718||f.y+f.h>606||WORLD.blocks.some(b=>overlaps(f,b)))return false;
  for(let [k,v] of map)if(k!==id&&overlaps(f,footprint(v.x,v.y,v.r)))return false;return true
 }
-function layout(list,t,scale,keep=false){
+function layout(list,t,scale,keep=false,pair=[]){
  let old=walkers;walkers=new Map();
- if(keep)for(let a of list){let p=old.get(a.id),r=Math.ceil(spriteSize(a,t,scale)/2)+5;if(p&&validSpot(p.x,p.y,r,a.id))walkers.set(a.id,{...p,r})}let grid=[];
+ // Reserve the courting couple first. The meadow center is clear of the pond and barn.
+ // Their real collision rectangles remain separated; the brief sidestep fits inside the reserve.
+ if(pair.length===2){
+  let a=list.find(v=>v.id===pair[0]),b=list.find(v=>v.id===pair[1]);
+  if(a&&b){let ra=Math.ceil(spriteSize(a,t,scale)/2)+5,rb=Math.ceil(spriteSize(b,t,scale)/2)+5,gap=ra+rb+8;
+   let x=360-gap/2,y=462;
+   walkers.set(a.id,{x,y,r:ra,dir:1,wait:t,phase:0,courting:true});
+   walkers.set(b.id,{x:x+gap,y,r:rb,dir:-1,wait:t,phase:0,courting:true});
+  }
+ }
+ if(keep)for(let a of list){let p=old.get(a.id),r=Math.ceil(spriteSize(a,t,scale)/2)+5;if(!walkers.has(a.id)&&p&&validSpot(p.x,p.y,r,a.id))walkers.set(a.id,{...p,r,courting:false,...(p.courting?{goal:null,wait:t+300}:{})})}let grid=[];
  for(let y of [282,372,462,552])for(let x of [44,134,224,314,404,494,584,674])grid.push({x,y});
  let index=0;
  // parents first, choose a nearby free spot for offspring
@@ -288,36 +397,72 @@ function layout(list,t,scale,keep=false){
 function drawField(c,s,t=Date.now()){
  let hh=daylight(new Date(t).getHours());if(sceneHour!==hh||!sceneBg){sceneBg=landscape(hh);sceneHour=hh}
  c.imageSmoothingEnabled=false;c.drawImage(sceneBg,0,0,WORLD.w,WORLD.h);
- let list=displayAnimals(s,t),signature=list.map(a=>a.id+'@'+stage(a,t)+'@'+a.size).join(',');
- if(signature!==sceneSig||walkers.size!==list.length){let candidates=list.length<=8?[1.8,1.6,1.4,1.2,1]:list.length<=14?[1.5,1.3,1.15,1]:[1.2,1.1,1];if(walkers.size){layout(list,t,fieldScale,true)}if(!walkers.size||walkers.size!==list.length){for(let factor of candidates){layout(list,t,factor);fieldScale=factor;if(walkers.size===list.length)break}}sceneSig=signature}let scale=fieldScale;
+ let list=displayAnimals(s,t),pair=courtship(s,t),pkey=pair.join('/');
+ if(courtshipKey!==pkey){courtshipKey=pkey;courtshipSince=t}
+ let signature=pair.join('/')+'|'+list.map(a=>a.id+'@'+stage(a,t)+'@'+a.size).join(',');
+ if(signature!==sceneSig||walkers.size!==list.length){let candidates=list.length<=8?[1.8,1.6,1.4,1.2,1]:list.length<=14?[1.5,1.3,1.15,1]:[1.2,1.1,1];if(walkers.size){layout(list,t,fieldScale,true,pair)}if(!walkers.size||walkers.size!==list.length){for(let factor of candidates){layout(list,t,factor,false,pair);fieldScale=factor;if(walkers.size===list.length)break}}sceneSig=signature}let scale=fieldScale;
  let dt=clamp((t-lastFrame)/1000,0,.12);lastFrame=t;hits=[];
  for(let j=0;j<4;j++){c.fillStyle='#e2f6e3';c.fillRect(546+j*32+Math.round(5*Math.sin(t/910+j)),268+j*6,10,2)}
  for(let a of list.filter(a=>walkers.has(a.id)).sort((a,b)=>walkers.get(a.id).y-walkers.get(b.id).y)){
-  let v=walkers.get(a.id),age=stage(a,t),p=a.parents.map(id=>walkers.get(id)).find(Boolean),clock=t+v.phase,react=reactions[a.id]?.until>t?reactions[a.id].type:'',sleep=!react&&clock%(hh===3?15000:34000)<(hh===3?5000:1800);
-  if(t>=v.wait&&!sleep&&!react){
+  let v=walkers.get(a.id),age=stage(a,t),p=a.parents.map(id=>walkers.get(id)).find(Boolean),clock=t+v.phase,react=reactions[a.id]?.until>t?reactions[a.id].type:'',courting=pair.includes(a.id),sleep=!courting&&!react&&clock%(hh===3?15000:34000)<(hh===3?5000:1800);
+  if(!courting&&t>=v.wait&&!sleep&&!react){
    if(!v.goal){let follow=age<1&&p;v.goal={x:follow?p.x+(p.x>360?-1:1)*(p.r+v.r+10):40+Math.random()*640,y:follow?p.y:260+Math.random()*300};v.until=t+1800+Math.random()*4300}
    let dx=v.goal.x-v.x,dy=v.goal.y-v.y,len=Math.hypot(dx,dy),f=dt*(age<1?22:16)/Math.max(1,len);
    let m=[[dx*f,dy*f],[dx*f,0],[0,dy*f]].find(([u,w])=>Math.hypot(u,w)>.01&&validSpot(v.x+u,v.y+w,v.r,a.id));
    if(m&&t<v.until&&len>2){v.x+=m[0];v.y+=m[1];if(Math.abs(m[0])>.03)v.dir=Math.sign(m[0])}else if(dt){v.goal=null;v.wait=t+500+Math.random()*3300}
   }
-  let moving=!!v.goal&&!sleep&&!react,pose=react==='pet'?'joy':react==='feed'?'eat':sleep?'sleep':clock%4700<180?'blink':'',frame=moving?Math.floor(clock/180)%4:-1,pic=sprite(a,age,frame,pose),size=spriteSize(a,t,scale);
-  let px=Math.round(v.x),py=Math.round(v.y+size/2),top=py-size-(react==='pet'?Math.round(2+2*Math.sin(t/110)):0),breath=!moving&&clock%2700<800?1:0;
+  let moving=!courting&&!!v.goal&&!sleep&&!react,pose=react==='pet'?'joy':react==='feed'?'eat':courting&&clock%1800<950?'joy':sleep?'sleep':clock%4700<180?'blink':'',frame=moving?Math.floor(clock/180)%4:-1,pic=sprite(a,age,frame,pose),size=spriteSize(a,t,scale);
+  let approach=courting?Math.max(0,1-(t-courtshipSince)/800)*4:0,px=Math.round(v.x-v.dir*approach),py=Math.round(v.y+size/2),top=py-size-(react==='pet'?Math.round(2+2*Math.sin(t/110)):courting?Math.round(1+Math.sin(t/180)):0),breath=!moving&&clock%2700<800?1:0;
   c.fillStyle='#37664255';c.fillRect(px-Math.round(size*.35),py-3,Math.round(size*.7),5);
   c.save();c.translate(px,top);c.scale(v.dir,1);c.drawImage(pic,-Math.floor(size/2),breath,size,size-breath);c.restore();
   if(react==='pet'){c.fillStyle='#ef5577';c.fillRect(px-6,top-4,5,4);c.fillRect(px+1,top-4,5,4);c.fillRect(px-4,top,8,2);c.fillRect(px-2,top+2,4,2)}
   hits.push({id:a.id,x:px-size/2,y:top,w:size,h:size})
  }
+ if(pair.length===2){
+  let a=walkers.get(pair[0]),b=walkers.get(pair[1]);if(a&&b){
+   let top=Math.min(a.y-a.r,b.y-b.r)-3,mid=(a.x+b.x)/2,phase=((t-courtshipSince)%2300)/2300;
+   // Pixel hearts: float and burst, then reappear. No interaction hit area or resource effect.
+   heart(c,mid-14,top-7-Math.round(phase*12),3,1-phase*.35);
+   heart(c,mid+13,top+4-Math.round(phase*16),2,.9-phase*.45);
+   if(phase>.72){let q=Math.round((phase-.72)*32);c.fillStyle='#ffbbba';for(let [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]])c.fillRect(Math.round(mid+dx*(13+q)),Math.round(top-5+dy*(6+q)),3,3)}
+  }
+ }
+}
+function heart(c,x,y,scale=2,opacity=1){
+ const pixels=['0110110','1111111','1111111','0111110','0011100','0001000'];
+ c.save();c.globalAlpha=opacity;c.fillStyle='#873e53';for(let j=0;j<pixels.length;j++)for(let i=0;i<7;i++)if(pixels[j][i]==='1')c.fillRect(Math.round(x+i*scale)-1,Math.round(y+j*scale)-1,scale+2,scale+2);c.fillStyle='#e7547b'; 
+ for(let j=0;j<pixels.length;j++)for(let i=0;i<7;i++)if(pixels[j][i]==='1')c.fillRect(Math.round(x+i*scale),Math.round(y+j*scale),scale,scale);
+ c.fillStyle='#fff1e6';c.fillRect(Math.round(x+scale),Math.round(y+scale),scale,scale);c.restore();
 }
 
+
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OLD='dotFarmSaveV3', NEW='dotFarmSaveV36', MODE='dotFarmPlayMode';
+const OLD='dotFarmSaveV3', PREVIOUS='dotFarmSaveV36', NEW='dotFarmSaveV361', MODE='dotFarmPlayMode';
 let mode='normal';try{mode=TEST_ENABLED&&localStorage.getItem(MODE)==='test'?'test':'normal'}catch{}
 let state=fresh(mode),blocked=false,lastGood=null,saveError='',offlineStatus='準備中',page='farm',speciesFilter='',favoriteFilter=false,selected=new Set(),selectionMode=false,bookOpen='chicken',combo=0,lastTap=0,modalType='',view=false,lastSignature='',lastSave=0,toastTimer=0,bootNotice='';
-const storageKey=()=>NEW+(mode==='test'?'Test':''), oldKey=()=>OLD+(mode==='test'?'Test':'');
+const storageKey=()=>NEW+(mode==='test'?'Test':''), oldKey=()=>OLD+(mode==='test'?'Test':''),previousKey=()=>PREVIOUS+(mode==='test'?'Test':'');
+// Hidden pages never settle on timer callbacks. One resume settlement preserves the single 8h cap.
+// If iOS suspends without either lifecycle event, a missing heartbeat >15s is treated as background.
+const HEARTBEAT_GAP=15000;
+let foreground=!document.hidden;
+function advance(now=Date.now(),offline=false){
+ if(blocked||!foreground)return 0;
+ return tick(state,now,offline||!!state.last&&now-state.last>HEARTBEAT_GAP)
+}
+function suspend(){
+ if(!foreground)return;
+ advance();foreground=false;combo=lastTap=0;save();
+}
+function resume(){
+ if(document.hidden||foreground)return;
+ foreground=true;if(!blocked){advance(Date.now(),true);save()}
+ render();lastSignature=signature();
+ if(state.births.length&&!blocked&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){sound('birth');birthModal()}
+}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function save(say=false){
  if(blocked){if(say)toast('保存停止中です。JSONから復旧してください');return false}
- try{tick(state);validate(state);let k=storageKey(),raw=JSON.stringify(state);let current=localStorage.getItem(k);
+ try{advance();validate(state);let k=storageKey(),raw=JSON.stringify(state);let current=localStorage.getItem(k);
   if(current!==lastGood){blocked=true;throw Error('別画面で更新されています')}
   // Commit main first. A failed backup is visible but does not discard the verified main.
   localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('保存確認に失敗');
@@ -328,17 +473,17 @@ function save(say=false){
 }
 function load(){
  let k=storageKey();try{
-  let current=localStorage.getItem(k),backup=localStorage.getItem(k+'Backup'),prior=localStorage.getItem(oldKey()),priorBackup=localStorage.getItem(oldKey()+'Backup');
-  lastGood=current;let candidates=current||backup?[[current,false],[backup,true]]:[[prior,false],[priorBackup,true],...(mode==='normal'?[[localStorage.getItem('dotFarmSave'),true]]:[])];
+  let current=localStorage.getItem(k),backup=localStorage.getItem(k+'Backup'),previous=localStorage.getItem(previousKey()),previousBackup=localStorage.getItem(previousKey()+'Backup'),prior=localStorage.getItem(oldKey()),priorBackup=localStorage.getItem(oldKey()+'Backup');
+  lastGood=current;let candidates=current!==null||backup!==null?[[current,false],[backup,true]]:previous!==null||previousBackup!==null?[[previous,false],[previousBackup,true]]:[[prior,false],[priorBackup,true],...(mode==='normal'?[[localStorage.getItem('dotFarmSave'),true]]:[])];
   let present=candidates.some(([v])=>v!==null),ok=false;
-  for(let [raw,recovery] of candidates){if(!raw)continue;try{let d=JSON.parse(raw);if(d.playMode&&d.playMode!==mode)throw Error('モード');state=migrate(d,mode);if(d.release!==VERSION){bootNotice='3.6へ引き継ぎました。旧データ・素材・未精算の旧報酬はそのまま保管しています。'}
+  for(let [raw,recovery] of candidates){if(!raw)continue;try{let d=JSON.parse(raw);if(d.playMode&&d.playMode!==mode)throw Error('モード');state=migrate(d,mode);if(d.release!==VERSION){bootNotice='3.6.1へ引き継ぎました。既存の残高・動物・図鑑を保管しています。'}
     if(recovery)bootNotice='バックアップから復旧しました。';ok=true;break
    }catch(e){console.warn('save rejected',e.message)}}
   if(present&&!ok)throw Error('読み込みできるデータがありません');
-  if(!present)state=fresh(mode);tick(state);if(!save())throw Error(saveError||'初期保存失敗')
+  if(!present)state=fresh(mode);advance(Date.now(),true);if(!save())throw Error(saveError||'初期保存失敗')
  }catch(e){blocked=true;saveError=String(e.message||e);bootNotice='保存を停止しました。既存データは上書きしません。その他からバックアップを読み込んでください。'}
 }
-function replaceData(d){let candidate=migrate(d,mode);if(d.playMode==='test'&&mode!=='test'||mode==='test'&&d.playMode!=='test')throw Error('通常・テストの保存先が異なります');let k=storageKey(),prev=localStorage.getItem(k),raw=JSON.stringify(candidate);if(prev)localStorage.setItem(k+'ImportBackup',prev);localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('読み込み後の保存に失敗');state=candidate;lastGood=raw;blocked=false;saveError='';lastSave=Date.now();tick(state);selected.clear();walkers.clear();sceneSig='';lastSignature='';closeModal();save();render();toast('読み込みました')}
+function replaceData(d){let candidate=migrate(d,mode);if(d.playMode==='test'&&mode!=='test'||mode==='test'&&d.playMode!=='test')throw Error('通常・テストの保存先が異なります');let k=storageKey(),prev=localStorage.getItem(k),raw=JSON.stringify(candidate);if(prev)localStorage.setItem(k+'ImportBackup',prev);localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('読み込み後の保存に失敗');state=candidate;lastGood=raw;blocked=false;saveError='';lastSave=Date.now();advance(Date.now(),true);selected.clear();walkers.clear();sceneSig='';lastSignature='';closeModal();save();render();toast('読み込みました')}
 function switchMode(target,reset=false){
  if(!TEST_ENABLED)return;if(reset&&!confirm('テスト牧場だけを初期化します。通常牧場のデータは変わりません。'))return;
  if(!save(true))return;
@@ -372,7 +517,11 @@ function update(){
 }
 function breedCard(){let b=state.breeding;if(b){let a=get(b.parents[0]),z=get(b.parents[1]);return card('<div class="row"><h3>赤ちゃんを待っています</h3><span class="badge" data-end="'+b.end+'">'+clock(b.end)+'</span></div><div class="parents"><div class="parent">'+portrait(a,1,75)+'<b>'+nameFor(a)+'</b></div><div class="parent">'+portrait(z,1,75)+'<b>'+nameFor(z)+'</b></div></div><p>誕生までの間も、いつも通り過ごします。</p>')}
  return card('<div class="row"><div><h3>赤ちゃんを迎える</h3><p>同じ種類の成体2匹を選ぼう</p></div>'+btn('交配','breed',{disabled:!room(state)||!state.animals.some(a=>partners(state,a).length),kind:'primary'})+'</div>'+(room(state)?'':'<p>空き枠が必要です。</p>'))}
-function renderFarm(){let n=bookCount(state),h=!state.animals.length?card('<h3>はじめての牧場</h3><p>お手伝いを10回タップして、にわとりをお迎えしましょう。</p><div class="rowbuttons">'+btn('にわとりをお迎え　10 G','buy:chicken',{price:10,kind:'primary'})+'</div>'):'';
+function renderFarm(){
+ let b=state.breeding;
+ $('farmBreedStatus').hidden=!b;
+ $('farmBreedStatus').innerHTML=b?'<span class="farmheart" aria-hidden="true">♥</span><div><b>交配中</b><small>'+nameFor(get(b.parents[0]))+' と '+nameFor(get(b.parents[1]))+'</small></div><div class="breedtime"><small>誕生まで</small><strong data-end="'+b.end+'">'+clock(b.end)+'</strong></div>':'';
+ let n=bookCount(state),h=!state.animals.length?card('<h3>はじめての牧場</h3><p>お手伝いを10回タップして、にわとりをお迎えしましょう。</p><div class="rowbuttons">'+btn('にわとりをお迎え　10 G','buy:chicken',{price:10,kind:'primary'})+'</div>'):'';
  if(state.births.length)h+=card('<div class="row"><div><h3>新しい家族が仲間入り！</h3><p>赤ちゃん '+state.births.length+'匹</p></div>'+btn('会いにいく','birth',{kind:'primary'})+'</div>');
  h+=card('<div class="row"><div><h3>図鑑のあしあと</h3><p>'+n+' / 136 の特徴を発見</p></div>'+btn('図鑑を見る','tab:book')+'</div>'+progress(n,136));
  if(state.animals.length)h+=card('<div class="row"><div><h3>今日ものんびり</h3><p>お世話はいつでも、好きなときに。</p></div>'+btn('どうぶつ','tab:animals')+'</div>');
@@ -422,7 +571,7 @@ function birthModal(){let n=state.births[0];if(!n)return;let a=get(n.id);if(!a)r
 function renderOther(){let sorted=[...ready(state),...MISSIONS.filter(v=>!ready(state).includes(v))];let h=card('<div class="row"><h3>ミッション</h3>'+btn('一括受取','claimAll',{disabled:!ready(state).length})+'</div>'+sorted.map(([id,title,goal,g,metric])=>'<div class="missionrow"><div><b>'+title+'</b><div class="traits">'+Math.min(metric(state),goal)+' / '+goal+'　'+money(g)+'</div></div>'+btn(state.missionClaims[id]?'受取済み':'受取','claim:'+id,{disabled:state.missionClaims[id]||metric(state)<goal})+'</div>').join(''));
  h+=card('<h3>今日のプレゼント</h3><p>毎日のログイン記念</p>'+btn(state.lastDaily===dateKey()?'受け取り済み':'プレゼントを受け取る','daily',{disabled:state.lastDaily===dateKey()}));
  h+=card('<h3>音と表示</h3><label class="setting">効果音<input id="sfx" type="checkbox" '+(state.settings.sfx?'checked':'')+'></label><label class="setting">BGM<input id="bgm" type="checkbox" '+(state.settings.bgm?'checked':'')+'></label><label class="setting">音量<input id="volume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"></label>');
- h+=card('<h3>セーブ・オフライン</h3><p id="saveInfo" class="saveInfo"></p><p id="offlineInfo" class="saveInfo"></p><div class="rowbuttons">'+btn('今すぐ保存','save')+btn('書き出し','export')+btn('読み込み','import')+'</div>'+(state.legacy?'<div class="warning">旧バージョンの素材・報酬・施設等は保管中。精算方法・生産倍率は次回の確認事項です。現在の簡易収益のままテストできます。</div><div class="rowbuttons">'+btn('移行前データを書き出す','legacyExport')+'</div>':''));
+ h+=card('<h3>セーブ・オフライン</h3><p id="saveInfo" class="saveInfo"></p><p id="offlineInfo" class="saveInfo"></p><p class="subtext">放置収益：通常生産の5%（最大8時間）。交配・成長は実時間で進みます。</p><div class="rowbuttons">'+btn('今すぐ保存','save')+btn('書き出し','export')+btn('読み込み','import')+'</div>'+(state.legacy?'<div class="warning">旧バージョンの素材・報酬・施設等は保管中。精算方法・生産倍率は次回の確認事項です。現在の簡易収益のままテストできます。</div><div class="rowbuttons">'+btn('移行前データを書き出す','legacyExport')+'</div>':''));
  let aw=Object.entries(state.away);if(aw.length)h+=card('<h3>旧おでかけの記録</h3>'+aw.map(([id,j])=>'<p>'+esc((get(id)||state.archive[id])?.name||id)+'：'+(j.returned?'帰還済み（報酬保管）':'帰還まで <span data-end="'+j.end+'">'+clock(j.end)+'</span>')+'</p>').join(''));
  if(TEST_ENABLED)h+=card('<h3>テストプレイ</h3><p>通常牧場と完全に別のセーブです。</p><div class="rowbuttons">'+btn('通常牧場','mode:normal',{disabled:mode==='normal'})+btn('テスト再開','mode:test',{disabled:mode==='test'})+btn('新規テスト','resetTest')+'</div>');
  if(blocked)h='<div class="warning">データ保護のため自動保存を停止しています。正常なバックアップを読み込んでください。</div>'+h;
@@ -433,10 +582,10 @@ let ac,beat=0;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}}
 function tone(f,t=.09,delay=0,vol=.12){if(!ac||ac.state!=='running')return;let o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+delay;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.0001,vol*state.settings.volume),at);g.gain.exponentialRampToValueAtTime(.0001,at+t);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+t)}
 function sound(k){if(!state.settings.sfx)return;let seq={tap:[880,1320],buy:[440,660],birth:[523,659,784,1047,1568,2093],win:[440,660,880],combo:[660,880,1100,1320],pet:[523,659,784],feed:[330,392,330]}[k]||[660];seq.forEach((f,i)=>tone(f,.09,i*.07))}
-function helpTap(){if(blocked)return toast('保存停止中です');tick(state);let prev=currentCombo();combo=prev+1;lastTap=Date.now();let g=tapGain(state,combo);earn(state,g);state.taps++;if(comboMult(combo)>comboMult(prev)){sound('combo');toast(combo+' コンボ！ ×'+comboMult(combo))}else sound('tap');let f=$('float');f.textContent='+'+fmt(g);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');if(!state.animals.length)renderFarm();update();if(Date.now()-lastSave>1000)save()}
+function helpTap(){if(blocked||!foreground)return toast('保存停止中です');advance();let prev=currentCombo();combo=prev+1;lastTap=Date.now();let g=tapGain(state,combo);earn(state,g);state.taps++;if(comboMult(combo)>comboMult(prev)){sound('combo');toast(combo+' コンボ！ ×'+comboMult(combo))}else sound('tap');let f=$('float');f.textContent='+'+fmt(g);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');if(!state.animals.length)renderFarm();update();if(Date.now()-lastSave>1000)save()}
 function action(cmd){
  let [op,id,d,i]=cmd.split(':'),a=get(id);
- if(op==='tab')return navigate(id);if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup'),old:localStorage.getItem(oldKey()),oldBackup:localStorage.getItem(oldKey()+'Backup')},'dot_farm_recovery_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_6_'+mode+'.json')}
+ if(op==='tab')return navigate(id);if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup'),old:localStorage.getItem(oldKey()),oldBackup:localStorage.getItem(oldKey()+'Backup'),previous:localStorage.getItem(previousKey()),previousBackup:localStorage.getItem(previousKey()+'Backup')},'dot_farm_recovery_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_6_1_'+mode+'.json')}
  if(op==='legacyExport'&&state.legacy)return download(state.legacy.source,'dot_farm_before_3_6_'+mode+'.json');
  if(op==='import')return $('file').click();if(op==='mode')return switchMode(id);if(op==='resetTest')return switchMode('test',true);
  if(op==='bookOpen'){bookOpen=bookOpen===id?'':id;return render()}
@@ -444,7 +593,7 @@ function action(cmd){
  if(op==='pose'&&discoveries(state,id)===17)return openModal(TYPES[id].name+' コンプリート！','<div class="bigportrait">'+img(animal(id),1,190,'complete')+'</div><p style="text-align:center">✿ すべての特徴を発見！　おめでとう ✿</p>');
  if(op==='detail')return detail(id);if(op==='shop')return shop();if(op==='breed')return breed(id);if(op==='birth')return birthModal();
  if(op==='favoriteFilter'){favoriteFilter=!favoriteFilter;return render()}if(op==='selectionMode'){selectionMode=!selectionMode;selected.clear();return render()}if(op==='selectAll'){for(let a of filterList())selected.add(a.id);return render()}
- if(blocked)return toast('保存を停止しています');tick(state);
+ if(blocked||!foreground)return toast('保存を停止しています');advance();
  if(op==='tap')return helpTap();
  if(op==='buy'){let v=buy(state,id);if(!v)return toast('コイン・飼育枠を確認してください');sound('buy');storeAndRender();if(modalType==='shop')shop();return toast(v.name+'が仲間入り！')}
  if(op==='startBreed'){if(!startBreed(state,get(pa),get(pb)))return toast('交配条件を確認してください');closeModal();sound('buy');storeAndRender();return toast('赤ちゃんを楽しみに待とう！')}
@@ -468,12 +617,12 @@ document.addEventListener('change',e=>{let el=e.target;if(el.id==='speciesFilter
 $('field').addEventListener('click',e=>{audio();let r=$('field').getBoundingClientRect(),x=(e.clientX-r.left)*WORLD.w/r.width,y=(e.clientY-r.top)*WORLD.h/r.height,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
 $('file').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!confirm('現在の'+(mode==='test'?'テスト':'通常')+'牧場を置き換えますか？'))return;replaceData(d)}catch(err){toast('読込エラー：'+err.message)}finally{e.target.value=''}});
 window.addEventListener('storage',e=>{if(e.key===storageKey()&&e.newValue!==lastGood){blocked=true;saveError='別画面で更新されました。再起動してください。';toast(saveError);updateSaveInfo()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{if(!blocked)tick(state);render()}});
-window.addEventListener('pagehide',()=>save());document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-async function setupOffline(){if(!('serviceWorker' in navigator)){offlineStatus='オフライン準備にはHTTPSの公開ページが必要です';updateSaveInfo();return}try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let expected='dot-farm:'+new URL('./',location.href).href+':3.6';if('caches' in window&&await caches.has(expected))offlineStatus='オフライン準備完了（3.6）';else offlineStatus='キャッシュ確認中。オンラインで再起動してください'}catch(e){offlineStatus='オフライン準備に失敗しました'}updateSaveInfo()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else resume()});
+window.addEventListener('pagehide',suspend);window.addEventListener('pageshow',resume);document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+async function setupOffline(){if(!('serviceWorker' in navigator)){offlineStatus='オフライン準備にはHTTPSの公開ページが必要です';updateSaveInfo();return}try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let expected='dot-farm:'+new URL('./',location.href).href+':3.6.1';if('caches' in window&&await caches.has(expected))offlineStatus='オフライン準備完了（3.6.1）';else offlineStatus='キャッシュ確認中。オンラインで再起動してください'}catch(e){offlineStatus='オフライン準備に失敗しました'}updateSaveInfo()}
 load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);if(state.births.length&&!blocked)birthModal();
-setInterval(()=>{if(!blocked){tick(state);let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
-setInterval(()=>{if(state.settings.bgm&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
-function animate(){if(!document.hidden&&page==='farm')drawField($('field').getContext('2d'),state);requestAnimationFrame(animate)}
+setInterval(()=>{if(!blocked&&foreground&&!document.hidden){advance();let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
+setInterval(()=>{if(state.settings.bgm&&foreground&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
+function animate(){if(foreground&&!document.hidden&&page==='farm')drawField($('field').getContext('2d'),state);requestAnimationFrame(animate)}
 requestAnimationFrame(animate);setupOffline();
 </script></body></html>
