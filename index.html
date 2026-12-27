@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#435f35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.8.1</title><style>:root{--ink:#352c22;--green:#42753a;--deep:#2f5b30;--paper:#fff1cb;--paper2:#f9e4af;--wood:#87502c;--line:#bb8b4d;--shadow:#52331f;--muted:#806647;--top:max(8px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right));font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:#719c55;font-size:14px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#304e32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.8.2</title><style>:root{--ink:#352c22;--green:#42753a;--deep:#2f5b30;--paper:#fff1cb;--paper2:#f9e4af;--wood:#87502c;--line:#bb8b4d;--shadow:#52331f;--muted:#806647;--top:max(8px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right));font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:#719c55;font-size:14px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{margin:0}button,select,input{font:inherit;color:inherit}button{position:relative;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(#fff5d4 0%,#ffe8ab 55%,#edc67a 100%);border:2px solid var(--wood);border-radius:11px;padding:7px 10px;min-height:44px;font-weight:800;line-height:1.2;box-shadow:inset 0 0 0 2px #fff5d4,inset 0 -4px 0 #d6a05a,0 3px 0 var(--shadow),0 4px 6px #28231940;text-shadow:0 1px #fff6d3;transition:transform .09s,box-shadow .09s}button:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 0 0 2px #fff5d4,inset 0 -2px 0 #c18a48}button:disabled{opacity:.5;cursor:default;box-shadow:inset 0 0 0 2px #fff5d4}button:focus-visible{outline:3px solid #ca8d26;outline-offset:2px}button.primary,.help{background:linear-gradient(#79ad4d,#4e843b 50%,#386b31);color:#fff8dc;border-color:#3b552c;text-shadow:0 2px #315229;box-shadow:inset 0 0 0 2px #e4e8a3,inset 0 -4px #28512d,0 3px 0 #4f3825,0 4px 6px #28231950}button.primary:active,.help:active{box-shadow:inset 0 0 0 2px #e4e8a3}button.quiet{background:#fbe8b5}button.square{width:44px;min-width:44px;padding:5px}button.back{white-space:nowrap;background:#fbe8b5}button i,.menutile i{position:absolute;right:-5px;top:-6px;border:1px solid #fff9d4;border-radius:12px;background:#ca4d40;color:white;font-style:normal;font-size:11px;padding:2px 5px;text-shadow:none;z-index:2}
 [hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:19px;line-height:1.25}h3{font-size:15px}small,.subtext{font-size:11px;color:var(--muted);line-height:1.45}p{line-height:1.5}b,strong{font-variant-numeric:tabular-nums}.ico{display:inline-block;flex:0 0 auto;width:26px;height:26px;background-repeat:no-repeat;background-size:contain;background-position:center;image-rendering:pixelated;vertical-align:middle}
 .scene{position:fixed;inset:0;overflow:hidden;background:#adc980}.scene canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:pixelated;touch-action:manipulation}.app{position:fixed;inset:0;pointer-events:none}.hud{position:absolute;z-index:8;top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}.hudleft,.hudright{display:flex;gap:8px;align-items:center;min-width:0}.hud span,.hud strong{white-space:nowrap}.hudright button{pointer-events:auto}.levelplate,.coinplate,.timeplate,.countplate{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff1c8;border:2px solid var(--wood);border-radius:10px;box-shadow:inset 0 0 0 2px #fff7d9,0 3px 0 #593924,0 4px 5px #57341c44;padding:6px 8px;font-weight:800;height:42px;font-size:13px}.levelplate{background:#4c793a;color:#fff9db;border-color:#38522a;box-shadow:inset 0 0 0 2px #d7e6a0,0 3px #38522a;padding:5px 8px}.levelplate strong{font-size:16px}.coinplate{min-width:100px;line-height:1.14}.coinplate strong{font-size:18px}.coinplate small{display:block;text-align:center;font-size:10px}.timeplate{font-size:12px}.hud .ico{width:23px;height:23px}#testBanner{position:absolute;z-index:8;top:calc(var(--top) + 45px);left:50%;transform:translateX(-50%);background:#ffdc7d;border:1px solid #89643a;border-radius:6px;font-size:10px;font-weight:800;padding:3px 10px;white-space:nowrap;pointer-events:none;color:#63421c}
@@ -39,30 +39,123 @@
 @media(max-width:640px) and (orientation:landscape){.side button{width:110px;font-size:11px;padding:4px 5px}.side .ico{width:21px;height:21px}.help{min-width:119px}.hud .levelplate .ico{display:none}.menugrid{gap:8px}.menutile{font-size:12px}}
 /* The visible frame remains light wood with an inset edge, even on narrow phones. */
 .sheet{max-height:calc(100vh - var(--top) - var(--bottom));max-height:calc(100dvh - var(--top) - var(--bottom))}
-</style></head>
-<body><div id="sceneWrap" class="scene"><canvas id="field" width="1360" height="636" aria-label="動物たちが散歩する牧場"></canvas><div id="float" class="float" aria-live="off"></div></div>
+
+/* Ver.3.8.2 — approved A palette; layout derives from the visual viewport. */
+:root{--ink:#334431;--green:#48743e;--deep:#203d2e;--paper:#fbf1d4;--paper2:#f5e3ae;--wood:#304e32;--line:#b8aa80;--shadow:#293b24;--muted:#64745c}
+button{background:linear-gradient(#fff8de,#f4e2b2);border-color:#304e32;box-shadow:inset 0 0 0 2px #fffdf0,inset 0 -4px #d4bd88,0 3px #293b24,0 4px 5px #293b243d;text-shadow:0 1px #fffdf0}
+button:active:not(:disabled){box-shadow:inset 0 0 0 2px #fffdf0,inset 0 -2px #c9b17b}
+button.primary,.help{background:linear-gradient(#739752,#487343);border-color:#203d2e;color:#fff9e7;text-shadow:0 1px #304e32;box-shadow:inset 0 0 0 2px #a4c185,inset 0 -4px #376332,0 3px #293b24,0 4px 5px #293b2440}
+button.quiet,button.back{background:#f5e3ae}
+#viewport{position:fixed;left:var(--vx,0px);top:var(--vy,0px);width:var(--vw,100vw);height:var(--vh,100vh);overflow:hidden;isolation:isolate;background:#adc980}
+@supports(height:100dvh){#viewport{height:var(--vh,100dvh)}}
+.scene,.app,.shade,#rotateNotice{position:absolute;inset:0}#closeView,#toast{position:absolute}
+[data-fit=contain] #field{object-fit:contain}
+.app{display:flex;flex-direction:column;padding:var(--top) var(--right) var(--bottom) var(--left);gap:6px}
+.hud{position:relative;inset:auto;flex:0 0 44px;height:44px;min-height:44px;gap:5px}
+.hudleft{flex:1;min-width:0;gap:6px}.hudright{flex:none;gap:6px}
+.levelplate,.coinplate,.timeplate,.countplate{background:#fff2cf;border-color:#304e32;box-shadow:inset 0 0 0 2px #fffdf0,0 3px #293b24;min-width:0;height:42px}
+.levelplate{background:#48743e;color:#fff5d6;box-shadow:inset 0 0 0 2px #a6c187,0 3px #293b24;flex:none}
+.leveltext{display:flex;flex-direction:column;align-items:center;line-height:1.1}.leveltext small{color:#e4f0ca;font-size:10px}
+.coinplate{flex:0 1 auto;min-width:0;max-width:100%}.cointext{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.coinplate strong{font-size:clamp(12px,2.05vw,18px)}.coinplate .ico,.levelplate .ico{flex:none}
+#testBanner{position:static;transform:none;font-size:10px;padding:3px 6px;flex:0 0 auto;white-space:nowrap}
+#compactCount{display:none}
+#main{position:relative;inset:auto;flex:1;min-height:0;pointer-events:none}
+#farm{display:grid;grid-template-columns:148px minmax(0,1fr) 140px;grid-template-areas:"left center right";gap:8px;inset:0;pointer-events:none}
+.farmrail{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;min-height:0;pointer-events:none}
+.leftrail{grid-area:left;align-items:flex-start}.rightrail{grid-area:right;align-items:flex-end}
+.side,.side.left,.side.right{position:static;inset:auto;display:flex;flex-direction:column;gap:7px;align-items:flex-start;pointer-events:auto;min-width:0}
+.side.right{align-items:flex-end}
+.side button{width:108px;height:44px;min-height:44px;font-size:12px;padding:4px 5px;gap:3px;justify-content:flex-start;flex:none}
+.side.right button[data-act^="care"]{font-size:11px}.side .ico{width:23px;height:23px}
+.bottomleft,.bottomright{position:static;inset:auto;flex:none;min-width:0}.countplate{height:34px;font-size:11px}.countplate .ico{width:20px;height:20px}
+.help{width:138px;height:60px;min-width:0;min-height:44px;border-radius:11px;font-size:13px;padding:4px 6px;gap:4px;pointer-events:auto}
+.help .ico{width:28px;height:28px}.helptext{min-width:0;display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}.help b{display:inline;font-size:14px;color:#fff1b2}.helptext small{color:#e4f0ca;font-size:10px;white-space:nowrap}
+.farmcenter{grid-area:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;pointer-events:none;overflow:hidden;gap:5px}
+#farmContent{max-height:100%;width:100%;overflow:auto;min-height:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:5px;scrollbar-width:thin}
+#farmContent:empty{display:none;pointer-events:none}
+.welcome,.birthnotice{position:static;transform:none;width:min(100%,270px);flex:none;pointer-events:auto;padding:10px;box-shadow:0 3px #293b24;background:#fbf1d4ee}
+.birthnotice{width:auto;padding:4px}.farmBreedStatus{position:static;transform:none;max-width:100%;margin:0;flex:none}
+.panel{position:absolute;inset:0;flex-direction:column;padding:8px;background:linear-gradient(130deg,#f5e3ae,#fbf1d4 40%,#f3e4bc);border-color:#304e32;box-shadow:inset 0 0 0 2px #678850,inset 0 0 0 4px #fff4d4,0 3px #293b24;min-height:0}
+.sectionhead{gap:6px;padding:0 1px 6px}.sectionhead h2{font-size:17px}.sectionhead button{flex:none}.panelBody{flex:1;min-height:0;scrollbar-color:#839a69 #f7e8bb}
+.card{background:#fff4d8;border-color:#b8aa80;box-shadow:inset 0 0 0 2px #fffdf0,0 2px #d6c89f}
+.bookpanel{background:#48743e;border-color:#304e32;box-shadow:inset 0 0 0 3px #a4c185,0 3px #293b24}
+.bookpanel .sectionhead h2{color:#fff5d6;text-shadow:0 1px #304e32}.bookspread{border-color:#304e32}
+.sheet{max-height:100%;min-height:0;background:linear-gradient(130deg,#fbf1d4,#f5e3ae);border-color:#304e32;box-shadow:inset 0 0 0 3px #a4c185,inset 0 0 0 5px #fff5cd,0 5px #293b24}
+#modalBody{min-height:0;overscroll-behavior:contain}
+#animalContent{display:flex;flex-direction:column;overflow:hidden;min-height:0;padding:2px 2px 3px}
+.animaltoolbar{position:relative;top:auto;z-index:auto;flex:none;background:#fbf1d4;padding:1px 2px 3px;border-bottom:1px solid #b8aa80}
+.selectrow{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;align-items:center;padding:0 2px 4px;scrollbar-width:thin}
+.selectrow select{flex:0 0 auto;min-width:90px;max-width:135px}.selectrow button{flex:none;min-height:44px;white-space:nowrap;font-size:11px;padding:4px 7px}
+.selectionstatus{font-size:11px;font-weight:700;line-height:1.25;color:#64745c;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.animalScroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;isolation:isolate;padding:5px 2px 8px;scrollbar-width:thin}
+.animalgrid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
+.animalcard{background:#fff4d5;border:2px solid #b8aa80;border-radius:10px;padding:3px;min-width:0;overflow:hidden;box-shadow:0 2px #c8b994}
+.animalcard.chosen{border-color:#48743e;background:#e1edc3;box-shadow:0 2px #48743e}
+.pickrow{display:flex;align-items:center;justify-content:flex-start;height:44px;border-bottom:1px solid #d8cba5;margin:0 2px 2px}
+.pick{position:static;z-index:auto;background:transparent;flex:0 0 44px;width:44px;height:44px;border-radius:6px;display:grid;place-items:center}.pick input{margin:0;width:22px;height:22px}
+.animalopen{background:transparent;box-shadow:none;border:0;border-radius:6px;padding:4px;min-height:137px}.animalopen:active:not(:disabled){transform:none;box-shadow:inset 0 0 0 2px #a4c185}
+.animalopen .portrait{height:74px}.selecting .animalopen .portrait{height:66px}.animalopen .favmark{right:5px;top:5px}
+[data-layout=compact] #farm{grid-template-columns:108px minmax(0,1fr) 108px;gap:6px}
+[data-layout=compact] .bottomleft,[data-layout=short] .bottomleft,[data-layout=micro] .bottomleft{display:none}
+[data-layout=compact] .side{gap:5px}[data-layout=compact] .farmrail{gap:5px}
+[data-layout=compact] .help{width:108px;height:44px;font-size:11px;padding:3px 4px;gap:3px}
+[data-layout=compact] .help b{font-size:12px}[data-layout=compact] .help .ico{width:21px;height:21px}
+:not([data-layout=wide])>#gameUI #compactCount{display:block}
+[data-layout=compact] .hud .timeplate,[data-layout=short] .hud .timeplate,[data-layout=micro] .hud .timeplate{display:none}
+[data-layout=short] #farm{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) 93px;grid-template-areas:"center center" "left right";gap:4px}
+[data-layout=short] .farmrail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,44px);gap:5px;align-items:stretch}
+[data-layout=short] .side,[data-layout=short] .bottomright{display:contents}
+[data-layout=short] .side button,[data-layout=short] .help{width:100%;min-width:0;height:44px;justify-content:center;pointer-events:auto;white-space:nowrap;font-size:11px}
+[data-layout=short] .help .ico{width:21px;height:21px}[data-layout=short] .help b{font-size:12px}
+[data-layout=short] .farmcenter{justify-content:flex-start}[data-layout=short] .welcome{padding:4px}
+[data-layout=short] .welcome h2{font-size:13px}[data-layout=short] .welcome p{font-size:11px;margin:2px 0}
+[data-layout=micro] #farm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;grid-template-areas:"center center" "left right";gap:4px}
+[data-layout=micro] .farmrail{flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;overflow:hidden}
+[data-layout=micro] .side{flex-direction:row;overflow-x:auto;align-items:center;scrollbar-width:none;flex:1;min-width:0;padding-bottom:3px}
+[data-layout=micro] .side button{width:100px;height:40px;min-height:40px;font-size:11px}
+[data-layout=micro] .help{width:100px;height:44px;font-size:10px}
+[data-layout=micro] .help .ico{width:18px;height:18px}[data-layout=micro] .help b{font-size:11px}
+[data-layout=short] .panel,[data-layout=micro] .panel{padding:5px}
+[data-layout=short] .sectionhead,[data-layout=micro] .sectionhead{padding-bottom:3px}
+[data-layout=short] .sectionhead h2,[data-layout=micro] .sectionhead h2{font-size:14px}
+[data-layout=short] .sectionhead .ico,[data-layout=micro] .sectionhead .ico{width:19px;height:19px}
+@media(max-width:570px){.hudleft,.hudright{gap:4px}.hud .ico{width:19px;height:19px}.hud .levelplate .ico{display:none}.hud .coinplate{padding:4px 5px}.levelplate{padding:4px 5px;font-size:11px}.levelplate strong{font-size:13px}#testBanner{font-size:9px;padding:2px 3px}.sectionhead h2{font-size:14px}.panel .notecount{font-size:10px;padding:4px}.sectionhead button{font-size:11px;padding:4px}}
+@media(max-width:440px){#testBanner{max-width:46px;white-space:normal;line-height:1.1}.hud .coinplate .ico{display:none}.hudright{gap:3px}.hudright button{width:40px;min-width:40px}.side.right button[data-act^="care"]{font-size:10px}}
+#viewport[data-orientation=landscape] #rotateNotice{display:none}
+#viewport[data-orientation=portrait] #rotateNotice{display:grid}
+[data-layout=compact] .helptext b,[data-layout=micro] .helptext b{display:block;line-height:1.05;overflow:hidden;text-overflow:ellipsis;max-width:65px}
+[data-layout=compact] .helptext,[data-layout=micro] .helptext{font-size:10px;gap:0}
+[data-layout=compact] .helptext small,[data-layout=micro] .helptext small{font-size:9px;line-height:1.1}
+
+.i-chicken{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAOtSURBVFiF7ZZvSBtnHMc/ijEGF1GQMl1NGJUxOweVsRkoMnWjG/2DSGW4Lc0WqS+EDjbYq7FBC92GMBiCWIZiILi/rHTCJnRrV0HG9EWn0LIh2JaLtd1srDXXLEavvb2Idz7n3eWS7OX2hePueZ7f737f5/fveeC/jqJClMJNflUcR2algv4DUFKI8Y8bntDHb89eLdR2fgR27lqDp6xUXyvEEzkREHc9Id0yrIneANR8SRTnIwxw0F9ru5Za38j3d84eOOR7xOD6a/eSJpk9leWW8/+aQLjJr6bWN1heWdENNH8ZNQqlE0Q7j/Hj3bsFEchqfOSd11VlbUFV1hbU2MSQmrr8nT4Wn9jEkNrdUGOZpE6wTZhwk18dnryY84+CgRbYqop8EtEUgu6GGtVTVspbH75vr5VOgLvCMDU2PUUw0MLyyoo+l0vDMk1oBIbPn6P3pU4+O/UoAMWBM+CuoLf1BVLrG4xNT1ly63h6H95yL56yUoZGBnDV+QAIPn/I0juGMtQYv/dukBs/ndWNA/w5dsLeIzvgKSvl+BuduOobM55yVyAnZcsyNYVATsrsfvLZzGDpgklhePIiwUALmwvbLdhV36h/j1+ZMzNKJxi/MocSl/B09RialWUjctX5cNX5ePjUR4z132fpl1UkgYud+22xI19E6B4IN/nV4fPnDMJfdB7LdL5FgCQzr4b0PiDuGkCJS5R4q9hcjAFw569b1O4/4MjN6IEsTAHm19Ys55W4REm1H9wVuOobcdU3Urv/ADe+j+gymwtX+X3+uklXj4Vd3UcPdujfoYlxs3WLkhQxExmk+bWQbRUYklCJS5nJan92owI2F2OmcIjk5DurKPKqrb4egsisVNTX1cPRtg5bYSv8NjVpOa/EJS4MDDjqW1aBWGK5YCYyCOkESlzSn8nRKDf/VmjtCdHX1QNg6JIaDCEQG4VVOKzQHD7BTGTQtNs9e3fTGmjXx3JS5ofY/dxb8ZlvR7dZiiTSiczbKvG0NdDj/ubhYNYDyvI+kFrf4GhbB2cvZRJQ8wZAibdq23g6kTXBlufnweGumPU4Bhgaybi2qNJra0iEek/O6Af7APjqj9tZj2bHc1u7aHzS+zhS8XM8c+SIYX1x+mfcVY+RXl3ig9OjhjUn4zhdybobatRov29r9IBd/Ero8NcGmWi/DxTAm7tREVmFtYQUq0PMZm2drRLzlnt58eV2jn/6ec4kHAVPvtJmuNWc/OaSQUe8C+a7+/8B8A+e1owoXvw9/AAAAABJRU5ErkJggg==)}
+.i-chick{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAANUSURBVFiF7VdfSFNRGP+t5tzcpo0N0w0c/SE3MnXaSyKGLxJJSD2EDxLsoaeEigb1UpoPzkCJyojwYVASIyIRs4dBiBhE4JSyUkGDjVLYdnXTbe4f3F68Z3f33m13WL3UDwb3fOf7zvc73/m+850B/zokezG2Wow0e+yY9xS8nnQvju3mYxnynViCdi6uF0SiIALcHXOhkMuIjthoiGZrtRhp7o5z4dr8F4iJxj7RK/4hiDqC9ioVL/SrwQhP78gBZda5PREo12oxYK/BysNNIjPdqODphUObeDfkg2tjQ1T4kS8HmIQaHGwUsxYAIJWM4+CZSdG5lTcHfBQl2jkAXL0+h05zJd1prsxZMQwEmVotRnonlsCD+w2QFhVnNbbZ3ILR+TTnxtAjCmqlGs7FdQm7fLnlKZgDPopCuVZLnDy9mz7vbaWByHdiCUFidQ2NAFxQyGXwvG6lVWUaAMCV7g/5I2C1GGkfReHV2CgAYMs/Ak0ikCa3sh+KugqyoGP0CZmLBp8JEsJubkiLimGzuTOiwIsAs6st/wiRjd4Lo7U5CQAobash8sfDp8i395sdOr0hKwHsVgn3CDIGVouRHrDXZJz7+J1lnDXqyXg1GBEsQbaTWCQKAAgE/DDV1mfMGS9MZfjkVUGupAOA5VAop3NVmQY6vQE6vQGm2nrMvp9Ok1/9zrPJW4YdfdV461kjv46+akG9VDIOJtnYONl8Gq6JcaSScTx/wbf7q71AqGqkXAWmvNgJlm3XbAT9AcEkTCXj0Ci7EIt6oZDLePMZEWDu7+3Idv7tcDDnnuXJwqFNzM/oYG70ksTkImsZBtZ+Qq4sAQDBs+Wi7VwHXBPj0Ci7iEwim4Z596Ls6fcKNiheDijkMqiVavT0e3M6TCXjSCXjPBJsmE7UAgB+eDyC4Ue2XsA0EoVcht7bhwUN5SUlpGRTyThiUeEQO5zA0sJS1vact222V6lotVINABi8fAgz3o9oamnh6S0tfIaqtAzhrRAczvRu870LRPXtN7eO0m1NWjI+3/2VpzM2fJx8X7opfN5CEPUiYjsHACYivwOiWDLvAwZMmU56wxJwcsZHUYSgmCiIItB7sTXjddP7copnx34BFfLn5I9cxWKfY/8BAL8A7W5KgDPpZPMAAAAASUVORK5CYII=)}
+.i-feed{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAJDSURBVEiJ1ZPRS1NhGMaf75ydbc1tuYhtYIQONTEwvYtWNsINr9pN3ngVRCUx/A+MI3TV5aBVRNRFeCNmIQoh4bLWjUUD7wwsqNkW6Kadzbadc97urNX5zuYgqPfye97397zP+c4H/O/FjA7liyF7JpN/CiJbYxRWbmvzROWHye8NGQDA1fCJ2zrRmCSJYMy4jYhQrWoQmHDr7mI6ZtRj4RmIknWSqpXL1aomHjnqh91urdF3d8vIfMqBMaaJknSDx+EaJBZWslfC/Q8Yw6XunnYWHTlXoz+Zfo6Nz18JhPuJhZUsjyPwBACwSNIEAH156Q0UpbR3riglvFx6CwJ0QaAJU4aZqKqV80Qk6pqO+M1HcLkcAIBvO0Xomg4QiRoJUQD3eAzuJY+F+4M66IXb6RDNlthRSpoAdvbOYjplpBt+olikr0MHzR/ytJixAQCtBx3QQfOxSF9HQwmujYScaiH/zma1tF+IDlgcB6xGc3ulFMt4PJdWyxX1o6XVM5CYTircBLIsC2ohP8MYAsNDvXXhAOBssWF4qNfCGAJqIT8jy3INs+aSM69mJwGKDJ7qgvewC8eDwboGAIBUCqdPdgrLr99HNlKzMoDrhgkAOuP3unGs02fISU7FkZyKG2o9XT74vW4Q0SA3AQAw4c8fiwdtZNb0ofHKLElTBqHRcYRGx5vZxfwlmxn+FYNmUnANcmvryK2tw9cd2DfU1GBzq4i5Z6s/Dz6s/t7Crc2tYh0DhnSlouJLdnvfm/7KaH74X6wfloHHLfzVebAAAAAASUVORK5CYII=)}
+.i-hand{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAN7SURBVEiJtVRdTFNnGH7e77SC0AIWCoqACJg5Z04rzG0QF2JWwC2LUVlj3MV+Mq3GC7OZLTFbdGVLtiX7YbsxBm6mi5rojYkmEJBZ9cJEN2l1XeZPlECLmo5QsRWh7ffuovSsVVpZzd6bk/d9zvs853nOlw94xnLY1E6HTe1M19OzkG+zqd8C+Him/W7mGe9JfN3d7/40awFHi2UvM39Rb14KALgcuA0AaDDXQLLE4N9DANEeXbYCzPxadYEZm+saAQBFOfkgAK2VKgBgfCqMoQeB17MWAACRlHDbDLGGURzLKLCtxfoVWDZpA4K7u//Kh4l2WsbS7iYwkUlAEbzJmJ/TvLTC1Jybo28Gw/qvFvX6QmPoHfY8sdcz7IYvNAYC9aYVOGa3K1Ki7iW1Ch+89TIWmY1JzizfAyglgR/P+L3oSRLpGfbA5f8TBHR0nfZ8kzaigdDN55hZKTUZUuaOVusGlnI3x//BEBMfdfm9WxK4y+8FAc6u01c6MkbEUX4BAMzJAoRagA8vNBvlrndeRXlp4WIwthDojMvvTZB3JMgzCoDlCiLi4gX5STNU6BSR+/ab9aLUZMD2za/oVy5bBBLUQKDOGXJnMs2sEe1sXV0ZkVPrS4ryYoqglHfs6yzCVJgXN0QEy/Pl+OPGnQKCGFB0yoijVd0FSWuZwN39nk0py067fd7o+I1Pojy1F0COZXl5inDTqmqsqC1LmS1bUgK9XheLRKKnolGpWQXjbIqDHTZL22jw+n4G15hNBtneoqJiYaFGtHvP1lmTvH/zKlbWlSkT4UeorSpBbWUxes//hdu+cdYEHDbLDzHwR3pFSFvTcjRalwgh5n5Ntbeps0yZNAEG15cVG/HuxhdFgSE37ZfOtSJaVEkR5c3Xo8CQi0sXBjVwdeOqOZMm6uLVEfjuBgHQeTztqvivdWtkDCd/9TIR9S1es/FzJDsITkwiMB7Omnws+BBHTg3GALquKypqdzqdEpoDorPBB5Pyp4PnsiJ/NB3FoRO/xaYjsbBQ8Mb+465QAlMA4PKte66GmoqfAS68NhpWr/lCpM8zUpnZiPz58zKSS8n45cTvfCcwIQWo5UCfO+U0PHEWd6yzVsuY/Ayg95lZqSpfACXDkZ2ciuJuYAIkxHtdfe6Dj+NpNx22hiqm6D4w12W0EL8yBrr6PV8+7b3/pf4Bp+I/IkrevB4AAAAASUVORK5CYII=)}</style></head>
+<body><div id="viewport" data-layout="wide" data-orientation="landscape" data-fit="cover">
+<div id="sceneWrap" class="scene"><canvas id="field" width="1360" height="636" aria-label="動物たちが散歩する牧場"></canvas><div id="float" class="float" aria-live="off"></div></div>
 <div class="app" id="gameUI"><div class="hud">
-<div class="hudleft"><span class="levelplate"><span class="ico i-farm"></span>牧場 Lv.<strong id="farmLevel">1</strong></span><span class="coinplate"><span class="ico i-coin"></span><span><strong id="coins">0</strong> G<small>毎秒 +<span id="rate">0</span> G</small></span></span></div>
+<div class="hudleft"><span class="levelplate"><span class="ico i-farm"></span><span class="leveltext"><span>牧場 Lv.<strong id="farmLevel">1</strong></span><small id="compactCount"></small></span></span><span class="coinplate"><span class="ico i-coin"></span><span class="cointext"><strong id="coins">0</strong> G<small>毎秒 +<span id="rate">0</span> G</small></span></span><span id="testBanner" hidden aria-label="テスト牧場・通常とは別保存">テスト牧場</span></div>
 <div class="hudright"><span class="timeplate"><span class="ico i-sun"></span><span id="timeLabel">牧場</span></span><button class="square" data-act="tab:other" aria-label="その他"><span class="ico i-gear"></span><i id="missionBadge" hidden>0</i></button><button class="square" data-act="view" aria-label="鑑賞モード"><span class="ico i-eye"></span></button></div></div>
-<div id="testBanner" hidden>テスト牧場・通常とは別保存</div>
 <main id="main">
 <section id="farm" class="page">
-<nav class="side left" aria-label="牧場メニュー"><button data-act="tab:animals" data-tab="animals"><span class="ico i-paw"></span>どうぶつ<i id="birthBadge" hidden>1</i></button><button data-act="tab:book" data-tab="book"><span class="ico i-book"></span>図鑑</button><button data-act="menu:mission"><span class="ico i-mission"></span>ミッション</button><button data-act="shop"><span class="ico i-shop"></span>ショップ</button></nav>
-<nav class="side right" aria-label="お世話と交配"><div class="farmActions"><button data-act="shop"><span class="ico i-plus"></span>お迎え</button></div><button data-act="breed"><span class="ico i-heart"></span>交配</button><button data-act="care:feed"><span class="ico i-feed"></span>一括エサやり</button><button data-act="care:pet"><span class="ico i-hand"></span>一括なでる</button></nav>
-<div id="farmBreedStatus" class="farmBreedStatus" hidden></div><div id="farmContent"></div>
-<div class="bottomleft"><span class="countplate"><span class="ico i-farm"></span><span id="farmCount"></span></span><small class="version">ドット牧場 Ver.3.8.1</small></div>
-<div class="bottomright"><button id="tap" class="help" data-act="tap"><span class="ico i-hat"></span><span>お手伝い <b id="tapGain">+1 G</b></span></button><span id="combo" class="combo">コンボ 0</span></div>
+<div class="farmrail leftrail">
+<nav class="side left" aria-label="牧場メニュー"><button data-act="tab:animals" data-tab="animals"><span class="ico i-chicken"></span>どうぶつ<i id="birthBadge" hidden>1</i></button><button data-act="tab:book" data-tab="book"><span class="ico i-book"></span>図鑑</button><button data-act="menu:mission"><span class="ico i-mission"></span>ミッション</button><button data-act="shop"><span class="ico i-shop"></span>ショップ</button></nav>
+<div class="bottomleft"><span class="countplate"><span class="ico i-farm"></span><span id="farmCount"></span></span><small class="version">ドット牧場 Ver.3.8.2</small></div></div>
+<div class="farmcenter"><div id="farmContent"></div><div id="farmBreedStatus" class="farmBreedStatus" hidden></div></div>
+<div class="farmrail rightrail">
+<nav class="side right" aria-label="お世話と交配"><button data-act="breed"><span class="ico i-chick"></span>交配</button><button data-act="care:feed"><span class="ico i-feed"></span>一括エサやり</button><button data-act="care:pet"><span class="ico i-hand"></span>一括なでる</button></nav>
+<div class="bottomright"><button id="tap" class="help" data-act="tap"><span class="ico i-hat"></span><span class="helptext"><span>お手伝い <b id="tapGain">+1 G</b></span><small id="combo">コンボ 0</small></span></button></div></div>
 </section>
-<section id="animals" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-paw"></span>どうぶつ</h2><span id="animalCount" class="notecount"></span><button data-act="shop" class="primary"><span class="ico i-plus"></span>お迎え</button></div><div id="animalContent" class="panelBody"></div></section>
+<section id="animals" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-chicken"></span>どうぶつ</h2><span id="animalCount" class="notecount"></span><button data-act="shop" class="primary"><span class="ico i-shop"></span>ショップ</button></div><div id="animalContent" class="panelBody"></div></section>
 <section id="book" class="page panel bookpanel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-book"></span>どうぶつ図鑑</h2><span class="notecount" id="bookCount">0 / 136</span></div><div id="bookContent" class="panelBody"></div></section>
-<section id="other" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-gear"></span>その他</h2><span class="version">Ver.3.8.1</span></div><div id="otherContent" class="panelBody"></div></section>
+<section id="other" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-gear"></span>その他</h2><span class="version">Ver.3.8.2</span></div><div id="otherContent" class="panelBody"></div></section>
 </main></div>
 <button id="closeView" class="quiet" data-act="view" hidden><span class="ico i-eye"></span>鑑賞を終了</button>
 <div id="modal" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sectionhead"><h2 id="modalTitle"></h2><button class="square" data-act="close" aria-label="閉じる">✕</button></div><div id="modalBody"></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div><input id="file" type="file" accept=".json,application/json" hidden>
 <div id="rotateNotice"><div><span class="rotated-phone" aria-hidden="true"></span><h2>スマホを横向きにしてね</h2><p>広い牧場で、動物たちと過ごそう。</p><small>画面の向きのロックを解除してください。</small></div></div>
-<script>'use strict';
-const VERSION='3.8.1', OFFLINE_MULTIPLIER=.05, OFFLINE_CAP=8*3600000, TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
+</div><script>'use strict';
+const VERSION='3.8.2', OFFLINE_MULTIPLIER=.05, OFFLINE_CAP=8*3600000, TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
 const SPEC=[
  ['chicken','にわとり',10,1,0,10,['白','茶','黒','クリーム','金'],['ふつう','巨大トサカ','ふわふわ羽毛','豪華な尾羽']],
  ['rabbit','うさぎ',60,2,0,15,['白','茶','灰','黒','ピンク'],['ふつう','長い耳','垂れ耳','まんまる体型']],
@@ -145,7 +238,7 @@ function validate(s){
 function oldGrowth(d,a,t){if(!a.born)return 1;let v=t-a.born;return /^3\.4(?:$|[-.])/.test(d.release||'')?v<HOUR?0:v<6*HOUR?.5:1:stage(a,t)}
 function oldRate(d,a,t){let x=d.extra||{},u=id=>d.upgrades.find(v=>v.id===id)?.level||0,pre35=!/^3\.5(?:$|[-.])/.test(d.release||''),c=x.care?.[a.id];return TYPES[a.species].rate*(pre35?1:.5)*a.level*oldGrowth(d,a,t)*(1+[0,.02,.05,.1,.2][a.rarity||0])*(1+.5*(x.evo?.[a.id]||0))*((a.species==='duck'&&d.claimed?.pond||a.species==='fox'&&d.claimed?.forest)?1.25:1)*(1+u('windmill')*.1)*(1+.25*(x.rebirth||0)+.03*Object.keys(x.decor||{}).length+.05*Object.keys(x.pets||{}).length)*(1+(t>=x.feedStart&&t<x.feedEnd?.25:0)+(c&&t>=c.start&&t<c.end?c.bonus||0:0))}
 function migrate(d,mode,now=Date.now()){
- if(d?.release===VERSION||d?.release==='3.8.0'||d?.release==='3.6'||d?.release==='3.6.1'||d?.release==='3.7'||d?.release==='3.7.1'||d?.release==='3.7.2'){
+ if(d?.release===VERSION||d?.release==='3.8.1'||d?.release==='3.8.0'||d?.release==='3.6'||d?.release==='3.6.1'||d?.release==='3.7'||d?.release==='3.7.1'||d?.release==='3.7.2'){
   if(d.playMode!==mode)throw Error('別モード');let migrated=clone(d);
   // Earlier releases did not record feed counts. Preserve all original fields; on first migration only, initialize the new counter.
   if(d.release!==VERSION){for(let a of [...migrated.animals,...Object.values(migrated.archive),...(migrated.breeding?[migrated.breeding.child]:[])]){if(!own(a,'feedDay'))a.feedDay='';if(!own(a,'feeds'))a.feeds=0}}
@@ -603,8 +696,56 @@ function heart(c,x,y,scale=2,opacity=1){
 }
 
 
+// Pure geometry selection, independent from game state. Sizes are CSS pixels.
+// 44px action target, 5px compact gap, 44px HUD + 6px gap.
+function selectViewport(w,h,safe={top:0,right:0,bottom:0,left:0},portrait=w<h){
+ const width=Math.max(1,w-safe.left-safe.right),height=Math.max(1,h-safe.top-safe.bottom);
+ const layout=height>=320&&width>=530?'wide':height>=248&&width>=350?'compact':height>=158&&width>=320?'short':'micro';
+ const aspect=w/Math.max(1,h),canvasWidth=layout!=='wide'&&aspect>WORLD.w/WORLD.h?Math.min(2520,Math.max(WORLD.w,Math.round(WORLD.h*aspect))):WORLD.w;
+ return {layout,width,height,portrait,canvasWidth,contain:aspect>canvasWidth/WORLD.h+.008&&layout!=='wide'}
+}
+let viewportState=selectViewport(844,390,{top:8,right:9,bottom:8,left:9},false);
+function syncViewport(){
+ const root=$('viewport'),app=$('gameUI'),f=$('field'),vv=window.visualViewport;
+ const w=Math.max(1,Math.round(vv?.width||window.innerWidth||844)),h=Math.max(1,Math.round(vv?.height||window.innerHeight||390));
+ if(root?.style?.setProperty){
+  root.style.setProperty('--vw',w+'px');root.style.setProperty('--vh',h+'px');
+  root.style.setProperty('--vx',Math.round(vv?.offsetLeft||0)+'px');root.style.setProperty('--vy',Math.round(vv?.offsetTop||0)+'px');
+ }
+ let safe={top:8,right:9,bottom:8,left:9};
+ if(typeof window.getComputedStyle==='function'){let st=window.getComputedStyle(app);safe={top:parseFloat(st.paddingTop)||0,right:parseFloat(st.paddingRight)||0,bottom:parseFloat(st.paddingBottom)||0,left:parseFloat(st.paddingLeft)||0}}
+ let portrait=typeof window.matchMedia==='function'?window.matchMedia('(orientation: portrait)').matches:w<h;
+ viewportState=selectViewport(w,h,safe,portrait);
+ root.dataset.layout=viewportState.layout;root.dataset.orientation=portrait?'portrait':'landscape';root.dataset.fit=viewportState.contain?'contain':'cover';
+ // Resizing the pixel drawing buffer is only necessary when the actual aspect changes.
+ if(f.width!==viewportState.canvasWidth){f.width=viewportState.canvasWidth;lastDraw=0}if(f.height!==WORLD.h){f.height=WORLD.h;lastDraw=0}
+}
+function installViewport(){
+ syncViewport();
+ window.addEventListener('resize',syncViewport);window.addEventListener('orientationchange',syncViewport);window.addEventListener('pageshow',syncViewport);
+ window.visualViewport?.addEventListener('resize',syncViewport);window.visualViewport?.addEventListener('scroll',syncViewport);
+}
+function fieldPoint(cx,cy,r,width=WORLD.w,contain=false){
+ const scale=(contain?Math.min:Math.max)(r.width/width,r.height/WORLD.h)||1;
+ return {x:(cx-r.left+(width*scale-r.width)/2)/scale-Math.floor((width-WORLD.w)/2),y:(cy-r.top+(WORLD.h*scale-r.height)/2)/scale}
+}
+function drawPresentedField(c,s,t,width=WORLD.w){
+ // Keep exactly the approved 1360×636 world and the existing collision coordinates.
+ // In wide-low browser windows the display buffer adds reflected scenery only, so
+ // livestock, buildings and gestures remain proportional; no game state is changed.
+ const dx=Math.floor((width-WORLD.w)/2);c.save();c.translate(dx,0);drawField(c,s,t);c.restore();
+ if(width>WORLD.w&&envComposite){
+  // Tile mirrored strips with alternating orientation. The last 80 world pixels
+  // contain no pond, so scenery extension cannot invent a second half-cut pond.
+  c.imageSmoothingEnabled=false;
+  for(let x=dx,j=0;x>0;j++){let n=Math.min(160,x),odd=j%2;c.save();if(odd){c.drawImage(envComposite,160-n,0,n,WORLD.h,x-n,0,n,WORLD.h)}else{c.translate(x,0);c.scale(-1,1);c.drawImage(envComposite,0,0,n,WORLD.h,0,0,n,WORLD.h)}c.restore();x-=n}
+  for(let x=dx+WORLD.w,j=0;x<width;j++){let n=Math.min(80,width-x),odd=j%2;c.save();if(odd){c.drawImage(envComposite,WORLD.w-80,0,n,WORLD.h,x,0,n,WORLD.h)}else{c.translate(x+n,0);c.scale(-1,1);c.drawImage(envComposite,WORLD.w-n,0,n,WORLD.h,0,0,n,WORLD.h)}c.restore();x+=n}
+
+ }
+}
+
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OLD='dotFarmSaveV3', LATEST_OLD='dotFarmSaveV380', V371_OLD='dotFarmSaveV371', PREVIOUS='dotFarmSaveV37', EARLIER='dotFarmSaveV361', OLDER='dotFarmSaveV36', NEW='dotFarmSaveV381', MODE='dotFarmPlayMode';
+const OLD='dotFarmSaveV3', LATEST_OLD='dotFarmSaveV381', V380_OLD='dotFarmSaveV380', V371_OLD='dotFarmSaveV371', PREVIOUS='dotFarmSaveV37', EARLIER='dotFarmSaveV361', OLDER='dotFarmSaveV36', NEW='dotFarmSaveV382', MODE='dotFarmPlayMode';
 let mode='normal';try{mode=TEST_ENABLED&&localStorage.getItem(MODE)==='test'?'test':'normal'}catch{}
 let state=fresh(mode),blocked=false,lastGood=null,saveError='',offlineStatus='準備中',page='farm',speciesFilter='',favoriteFilter=false,selected=new Set(),selectionMode=false,bookOpen='chicken',otherSection='',combo=0,lastTap=0,modalType='',view=false,lastSignature='',lastSave=0,toastTimer=0,bootNotice='';
 const storageKey=()=>NEW+(mode==='test'?'Test':''), oldKey=()=>OLD+(mode==='test'?'Test':''),previousKey=()=>PREVIOUS+(mode==='test'?'Test':'');
@@ -641,11 +782,12 @@ function save(say=false){
 function load(){
  let k=storageKey();try{
   let latestKey=LATEST_OLD+(mode==='test'?'Test':''),latest=localStorage.getItem(latestKey),latestBackup=localStorage.getItem(latestKey+'Backup');
+  let v380Key=V380_OLD+(mode==='test'?'Test':''),v380=localStorage.getItem(v380Key),v380Backup=localStorage.getItem(v380Key+'Backup');
   let v371Key=V371_OLD+(mode==='test'?'Test':''),v371=localStorage.getItem(v371Key),v371Backup=localStorage.getItem(v371Key+'Backup');
   let current=localStorage.getItem(k),backup=localStorage.getItem(k+'Backup'),previous=localStorage.getItem(previousKey()),previousBackup=localStorage.getItem(previousKey()+'Backup'),earlier=localStorage.getItem(EARLIER+(mode==='test'?'Test':'')),earlierBackup=localStorage.getItem(EARLIER+(mode==='test'?'Test':'')+'Backup'),older=localStorage.getItem(OLDER+(mode==='test'?'Test':'')),olderBackup=localStorage.getItem(OLDER+(mode==='test'?'Test':'')+'Backup'),prior=localStorage.getItem(oldKey()),priorBackup=localStorage.getItem(oldKey()+'Backup');
-  lastGood=current;let candidates=current!==null||backup!==null?[[current,false],[backup,true]]:latest!==null||latestBackup!==null?[[latest,false],[latestBackup,true]]:v371!==null||v371Backup!==null?[[v371,false],[v371Backup,true]]:previous!==null||previousBackup!==null?[[previous,false],[previousBackup,true]]:earlier!==null||earlierBackup!==null?[[earlier,false],[earlierBackup,true]]:older!==null||olderBackup!==null?[[older,false],[olderBackup,true]]:[[prior,false],[priorBackup,true],...(mode==='normal'?[[localStorage.getItem('dotFarmSave'),true]]:[])];
+  lastGood=current;let candidates=current!==null||backup!==null?[[current,false],[backup,true]]:latest!==null||latestBackup!==null?[[latest,false],[latestBackup,true]]:v380!==null||v380Backup!==null?[[v380,false],[v380Backup,true]]:v371!==null||v371Backup!==null?[[v371,false],[v371Backup,true]]:previous!==null||previousBackup!==null?[[previous,false],[previousBackup,true]]:earlier!==null||earlierBackup!==null?[[earlier,false],[earlierBackup,true]]:older!==null||olderBackup!==null?[[older,false],[olderBackup,true]]:[[prior,false],[priorBackup,true],...(mode==='normal'?[[localStorage.getItem('dotFarmSave'),true]]:[])];
   let present=candidates.some(([v])=>v!==null),ok=false;
-  for(let [raw,recovery] of candidates){if(!raw)continue;try{let d=JSON.parse(raw);if(d.playMode&&d.playMode!==mode)throw Error('モード');state=migrate(d,mode);if(d.release!==VERSION){bootNotice='3.8.1へ引き継ぎました。既存の残高・動物・図鑑を保管しています。'}
+  for(let [raw,recovery] of candidates){if(!raw)continue;try{let d=JSON.parse(raw);if(d.playMode&&d.playMode!==mode)throw Error('モード');state=migrate(d,mode);if(d.release!==VERSION){bootNotice='3.8.2へ引き継ぎました。既存の残高・動物・図鑑を保管しています。'}
     if(recovery)bootNotice='バックアップから復旧しました。';ok=true;break
    }catch(e){console.warn('save rejected',e.message)}}
   if(present&&!ok)throw Error('読み込みできるデータがありません');
@@ -675,7 +817,7 @@ function selectedFeed(t=Date.now()){return state.animals.filter(a=>selected.has(
 function petline(a){return '<div class="petrow">'+portrait(a)+'<div class="desc"><h3>'+nameFor(a)+(a.favorite?' ★':'')+'</h3><div class="traits">'+esc(TYPES[a.species].name)+' ・ '+life(a)+' ・ Lv.'+a.level+'</div><div class="traits">'+esc(traits(a))+'</div><div class="traits">♡ '+a.aff+'/100　 '+(away(state,a)?'おでかけ中':Number(rate(a,Date.now()).toFixed(1))+' G/秒')+'</div><div class="traits">エサ 本日あと '+feedRemaining(a)+' / '+FEED_LIMIT+' 回</div></div></div>'}
 function openModal(title,html,type=''){modalType=type;$('modal').dataset.kind=type.split(':')[0];$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').hidden=false;$('modalBody').scrollTop=0}
 function closeModal(){modalType='';$('modal').hidden=true}
-function navigate(p){if(!['farm','animals','book','other'].includes(p))return;if(view)toggleView();closeModal();page=p;for(let k of ['farm','animals','book','other'])$(k).hidden=k!==p;for(let b of document.querySelectorAll('[data-tab]'))b.classList.toggle('selected',b.dataset.tab===p);window.scrollTo(0,0);render();let el=$(p==='animals'?'animalContent':p==='book'?'bookContent':p==='other'?'otherContent':'farmContent');if(el)el.scrollTop=0}
+function navigate(p){if(!['farm','animals','book','other'].includes(p))return;if(view)toggleView();closeModal();page=p;for(let k of ['farm','animals','book','other'])$(k).hidden=k!==p;for(let b of document.querySelectorAll('[data-tab]'))b.classList.toggle('selected',b.dataset.tab===p);window.scrollTo(0,0);render();let el=$(p==='animals'?'animalContent':p==='book'?'bookContent':p==='other'?'otherContent':'farmContent');if(el){el.scrollTop=0;let inner=el.querySelector?.('.animalScroll');if(inner)inner.scrollTop=0}}
 function toggleView(){if(!view&&page!=='farm')navigate('farm');view=!view;if(view)closeModal();$('gameUI').hidden=view;$('closeView').hidden=!view}
 function formatRate(n){return Number(n.toFixed(2)).toLocaleString('ja-JP')}
 function currentCombo(){return Date.now()-lastTap<3000?combo:0}
@@ -684,7 +826,7 @@ let careDisplayDay=feedDateKey();
 function update(){
  let today=feedDateKey();if(careDisplayDay!==today){careDisplayDay=today;if(modalType.startsWith('detail:'))detail(modalType.slice(7))}
 
- $('coins').textContent=fmt(state.coins);$('rate').textContent=formatRate(totalRate(state));$('farmLevel').textContent=fmt(level(state));$('farmCount').textContent='どうぶつ '+state.animals.length+' / '+capacity(state);$('animalCount').textContent=state.animals.length+' / '+capacity(state)+'匹'+(state.breeding?' ＋ 誕生枠1':'');$('bookCount').textContent=bookCount(state)+' / 136';$('tapGain').textContent='+'+money(tapGain(state,currentCombo()+1));$('combo').textContent='コンボ '+currentCombo()+'　×'+comboMult(currentCombo());let h=new Date().getHours();$('timeLabel').textContent=['朝','昼','夕方','夜'][daylight(h)]+' '+String(h).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');$('testBanner').hidden=mode!=='test';let b=$('birthBadge');b.hidden=!state.births.length;b.textContent=String(state.births.length);let m=$('missionBadge');m.hidden=!ready(state).length;m.textContent=ready(state).length;
+ $('coins').textContent=fmt(state.coins);$('rate').textContent=formatRate(totalRate(state));$('farmLevel').textContent=fmt(level(state));$('farmCount').textContent='どうぶつ '+state.animals.length+' / '+capacity(state);$('compactCount').textContent=state.animals.length+' / '+capacity(state)+'匹';$('animalCount').textContent=state.animals.length+' / '+capacity(state)+'匹'+(state.breeding?' ＋ 誕生枠1':'');$('bookCount').textContent=bookCount(state)+' / 136';$('tapGain').textContent='+'+money(tapGain(state,currentCombo()+1));$('combo').textContent='コンボ '+currentCombo()+'　×'+comboMult(currentCombo());let h=new Date().getHours();$('timeLabel').textContent=['朝','昼','夕方','夜'][daylight(h)]+' '+String(h).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');$('testBanner').hidden=mode!=='test';let b=$('birthBadge');b.hidden=!state.births.length;b.textContent=String(state.births.length);let m=$('missionBadge');m.hidden=!ready(state).length;m.textContent=ready(state).length;
  for(let b of document.querySelectorAll('[data-price]'))if(!b.dataset.lock)b.disabled=+b.dataset.price>state.coins;
  for(let e of document.querySelectorAll('[data-end]'))e.textContent=clock(+e.dataset.end);
  updateSaveInfo()
@@ -702,15 +844,16 @@ function renderFarm(){
 function filterList(){return state.animals.filter(a=>(!speciesFilter||a.species===speciesFilter)&&(!favoriteFilter||a.favorite))}
 function renderAnimals(){
  let list=filterList(),n=selected.size;
- let h='<div class="animaltoolbar"><div class="selectrow"><select id="speciesFilter" aria-label="種類"><option value="">全種類</option>'+SPEC.map(k=>'<option value="'+k.id+'" '+(speciesFilter===k.id?'selected':'')+'>'+k.name+'</option>').join('')+'</select>'+btn(ico('star')+(favoriteFilter?' お気に入りのみ':' お気に入り'),'favoriteFilter')+btn(selectionMode?'選択を終了':'まとめてお世話','selectionMode')+btn(ico('heart')+'交配','breed',{disabled:!!state.breeding||!room(state)||!state.animals.some(a=>partners(state,a).length)})+'</div>';
- if(state.breeding)h+='<div class="inlineinfo">♥ 交配中　<span data-end="'+state.breeding.end+'">'+clock(state.breeding.end)+'</span></div>';
+ let h='<div class="animaltoolbar"><div class="selectrow"><select id="speciesFilter" aria-label="種類"><option value="">全種類</option>'+SPEC.map(k=>'<option value="'+k.id+'" '+(speciesFilter===k.id?'selected':'')+'>'+k.name+'</option>').join('')+'</select>'+btn(ico('star')+(favoriteFilter?' お気に入りのみ':' お気に入り'),'favoriteFilter');
+ if(selectionMode){let eligible=selectedFeed().length;h+=btn('表示中を選択','selectAll')+btn('選択解除','clearSelection')+btn(ico('hand')+'なでる','batch:pet',{disabled:!n})+btn(ico('feed')+'エサ '+eligible+'匹 '+money(eligible*FOOD_PRICE),'batch:feed',{disabled:!eligible,price:eligible*FOOD_PRICE})+btn('選択終了','selectionMode')}
+ else h+=btn('まとめてお世話','selectionMode')+btn(ico('chick')+'交配','breed',{disabled:!!state.breeding||!room(state)||!state.animals.some(a=>partners(state,a).length)});
  if(state.births.length)h+=btn('赤ちゃんに会う','birth',{kind:'primary'});
- if(selectionMode){let eligible=selectedFeed().length;h+='<div class="batchbar"><b>'+n+'匹選択中</b>'+btn('表示中を選択','selectAll')+btn('選択解除','clearSelection')+btn(ico('hand')+'なでる','batch:pet',{disabled:!n})+btn(ico('feed')+'エサ '+eligible+'匹 '+money(eligible*FOOD_PRICE),'batch:feed',{disabled:!eligible,price:eligible*FOOD_PRICE})+'</div><p class="subtext">上限・なつき度100・おでかけ中は対象外です。</p>'}
- h+='</div><div class="animalgrid">';
- for(let a of list){h+='<article class="animalcard">'+(selectionMode?'<label class="pick"><input type="checkbox" data-select="'+a.id+'" aria-label="'+nameFor(a)+'を選択" '+(selected.has(a.id)?'checked':'')+'></label>':'')+'<button class="animalopen" data-act="detail:'+a.id+'">'+(a.favorite?'<span class="favmark">'+ico('star')+'</span>':'')+portrait(a,stage(a),88)+'<div class="animalname"><b>'+nameFor(a)+'</b><small>Lv.'+a.level+'</small></div><div class="traits">'+esc(TYPES[a.species].name)+' · '+life(a)+'</div><div class="affline">'+ico('heart')+progress(a.aff,100)+'</div><small>エサ あと'+feedRemaining(a)+'回'+(away(state,a)?' · おでかけ中':'')+'</small></button></article>'}
+ h+='</div>';if(selectionMode||state.breeding)h+='<div class="selectionstatus">'+(selectionMode?n+'匹選択中 · お世話の上限に達した動物は対象外':'')+(state.breeding?'　♥ 交配中 <span data-end="'+state.breeding.end+'">'+clock(state.breeding.end)+'</span>':'')+'</div>';
+ h+='</div><div class="animalScroll"><div class="animalgrid">';
+ for(let a of list){h+='<article class="animalcard'+(selectionMode?' selecting':'')+(selectionMode&&selected.has(a.id)?' chosen':'')+'">'+(selectionMode?'<div class="pickrow"><label class="pick"><input type="checkbox" data-select="'+a.id+'" aria-label="'+nameFor(a)+'を選択" '+(selected.has(a.id)?'checked':'')+'></label></div>':'')+'<button class="animalopen" data-act="detail:'+a.id+'">'+(a.favorite?'<span class="favmark">'+ico('star')+'</span>':'')+portrait(a,stage(a),88)+'<div class="animalname"><b>'+nameFor(a)+'</b><small>Lv.'+a.level+'</small></div><div class="traits">'+esc(TYPES[a.species].name)+' · '+life(a)+'</div><div class="affline">'+ico('heart')+progress(a.aff,100)+'</div><small>エサ あと'+feedRemaining(a)+'回'+(away(state,a)?' · おでかけ中':'')+'</small></button></article>'}
  h+='</div>';
- if(!list.length)h+=card('<p>'+(!state.animals.length?'まずは動物をお迎えしましょう。':'表示する動物がいません。')+'</p>'+btn('＋ お迎え','shop',{kind:'primary'}));
- $('animalContent').innerHTML=h
+ if(!list.length)h+=card('<p>'+(!state.animals.length?'まずは動物をお迎えしましょう。':'表示する動物がいません。')+'</p>'+btn('ショップ','shop',{kind:'primary'}));
+ let scroll=$('animalContent').querySelector?.('.animalScroll'),scrollAt=scroll?.scrollTop||0,toolbarAt=$('animalContent').querySelector?.('.selectrow')?.scrollLeft||0;$('animalContent').innerHTML=h+'</div>';let nextScroll=$('animalContent').querySelector?.('.animalScroll');if(nextScroll)nextScroll.scrollTop=scrollAt;let toolbar=$('animalContent').querySelector?.('.selectrow');if(toolbar)toolbar.scrollLeft=toolbarAt
 }
 function shop(){let html='<p class="subtext">迎えるたびに、同じ種類の購入価格が1.5倍になります。</p><div class="shopgrid">';
  for(let k of SPEC){let a=animal(k.id),p=purchasePrice(state,k.id),yes=unlocked(state,k.id);html+=card('<div class="petrow">'+portrait(a,1,82)+'<div class="desc"><h3>'+k.name+'</h3><small>'+(yes?formatRate(k.rate*.5)+' G/秒　'+money(p):'累計 '+money(k.unlock)+' で解放')+'</small></div></div><div class="rowbuttons">'+btn('お迎えする　'+money(p),'buy:'+k.id,{disabled:!room(state)||!yes,price:p,kind:'primary'})+'</div>')}
@@ -720,7 +863,7 @@ function detail(id){
  let a=get(id);if(!a)return;let left=a.petDay===dateKey()?Math.max(0,3-a.pets):3,parents=a.parents.map(id=>get(id)||state.archive[id]).filter(Boolean);
  let html='<div class="detailhero"><div class="detailportrait">'+portrait(a,stage(a),150)+'</div><div class="detailinfo"><div class="row"><h3>'+nameFor(a)+'</h3>'+btn(ico('star')+(a.favorite?' 登録済':' お気に入り'),'star:'+id)+'</div><p>'+esc(TYPES[a.species].name)+' · '+life(a)+' · Lv.'+a.level+'</p><div class="row"><b>なつき度</b><b>'+a.aff+' / 100</b></div>'+progress(a.aff,100)+'<p>'+esc(traits(a))+'</p><p>生産 '+(away(state,a)?'おでかけ中':formatRate(rate(a,Date.now()))+' G/秒')+'</p>';
  if(stage(a)<1)html+='<p>成体まで <span data-end="'+(a.born+ADULT)+'">'+clock(a.born+ADULT)+'</span></p>';
- html+='</div></div><div class="detailactions">'+btn(ico('feed')+(feedRemaining(a)?'エサをあげる<br>あと'+feedRemaining(a)+'回 · 10 G':'エサ（本日終了）'),'feed:'+id,{disabled:!canFeed(state,a),price:FOOD_PRICE})+btn(ico('heart')+'なでる<br>あと'+left+'回','pet:'+id,{disabled:away(state,a)||a.aff>=100||!left})+btn(ico('plus')+'育成<br>'+money(levelPrice(a)),'level:'+id,{price:levelPrice(a),disabled:a.level>=1000})+btn(ico('heart')+'交配','breed:'+id,{disabled:!room(state)||!!state.breeding||!partners(state,a).length})+'</div>';
+ html+='</div></div><div class="detailactions">'+btn(ico('feed')+(feedRemaining(a)?'エサをあげる<br>あと'+feedRemaining(a)+'回 · 10 G':'エサ（本日終了）'),'feed:'+id,{disabled:!canFeed(state,a),price:FOOD_PRICE})+btn(ico('hand')+'なでる<br>あと'+left+'回','pet:'+id,{disabled:away(state,a)||a.aff>=100||!left})+btn(ico('plus')+'育成<br>'+money(levelPrice(a)),'level:'+id,{price:levelPrice(a),disabled:a.level>=1000})+btn(ico('chick')+'交配','breed:'+id,{disabled:!room(state)||!!state.breeding||!partners(state,a).length})+'</div>';
  html+='<div class="detailmore">'+btn('名前を変える','rename:'+id)+btn('里親に送り出す','adopt:'+id,{disabled:a.favorite||busy(state,a)})+'</div>'+card('<h3>家族の記録</h3><p>第'+a.generation+'世代　'+new Date(a.born||a.acquired).toLocaleDateString('ja-JP')+'</p><p>親：'+(parents.length?parents.map(p=>nameFor(p)+(state.archive[p.id]?'（里親）':'')).join('・'):'記録なし')+'</p>');
  openModal(a.name,html,'detail:'+id)
 }
@@ -767,7 +910,7 @@ function sound(k){if(!state.settings.sfx)return;let seq={tap:[880,1320],buy:[440
 function helpTap(){if(blocked||!foreground)return toast('保存停止中です');advance();let prev=currentCombo();combo=prev+1;lastTap=Date.now();let g=tapGain(state,combo);earn(state,g);state.taps++;if(comboMult(combo)>comboMult(prev)){sound('combo');toast(combo+' コンボ！ ×'+comboMult(combo))}else sound('tap');let f=$('float');f.textContent='+'+fmt(g);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');if(!state.animals.length)renderFarm();update();if(Date.now()-lastSave>1000)save()}
 function action(cmd){
  let [op,id,d,i]=cmd.split(':'),a=get(id);
- if(op==='tab'){if(id==='other')otherSection='';return navigate(id)}if(op==='menu'){otherSection=id||'';return navigate('other')}if(op==='care'){speciesFilter='';favoriteFilter=false;selectionMode=true;selected=new Set(state.animals.filter(v=>id==='feed'?canFeed(state,v):!away(state,v)&&v.aff<100&&(v.petDay!==dateKey()||v.pets<3)).map(v=>v.id));return navigate('animals')}if(op==='clearSelection'){selected.clear();return render()}if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup'),old:localStorage.getItem(oldKey()),oldBackup:localStorage.getItem(oldKey()+'Backup'),previous:localStorage.getItem(previousKey()),previousBackup:localStorage.getItem(previousKey()+'Backup'),v380:localStorage.getItem(LATEST_OLD+(mode==='test'?'Test':'')),v380Backup:localStorage.getItem(LATEST_OLD+(mode==='test'?'Test':'')+'Backup'),v371:localStorage.getItem(V371_OLD+(mode==='test'?'Test':'')),v371Backup:localStorage.getItem(V371_OLD+(mode==='test'?'Test':'')+'Backup')},'dot_farm_recovery_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_8_1_'+mode+'.json')}
+ if(op==='tab'){if(id==='other')otherSection='';return navigate(id)}if(op==='menu'){otherSection=id||'';return navigate('other')}if(op==='care'){speciesFilter='';favoriteFilter=false;selectionMode=true;selected=new Set(state.animals.filter(v=>id==='feed'?canFeed(state,v):!away(state,v)&&v.aff<100&&(v.petDay!==dateKey()||v.pets<3)).map(v=>v.id));return navigate('animals')}if(op==='clearSelection'){selected.clear();return render()}if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup'),old:localStorage.getItem(oldKey()),oldBackup:localStorage.getItem(oldKey()+'Backup'),previous:localStorage.getItem(previousKey()),previousBackup:localStorage.getItem(previousKey()+'Backup'),v381:localStorage.getItem(LATEST_OLD+(mode==='test'?'Test':'')),v381Backup:localStorage.getItem(LATEST_OLD+(mode==='test'?'Test':'')+'Backup'),v380:localStorage.getItem(V380_OLD+(mode==='test'?'Test':'')),v380Backup:localStorage.getItem(V380_OLD+(mode==='test'?'Test':'')+'Backup'),v371:localStorage.getItem(V371_OLD+(mode==='test'?'Test':'')),v371Backup:localStorage.getItem(V371_OLD+(mode==='test'?'Test':'')+'Backup')},'dot_farm_recovery_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_8_2_'+mode+'.json')}
  if(op==='legacyExport'&&state.legacy)return download(state.legacy.source,'dot_farm_before_3_6_'+mode+'.json');
  if(op==='import')return $('file').click();if(op==='mode')return switchMode(id);if(op==='resetTest')return switchMode('test',true);
  if(op==='bookOpen'){bookOpen=id;return render()}
@@ -796,16 +939,15 @@ function action(cmd){
 function signature(){return [level(state),...SPEC.map(k=>unlocked(state,k.id)),state.breeding?.end||0,state.births.length,state.animals.map(a=>a.id+':'+stage(a)+':'+away(state,a)).join(','),ready(state).length,dateKey(),feedDateKey()].join('|')}
 document.addEventListener('click',e=>{let b=e.target.closest?.('button[data-act]');if(!b||b.disabled)return;audio();action(b.dataset.act)});
 document.addEventListener('change',e=>{let el=e.target;if(el.id==='speciesFilter'){speciesFilter=el.value;render()}else if(el.dataset?.select){el.checked?selected.add(el.dataset.select):selected.delete(el.dataset.select);render()}else if(el.id==='parentA'){pa=el.value;pb='';breed(pa)}else if(el.id==='parentB'){pb=el.value;breed(pa)}else if(['sfx','bgm','volume'].includes(el.id)&&!blocked){state.settings[el.id]=el.id==='volume'?+el.value:el.checked;audio();save()}});
-$('field').addEventListener('click',e=>{audio();let r=$('field').getBoundingClientRect(),scale=Math.max(r.width/WORLD.w,r.height/WORLD.h),x=(e.clientX-r.left+(WORLD.w*scale-r.width)/2)/scale,y=(e.clientY-r.top+(WORLD.h*scale-r.height)/2)/scale,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
+$('field').addEventListener('click',e=>{audio();let r=$('field').getBoundingClientRect(),pt=fieldPoint(e.clientX,e.clientY,r,viewportState.canvasWidth,viewportState.contain),x=pt.x,y=pt.y,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
 $('file').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!confirm('現在の'+(mode==='test'?'テスト':'通常')+'牧場を置き換えますか？'))return;replaceData(d)}catch(err){toast('読込エラー：'+err.message)}finally{e.target.value=''}});
 window.addEventListener('storage',e=>{if(e.key===storageKey()&&e.newValue!==lastGood){blocked=true;saveError='別画面で更新されました。再起動してください。';toast(saveError);updateSaveInfo()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else resume()});
 window.addEventListener('pagehide',suspend);window.addEventListener('pageshow',resume);document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 async function setupOffline(){if(!('serviceWorker' in navigator)){offlineStatus='オフライン準備にはHTTPSの公開ページが必要です';updateSaveInfo();return}try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let expected='dot-farm:'+new URL('./',location.href).href+':'+VERSION;if('caches' in window&&await caches.has(expected))offlineStatus='オフライン準備完了（'+VERSION+'）';else offlineStatus='キャッシュ確認中。オンラインで再起動してください'}catch(e){offlineStatus='オフライン準備に失敗しました'}updateSaveInfo()}
-load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);if(state.births.length&&!blocked)birthModal();
+let lastDraw=0;installViewport();load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);if(state.births.length&&!blocked)birthModal();
 setInterval(()=>{if(!blocked&&foreground&&!document.hidden){advance();let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
 setInterval(()=>{if(state.settings.bgm&&foreground&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
-let lastDraw=0;
-function animate(){let t=Date.now(),landscape=typeof window.matchMedia!=='function'||window.matchMedia('(orientation: landscape)').matches;if(foreground&&!document.hidden&&page==='farm'&&landscape&&t-lastDraw>=32){drawField($('field').getContext('2d'),state,t);lastDraw=t}requestAnimationFrame(animate)}
+function animate(){let t=Date.now();if(foreground&&!document.hidden&&page==='farm'&&!viewportState.portrait&&t-lastDraw>=32){drawPresentedField($('field').getContext('2d'),state,t,viewportState.canvasWidth);lastDraw=t}requestAnimationFrame(animate)}
 requestAnimationFrame(animate);setupOffline();
 </script></body></html>
