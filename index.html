@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#304e32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.9.0</title><style>:root{--ink:#352c22;--green:#42753a;--deep:#2f5b30;--paper:#fff1cb;--paper2:#f9e4af;--wood:#87502c;--line:#bb8b4d;--shadow:#52331f;--muted:#806647;--top:max(8px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right));font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:#719c55;font-size:14px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#304e32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ドット牧場 3.9.1</title><style>:root{--ink:#352c22;--green:#42753a;--deep:#2f5b30;--paper:#fff1cb;--paper2:#f9e4af;--wood:#87502c;--line:#bb8b4d;--shadow:#52331f;--muted:#806647;--top:max(8px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right));font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;color:var(--ink);background:#719c55;font-size:14px;touch-action:manipulation;-webkit-text-size-adjust:100%;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{margin:0}button,select,input{font:inherit;color:inherit}button{position:relative;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(#fff5d4 0%,#ffe8ab 55%,#edc67a 100%);border:2px solid var(--wood);border-radius:11px;padding:7px 10px;min-height:44px;font-weight:800;line-height:1.2;box-shadow:inset 0 0 0 2px #fff5d4,inset 0 -4px 0 #d6a05a,0 3px 0 var(--shadow),0 4px 6px #28231940;text-shadow:0 1px #fff6d3;transition:transform .09s,box-shadow .09s}button:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 0 0 2px #fff5d4,inset 0 -2px 0 #c18a48}button:disabled{opacity:.5;cursor:default;box-shadow:inset 0 0 0 2px #fff5d4}button:focus-visible{outline:3px solid #ca8d26;outline-offset:2px}button.primary,.help{background:linear-gradient(#79ad4d,#4e843b 50%,#386b31);color:#fff8dc;border-color:#3b552c;text-shadow:0 2px #315229;box-shadow:inset 0 0 0 2px #e4e8a3,inset 0 -4px #28512d,0 3px 0 #4f3825,0 4px 6px #28231950}button.primary:active,.help:active{box-shadow:inset 0 0 0 2px #e4e8a3}button.quiet{background:#fbe8b5}button.square{width:44px;min-width:44px;padding:5px}button.back{white-space:nowrap;background:#fbe8b5}button i,.menutile i{position:absolute;right:-5px;top:-6px;border:1px solid #fff9d4;border-radius:12px;background:#ca4d40;color:white;font-style:normal;font-size:11px;padding:2px 5px;text-shadow:none;z-index:2}
 [hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:19px;line-height:1.25}h3{font-size:15px}small,.subtext{font-size:11px;color:var(--muted);line-height:1.45}p{line-height:1.5}b,strong{font-variant-numeric:tabular-nums}.ico{display:inline-block;flex:0 0 auto;width:26px;height:26px;background-repeat:no-repeat;background-size:contain;background-position:center;image-rendering:pixelated;vertical-align:middle}
 .scene{position:fixed;inset:0;overflow:hidden;background:#adc980}.scene canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:pixelated;touch-action:manipulation}.app{position:fixed;inset:0;pointer-events:none}.hud{position:absolute;z-index:8;top:var(--top);left:var(--left);right:var(--right);display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}.hudleft,.hudright{display:flex;gap:8px;align-items:center;min-width:0}.hud span,.hud strong{white-space:nowrap}.hudright button{pointer-events:auto}.levelplate,.coinplate,.timeplate,.countplate{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#fff1c8;border:2px solid var(--wood);border-radius:10px;box-shadow:inset 0 0 0 2px #fff7d9,0 3px 0 #593924,0 4px 5px #57341c44;padding:6px 8px;font-weight:800;height:42px;font-size:13px}.levelplate{background:#4c793a;color:#fff9db;border-color:#38522a;box-shadow:inset 0 0 0 2px #d7e6a0,0 3px #38522a;padding:5px 8px}.levelplate strong{font-size:16px}.coinplate{min-width:100px;line-height:1.14}.coinplate strong{font-size:18px}.coinplate small{display:block;text-align:center;font-size:10px}.timeplate{font-size:12px}.hud .ico{width:23px;height:23px}#testBanner{position:absolute;z-index:8;top:calc(var(--top) + 45px);left:50%;transform:translateX(-50%);background:#ffdc7d;border:1px solid #89643a;border-radius:6px;font-size:10px;font-weight:800;padding:3px 10px;white-space:nowrap;pointer-events:none;color:#63421c}
@@ -153,33 +153,90 @@ button.quiet,button.back{background:#f5e3ae}
 @keyframes rank-spark{0%,100%{opacity:0}20%,45%{opacity:1}}
 @media(max-width:570px){.hudleft button.levelplate{padding:3px 5px}.develop-summary h3{font-size:14px}.develop-rank{font-size:16px}.develop-hero{gap:6px}}
 @media(prefers-reduced-motion:reduce){.celebrate .festival-card{animation:none}.celebrate .festival-sparkles{display:none}}
+
+/* Ver.3.9.1: stable fixed root, compact breeding display and locally drawn story. */
+html,body{margin:0;padding:0;overscroll-behavior:none;width:100%;height:100%;overflow:hidden}
+body{position:fixed;inset:0}
+#viewport{position:fixed;left:var(--vx,0px);top:var(--vy,0px);width:var(--vw,100vw);height:var(--vh,100vh);margin:0;transform:none;overflow:hidden}
+@supports(height:100dvh){#viewport{height:var(--vh,100dvh)}}
+#viewport [hidden]{display:none!important}
+.hudleft button.levelplate{max-width:clamp(100px,32vw,224px);text-align:left;flex:0 1 auto;min-width:0}
+.leveltext{min-width:0;align-items:flex-start;gap:1px}
+.hud #farmNameLabel{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.8vw,14px);line-height:1.1}
+.farm-level-row{display:flex;gap:3px;align-items:baseline;font-size:10px;line-height:1.1}.farm-level-row strong{font-size:14px}
+.farm-level-row #compactCount{font-size:8px;margin-left:3px}
+.hudleft{overflow:visible}.hudright{flex-shrink:0}
+.rightrail{position:relative;justify-content:flex-start}.rightrail .bottomright{margin-top:auto}
+.breed-slot{width:100%;display:flex;justify-content:flex-end;pointer-events:none}
+#farmBreedStatus{position:static;inset:auto;transform:none;margin:0;max-width:100%;width:auto;white-space:nowrap;display:flex;gap:3px;align-items:center;padding:3px 5px;min-height:22px;font-size:10px;line-height:1;border:1px solid #b77968;border-radius:6px;box-shadow:0 1px #704e38;background:#fff0e1;color:#884c45;pointer-events:none}
+#farmBreedStatus .farmheart{font-size:12px}#farmBreedStatus b{font-size:10px}#farmBreedStatus strong{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-layout=short] .breed-slot,[data-layout=micro] .breed-slot{position:absolute;right:0;bottom:calc(100% + 3px);width:auto;max-width:100%;z-index:3}
+[data-layout=short] #farmBreedStatus,[data-layout=micro] #farmBreedStatus{font-size:9px;padding:2px 3px;min-height:17px;box-shadow:none}
+[data-layout=micro] .rightrail{overflow:visible}[data-layout=micro] .rightrail .bottomright{margin-top:0}
+.tile.missing img{filter:none;opacity:.9}.unknown-mark{color:#8b7d62;font-size:32px;align-self:center}
+.bookleaf{overflow-anchor:none;scrollbar-gutter:stable}
+.intro-shade{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:#233726d9;padding:var(--top) var(--right) var(--bottom) var(--left);pointer-events:auto;touch-action:manipulation}
+.intro-sheet{width:min(760px,100%);height:min(410px,100%);min-height:0;max-height:100%;display:flex;flex-direction:column;gap:8px;padding:9px 11px;border:3px solid #304e32;border-radius:13px;background:#fff3d0;box-shadow:inset 0 0 0 2px #a5bd81,0 4px #233a29;color:#334431;overflow:auto;overscroll-behavior:contain}
+.intro-top,.intro-foot{display:flex;gap:7px;align-items:center;justify-content:space-between;flex:none;min-height:36px}
+.intro-kicker{font-weight:800;font-size:12px;color:#5a7850;flex:1;white-space:nowrap}
+.intro-top button{min-height:36px;padding:4px 9px;font-size:11px}
+.intro-comic,.intro-name{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(140px,1fr);gap:12px;align-items:stretch}
+.comic-art,.name-art{border:3px solid #6f8057;box-shadow:0 2px #374833;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:#a2b77b;touch-action:pan-y}
+.comic-art img,.name-art img{width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.comic-copy,.name-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:auto;padding:3px;gap:8px;color:#334431;scrollbar-width:thin}
+.comic-copy h2,.name-copy h2,.intro-confirm h2{font-size:clamp(16px,2.5vw,23px);line-height:1.25;color:#42673d;overflow-wrap:anywhere;margin:0}
+.comic-copy p,.name-copy p,.intro-confirm p{font-size:clamp(12px,1.8vw,15px);line-height:1.6;margin:0}
+.name-copy label{font-size:12px;font-weight:700}.name-copy input{width:100%;min-height:40px;font-size:16px;padding:6px 9px;background:#fffbee;border:2px solid #a9946c;border-radius:6px;user-select:text;-webkit-user-select:text}
+#nameStatus{font-size:11px;color:#6c785d;min-height:13px}.name-copy small{font-size:11px;color:#835841}
+.intro-confirm{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:auto}
+.confirm-name{font-size:clamp(21px,4vw,33px);font-weight:900;padding:6px 16px;border:2px solid #9c8556;border-radius:6px;background:#ead1a2;overflow-wrap:anywhere;max-width:100%;color:#3a5233}
+#confirmError{color:#a3453c}
+.intro-foot button{min-height:38px;padding:5px 13px;font-size:12px;flex:none}
+#introNext{margin-left:auto;min-width:108px}.intro-dots{color:#6c8954;font-size:12px;white-space:nowrap}
+#toast{z-index:65}
+@media(max-height:260px) and (orientation:landscape){.intro-sheet{gap:4px;padding:5px 8px}.intro-top,.intro-foot{min-height:32px}.intro-top button,.intro-foot button{min-height:32px}.intro-name,.intro-comic{min-height:84px;gap:7px}.comic-copy,.name-copy{justify-content:flex-start;gap:3px}.comic-copy p,.name-copy p{font-size:12px;line-height:1.4}.name-copy input{min-height:32px}.comic-copy h2,.name-copy h2{font-size:15px}}
+[data-layout=short] .intro-sheet,[data-layout=micro] .intro-sheet{gap:3px;padding:5px 8px}
+[data-layout=micro] .intro-comic,[data-layout=micro] .intro-name{min-height:90px}
+@media(max-width:460px){.intro-comic,.intro-name{grid-template-columns:minmax(0,1fr) minmax(100px,1fr)}.intro-kicker{font-size:10px}.intro-foot button{padding:4px 6px}}
 </style></head>
 <body><div id="viewport" data-layout="wide" data-orientation="landscape" data-fit="cover">
 <div id="sceneWrap" class="scene"><canvas id="field" width="1360" height="636" aria-label="動物たちが散歩する牧場"></canvas><div id="float" class="float" aria-live="off"></div></div>
 <div class="app" id="gameUI"><div class="hud">
-<div class="hudleft"><button class="levelplate" data-act="develop" aria-label="牧場の発展"><span class="ico i-farm"></span><span class="leveltext"><span>牧場 Lv.<strong id="farmLevel">1</strong></span><small id="compactCount"></small></span><i id="upgradeBadge" hidden>↑</i></button><span class="coinplate"><span class="ico i-coin"></span><span class="cointext"><strong id="coins">0</strong> G<small>毎秒 +<span id="rate">0</span> G</small></span></span><span id="testBanner" hidden aria-label="テスト牧場・通常とは別保存">テスト牧場</span></div>
+<div class="hudleft"><button class="levelplate" data-act="develop" aria-label="牧場の発展"><span class="ico i-farm"></span><span class="leveltext"><span id="farmNameLabel">牧場</span><span class="farm-level-row">Lv.<strong id="farmLevel">1</strong><small id="compactCount"></small></span></span><i id="upgradeBadge" hidden>↑</i></button><span class="coinplate"><span class="ico i-coin"></span><span class="cointext"><strong id="coins">0</strong> G<small>毎秒 +<span id="rate">0</span> G</small></span></span><span id="testBanner" hidden aria-label="テスト牧場・通常とは別保存">テスト牧場</span></div>
 <div class="hudright"><span class="timeplate"><span class="ico i-sun"></span><span id="timeLabel">牧場</span></span><button class="square" data-act="tab:other" aria-label="その他"><span class="ico i-gear"></span><i id="missionBadge" hidden>0</i></button><button class="square" data-act="view" aria-label="鑑賞モード"><span class="ico i-eye"></span></button></div></div>
 <main id="main">
 <section id="farm" class="page">
 <div class="farmrail leftrail">
 <nav class="side left" aria-label="牧場メニュー"><button data-act="tab:animals" data-tab="animals"><span class="ico i-chicken"></span>どうぶつ<i id="birthBadge" hidden>1</i></button><button data-act="tab:book" data-tab="book"><span class="ico i-book"></span>図鑑</button><button data-act="menu:mission"><span class="ico i-mission"></span>ミッション</button><button data-act="shop"><span class="ico i-shop"></span>ショップ</button></nav>
-<div class="bottomleft"><span class="countplate"><span class="ico i-farm"></span><span id="farmCount"></span></span><small class="version">ドット牧場 Ver.3.9.0</small></div></div>
-<div class="farmcenter"><div id="farmContent"></div><div id="farmBreedStatus" class="farmBreedStatus" hidden></div></div>
+<div class="bottomleft"><span class="countplate"><span class="ico i-farm"></span><span id="farmCount"></span></span><small class="version">ドット牧場 Ver.3.9.1</small></div></div>
+<div class="farmcenter"><div id="farmContent"></div></div>
 <div class="farmrail rightrail">
 <nav class="side right" aria-label="お世話と交配"><button data-act="breed"><span class="ico i-chick"></span>交配</button><button data-act="care"><span class="ico i-hand"></span>お世話</button></nav>
+<div class="breed-slot"><div id="farmBreedStatus" class="farmBreedStatus" hidden></div></div>
 <div class="bottomright"><button id="tap" class="help" data-act="tap"><span class="ico i-hat"></span><span class="helptext"><span>お手伝い <b id="tapGain">+1 G</b></span><small id="combo">コンボ 0</small></span></button></div></div>
 </section>
 <section id="animals" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-chicken"></span><span id="animalTitle">どうぶつ</span></h2><span id="animalCount" class="notecount"></span><button data-act="shop" class="primary"><span class="ico i-shop"></span>ショップ</button></div><div id="animalContent" class="panelBody"></div></section>
 <section id="book" class="page panel bookpanel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-book"></span>どうぶつ図鑑</h2><span class="notecount" id="bookCount">0 / 136</span></div><div id="bookContent" class="panelBody"></div></section>
-<section id="other" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-gear"></span>その他</h2><span class="version">Ver.3.9.0</span></div><div id="otherContent" class="panelBody"></div></section>
+<section id="other" class="page panel" hidden><div class="sectionhead"><button data-act="tab:farm" class="back"><span class="ico i-back"></span>牧場</button><h2><span class="ico i-gear"></span>その他</h2><span class="version">Ver.3.9.1</span></div><div id="otherContent" class="panelBody"></div></section>
 </main></div>
 <button id="closeView" class="quiet" data-act="view" hidden><span class="ico i-eye"></span>鑑賞を終了</button>
 <div id="modal" class="shade" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sectionhead"><h2 id="modalTitle"></h2><button class="square" data-act="close" aria-label="閉じる">✕</button></div><div id="modalBody"></div></div></div>
 <div id="upgradeFestival" hidden aria-live="polite"><div class="festival-sparkles" aria-hidden="true"></div><div class="festival-card"><span class="ico i-farm"></span><b id="festivalTitle"></b><small id="festivalNote"></small></div></div>
+<div id="onboarding" class="intro-shade" hidden>
+<div id="introSheet" class="intro-sheet" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+<div class="intro-top"><span class="intro-kicker" id="introProgress"></span><button id="introMusic" data-intro="music" aria-label="オープニングBGM">♪ 音 OFF</button><button id="introSkip" data-intro="skip">スキップ</button></div>
+<div id="introComic" class="intro-comic">
+<div class="comic-art" id="comicArt"><img id="comicImage" alt=""></div>
+<div class="comic-copy"><h2 id="introTitle"></h2><p id="introStory"></p></div>
+</div>
+<div id="introName" class="intro-name" hidden><div class="name-art"><img id="nameImage" alt="小さな木の看板"></div><div class="name-copy"><h2 id="nameTitle">牧場の名前を決めよう</h2><p>これから始まる、あなただけの牧場生活。</p><label for="farmNameInput">牧場名（1〜12文字）</label><input id="farmNameInput" type="text" maxlength="96" autocomplete="off" enterkeyhint="done" placeholder="例：ひだまり牧場"><div id="nameStatus" role="status"></div><small>決定すると後から変更できません。</small></div></div>
+<div id="introConfirm" class="intro-confirm" hidden><h2 id="confirmTitle">この名前で始める？</h2><div id="confirmFarmName" class="confirm-name"></div><p>牧場名は後から変更できません。</p><p id="confirmError" role="alert"></p></div>
+<div class="intro-foot"><button id="introBack" data-intro="back">戻る</button><div id="introDots" class="intro-dots" aria-hidden="true"></div><button id="introNext" class="primary" data-intro="next">次へ</button></div>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div><input id="file" type="file" accept=".json,application/json" hidden>
 <div id="rotateNotice"><div><span class="rotated-phone" aria-hidden="true"></span><h2>スマホを横向きにしてね</h2><p>広い牧場で、動物たちと過ごそう。</p><small>画面の向きのロックを解除してください。</small></div></div>
 </div><script>'use strict';
-const VERSION='3.9.0', OFFLINE_MULTIPLIER=.05, OFFLINE_CAP=8*3600000, TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
+const VERSION='3.9.1', OFFLINE_MULTIPLIER=.05, OFFLINE_CAP=8*3600000, TEST_ENABLED=true, HOUR=3600000, BABY=900000, ADULT=7200000;
 const SPEC=[
  ['chicken','にわとり',10,1,1,10,['白','茶','黒','クリーム','金'],['ふつう','巨大トサカ','ふわふわ羽毛','豪華な尾羽']],
  ['rabbit','うさぎ',60,2,2,15,['白','茶','灰','黒','ピンク'],['ふつう','長い耳','垂れ耳','まんまる体型']],
@@ -197,14 +254,14 @@ const label=(k,d,i)=>({color:TYPES[k].colors,pattern:PATTERNS,shape:TYPES[k].sha
 function traits(a){return DIMS.map(d=>label(a.species,d,a[d])).join('・')}
 let idCounter=0;function newId(){return 'a'+(++idCounter).toString(36)+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,13)}
 function animal(k,o={}){return {...o,id:o.id||newId(),species:k,name:typeof o.name==='string'&&o.name.trim()?o.name:TYPES[k].name,level:o.level||1,born:o.born||0,acquired:o.acquired||Date.now(),parents:o.parents||[],generation:o.generation||1,color:o.color??0,pattern:o.pattern??0,shape:o.shape??0,size:o.size??1,aff:o.aff??0,favorite:!!o.favorite,petDay:o.petDay||'',pets:o.pets||0,feedDay:o.feedDay||'',feeds:o.feeds??0}}
-function fresh(mode='normal',now=Date.now()){return {version:4,release:VERSION,playMode:mode,grade:1,coins:0,lifetime:0,farmXP:0,taps:0,last:now,lastDaily:'',dailyStreak:0,animals:[],archive:{},book:{},miss:{},breeding:null,births:[],away:{},careCount:0,missionClaims:{},settings:{sfx:true,bgm:false,volume:.35}}}
+function fresh(mode='normal',now=Date.now()){return {version:4,release:VERSION,playMode:mode,grade:1,farmName:'',introSeen:false,coins:0,lifetime:0,farmXP:0,taps:0,last:now,lastDaily:'',dailyStreak:0,animals:[],archive:{},book:{},miss:{},breeding:null,births:[],away:{},careCount:0,missionClaims:{},settings:{sfx:true,bgm:false,volume:.35}}}
 function stage(a,t=Date.now()){return !a.born||t>=a.born+ADULT?1:t>=a.born+BABY?.5:0}
 function life(a,t=Date.now()){return stage(a,t)===1?'成体':stage(a,t)===.5?'子ども':'赤ちゃん'}
 // One paid farm rank: lifetime earnings unlock the opportunity, payment advances exactly one rank.
 const FARM_STAGES=[
- [0,0,8,'はじまりの牧場','古い小屋と小さな草地'],
- [2000,1000,12,'小さな牧場','小屋の修繕・新しい柵'],
- [10000,5000,16,'育ちゆく牧場','屋根付きの小屋・草地の拡張'],
+ [0,0,8,'はじまりの牧場','壊れかけの小屋と岩だらけの土地'],
+ [2000,1000,12,'小さな牧場','小屋の応急修繕・岩の撤去と新しい柵'],
+ [10000,5000,16,'育ちゆく牧場','新しい木造小屋・土地の整備と拡張'],
  [40000,20000,24,'にぎやかな牧場','赤い畜舎・整えた小道'],
  [120000,60000,30,'花咲く牧場','大きな畜舎・花壇と物置'],
  [300000,150000,36,'水辺の牧場','池・広い柵'],
@@ -265,8 +322,12 @@ function adopt(s,a){if(a.favorite||busy(s,a)||!s.animals.includes(a))return fals
 const MISSIONS=[['care5','お世話を5回',5,10,s=>s.careCount],['care20','お世話を20回',20,20,s=>s.careCount],['care50','お世話を50回',50,30,s=>s.careCount],...[[8,10],[17,15],[40,25],[80,40],[136,60]].map(([n,g])=>['book'+n,'図鑑を'+n+'種類の特徴で埋めよう',n,g,s=>bookCount(s)])];
 function ready(s){return MISSIONS.filter(([id,,goal,,metric])=>!s.missionClaims[id]&&metric(s)>=goal)}
 function claim(s,id){let m=ready(s).find(v=>v[0]===id);if(!m)return false;s.missionClaims[id]=true;earn(s,m[3]);return true}
+function nameLength(v){return typeof Intl!=='undefined'&&Intl.Segmenter?Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(v)).length:Array.from(v).length}
+function cleanFarmName(v){if(typeof v!=='string')return '';let n=v.trim().normalize('NFC');return n.length<=96&&nameLength(n)>=1&&nameLength(n)<=12&&!/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(n)?n:''}
+function setFarmName(s,v){let n=cleanFarmName(v);if(!n||s.farmName)return false;s.farmName=n;s.introSeen=true;return true}
 function validate(s){
  if(!s||s.version!==4||s.release!==VERSION||!Number.isInteger(s.grade)||s.grade<1||s.grade>10||!['normal','test'].includes(s.playMode)||!['coins','lifetime','farmXP','last','taps','careCount','dailyStreak'].every(k=>rawNum(s[k]))||!Array.isArray(s.animals)||s.animals.length>1000)throw Error('セーブの基本構造');
+ if(typeof s.farmName!=='string'||(s.farmName!==''&&cleanFarmName(s.farmName)!==s.farmName)||typeof s.introSeen!=='boolean'||(s.farmName&&!s.introSeen))throw Error('牧場名・オープニング');
  if(s.lifetime<FARM_STAGES[s.grade-1].earned||s.animals.length+Number(!!s.breeding)>capacity(s))throw Error('牧場Lv・飼育枠');
  for(let k of ['book','miss','archive','away','missionClaims','settings'])if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))throw Error(k);
  function av(a){if(!a||!idOK(a.id)||!own(TYPES,a.species)||!unlocked(s,a.species)||typeof a.name!=='string'||a.name.length>300||!Number.isInteger(a.level)||a.level<1||a.level>1000||!rawNum(a.born)||!rawNum(a.acquired)||!rawNum(a.aff)||a.aff>100||!Number.isInteger(a.generation)||a.generation<1||!Array.isArray(a.parents)||![0,2].includes(a.parents.length)||a.parents.some(p=>!idOK(p)||p===a.id)||new Set(a.parents).size!==a.parents.length||!DIMS.every((d,i)=>Number.isInteger(a[d])&&a[d]>=0&&a[d]<LIMITS[i])||!Number.isInteger(a.pets)||a.pets<0||a.pets>3||typeof a.petDay!=='string'||typeof a.feedDay!=='string'||!Number.isInteger(a.feeds)||a.feeds<0||a.feeds>FEED_LIMIT||(a.feedDay!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(a.feedDay))||(a.feeds>0&&!a.feedDay))throw Error('個体データ');}
@@ -278,9 +339,11 @@ function validate(s){
  if(!rawNum(s.settings.volume)||s.settings.volume>1)throw Error('volume');return s
 }
 function migrate(d,mode){
- if(!d||d.release!==VERSION||d.version!==4)throw Error('Ver.3.9.0専用のセーブのみ読み込めます。旧版データは対象外です。');
+ if(!d||!['3.9.0',VERSION].includes(d.release)||d.version!==4)throw Error('Ver.3.9.0・3.9.1のセーブのみ読み込めます。');
  if(d.playMode!==mode)throw Error('通常・テストの保存先が異なります');
- return validate(clone(d))
+ let v=clone(d);
+ if(v.release==='3.9.0'){v.release=VERSION;v.farmName='';v.introSeen=false}
+ return validate(v)
 }
 
 // Generated by convert-assets.js from approved-A.png. Original approved source preserved.
@@ -506,9 +569,11 @@ const PLOT_BOUNDS=[
  [416,936,240,574],[398,956,240,580],[380,980,238,584],[354,1004,236,588],[332,1024,234,590],
  [310,1048,234,592],[290,1072,232,594],[268,1094,232,596],[246,1116,232,598],[230,1132,232,600]
 ];
+// Stone positions, in half-resolution terrain coordinates. They recede with each repair.
+function earlyRocks(rank){return rank===1?[[225,139,19,13],[424,142,21,15],[237,259,24,14],[422,251,23,15],[284,268,15,10],[438,194,13,9]]:rank===2?[[219,139,13,8],[439,260,13,9],[253,267,9,6]]:rank===3?[[216,262,7,4]]:[]}
 function farmGeometry(rank=10){
  let [left,right,top,bottom]=PLOT_BOUNDS[clamp(rank|0,1,10)-1];
- let pondShift=(right-26)/2-635;return {left,right,top,bottom,pondShift,blocks:rank>=6?[{x:1065+2*pondShift,y:225,w:215,h:111}]:[]}
+ let pondShift=(right-26)/2-635;let rocks=earlyRocks(rank);return {left,right,top,bottom,pondShift,blocks:rank>=6?[{x:1065+2*pondShift,y:225,w:215,h:111}]:rocks.map(([x,y,w,h])=>({x:x*2,y:y*2,w:w*2,h:h*2}))}
 }
 function landscape(s,decor={},animated=false,sway=0,rank=10){
  rank=clamp(rank|0,1,10);let plot=farmGeometry(rank);
@@ -519,7 +584,7 @@ function landscape(s,decor={},animated=false,sway=0,rank=10){
  function l(x,y,u,v,col,b=1){let n=Math.ceil(Math.max(1,Math.abs(x-u),Math.abs(y-v))*2);for(let i=0;i<=n;i++)r(x+(u-x)*i/n,y+(v-y)*i/n,b,b,col)}
  
  let seed=97,rand=n=>{seed=seed*16807%2147483647;return Math.floor(seed*n/2147483647)};
- let sky=['#facfa4','#8bd3ef','#ff9d7a','#243568'][s],cloud=['#fff0ce','#fff8e5','#ffd19d','#4e5484'][s],grass=rank===1?'#9bad70':rank===2?'#a2bb76':'#a9c87a';
+ let sky=['#facfa4','#8bd3ef','#ff9d7a','#243568'][s],cloud=['#fff0ce','#fff8e5','#ffd19d','#4e5484'][s],grass=rank===1?'#a4a071':rank===2?'#a7b575':'#a9c87a';
  r(0,0,680,318,sky);
  for(let i=0;i<6;i++){ctx.globalAlpha=.09;r(0,14*i,680,90,'#ffecad')}ctx.globalAlpha=1;
  if(s===3)for(let i=0;i<72;i++)r(rand(680),rand(60),1,1,'#fff7bd');
@@ -590,7 +655,18 @@ function landscape(s,decor={},animated=false,sway=0,rank=10){
   r(x+w/2+dw/2-4,y+h-11,2,2,'#e5c477');
   r(x+4,y+8,11,11,trim);r(x+5,y+9,9,9,s===3?'#ffca68':'#759a9b');r(x+9,y+9,1,9,trim);r(x+5,y+13,9,1,trim);
   if(repaired){r(x+w-10,y-27,6,13,'#7f5840');r(x+w-11,y-28,8,2,'#9f6f50');r(x+1,y+3,2,h-5,trim);r(x+w-3,y+3,2,h-5,trim)}
-  if(kind===1){l(x+4,y+4,x+13,y+15,'#5b503d');l(x+w-12,y+9,x+w-8,y+15,'#66563d');r(x+w*.56,y-8,9,3,'#695c48');r(x+4,y+h-8,8,2,'#6c583d');l(x+w-10,y+h-14,x+w-3,y+h-8,'#5b503d')}
+  if(kind===1){
+   // Open gaps, irregular broken rafters and a crooked door. Interior stays dark.
+   let hole='#382e29',edge='#b29668';
+   for(let [dx,dy,ww,hh] of [[5,8,8,10],[w-12,5,8,12],[w-6,h-8,4,6],[15,h-9,4,8]]){r(x+dx,y+dy,ww,hh,hole);r(x+dx,y+dy,ww,1,edge);r(x+dx+ww-1,y+dy,1,hh,edge)}
+   // Collapsed roof segment, broken ends and exposed rafters.
+   for(let n=0;n<6;n++){let yy=y-13+n,xx=x+w*.56-n*.5;r(xx,yy,6+n,1,hole);if(n%2===0)r(xx+1,yy,1,1,'#b79b6a')}
+   l(x+w*.60,y-14,x+w*.48,y-5,'#5a4937',2);l(x+w*.73,y-10,x+w*.62,y-1,'#b5a07a',2);
+   r(x+w*.65,y-3,13,3,hole);l(x+w*.65,y-2,x+w+2,y+2,'#b79867',2);
+   // Board hangs diagonally off the dark doorway; loose wood lies in front.
+   l(x+w/2-6,y+h-22,x+w/2+1,y+h-2,'#9d784e',4);l(x+w/2-5,y+h-22,x+w/2+2,y+h-2,'#d1a16a',1);
+   r(x+2,y+h+2,15,2,'#775d43');l(x-4,y+h+5,x+8,y+h+2,'#a17c50',2);
+   l(x+4,y+4,x+13,y+15,'#5b503d');l(x+w-12,y+9,x+w-8,y+15,'#66563d');r(x+w*.56,y-8,9,3,'#695c48');r(x+4,y+h-8,8,2,'#6c583d');l(x+w-10,y+h-14,x+w-3,y+h-8,'#5b503d')}
  }
  function silo(x,y){o(x-5,y+39,32,9,'#70964d');r(x,y,22,42,'#a9a18b');r(x+2,y,17,40,'#e0cca1');for(let j=4;j<40;j+=7)r(x+1,y+j,20,1,'#b19b78');for(let j=0;j<11;j++){let hw=3+j*9/11;r(x+11-hw,y-11+j,hw*2,2,'#814b3a');r(x+12-hw,y-11+j,Math.max(1,hw*2-2),1,'#d77b50')}r(x+17,y+4,2,35,'#948567')}
  function stable(x,y){cottage(x,y,55,31,3);for(let j=0;j<2;j++){r(x+18+j*18,y+8,15,23,'#69442e');r(x+20+j*18,y+10,11,19,'#996a43');r(x+20+j*18,y+19,11,2,'#efce94')}}
@@ -618,9 +694,29 @@ function landscape(s,decor={},animated=false,sway=0,rank=10){
  let bend=animated?sway*.55:0; l(x+bend,y,x-.5,y+4,'#507f49',.5);l(x+bend*.5,y+2,x-2+bend*.7,y+1,'#6c9a56',.5);l(x+bend*.5,y+2,x+2+bend*.7,y+1,'#6c9a56',.5);x+=bend;let c=['#fff0c7','#efaaa3','#efd279'][j%3];for(let [u,v] of [[-1.5,-1],[-.5,-2],[.5,-1],[0,.5]])o(x+u,y+v,2,2,c);r(x,y-.5,1,1,'#b57e3d');r(x-.5,y-1,.5,.5,'#ffedb8')}
  // A few small meadow stones and clover clusters, kept clear of the pond.
  for(let j=0;j<26;j++){let x=rand(680),y=170+rand(125);if(j%4===0){o(x,y,4.5,2.5,'#829284');r(x+.5,y,2,.5,'#bbbd9d')}else{for(let [u,v] of [[0,0],[1,-1],[2,0]])o(x+u,y+v,2,1.5,'#739e60')}}
+ // Broken sod and stone heaps make the first farm feel reclaimed, not just smaller.
+ // Keep the per-grade random stream isolated; Lv4–10 retain exact art.
+ if(rank<=3){
+  let dirtCount=[23,12,5][rank-1],lx=plot.left/2,rx=plot.right/2,ty=plot.top/2,fy=plot.bottom/2;
+  let rng=331;const dr=n=>{rng=rng*16807%2147483647;return Math.floor(rng*n/2147483647)};
+  for(let j=0;j<dirtCount;j++){
+   let x=lx+7+dr(rx-lx-55),y=ty+12+dr(fy-ty-35),w=(rank===1?17:9)+dr(rank===1?39:21),h=(rank===1?6:3)+dr(rank===1?11:7);
+   // Irregular jagged contour, warm dirt underneath a darker torn turf lip.
+   for(let row=0;row<h;row++){let k=Math.round(w*(1-Math.sqrt(Math.max(0,1-((row+.5)/h*2-1)**2)))/2);let jitter=dr(4);r(x+k+jitter,y+row,w-2*k,1,row===0?'#79774a':row===h-1?'#a7a06b':rank===1?'#b29a72':'#bbb482')}
+   for(let n=0;n<Math.floor(w*h/15);n++){let u=x+dr(w),v=y+2+dr(Math.max(1,h-3));if(((u-x-w/2)/(w/2))**2+((v-y-h/2)/(h/2))**2<.75)r(u,v,1+dr(3),.5,['#8f805b','#c8ac80','#a9946d'][n%3])}
+   if(rank===1)for(let n=0;n<3;n++){let u=x+dr(w-4),v=y+h-2;l(u,v,u-2,v-4,'#8e7842',.5);l(u,v,u+3,v-5,'#c3aa64',.5)}
+  }
+  for(let [x,y,w,h] of earlyRocks(rank)){
+   o(x-2,y+h-3,w+4,5,'#777951');let cols=['#64685a','#85867a','#a6a699','#c4c0ae'];
+   // Pixel polygon: faceted slate gray boulder with chipped edges.
+   for(let row=0;row<h;row++){let left=Math.max(0,Math.floor((h*.44-row)*.7)),right=Math.max(0,Math.floor((row-h*.62)*.85));r(x+left,y+row,w-left-right,1,row>h*.73?cols[0]:cols[1]);if(row<h*.58)r(x+left+1,y+row,Math.max(1,w*.52-left),1,row<h*.23?cols[3]:cols[2])}
+   l(x+w*.58,y+2,x+w*.4,y+h*.68,'#686c63',.8);r(x+w*.23,y+3,w*.28,1,cols[3]);r(x+w+1,y+h-4,4,3,'#94948a');
+  }
+  for(let j=0;j<(rank===1?53:rank===2?20:5);j++){let x=lx+4+dr(rx-lx-10),y=ty+8+dr(fy-ty-15),b=animated?sway*.45:0;l(x,y,x-3+b,y-5,'#928147',.7);l(x,y,x+2+b,y-6,'#b5a263',.7);l(x,y,x+.5+b,y-8,'#c0ac6b',.6)}
+ }
  // Visible plot boundary: front and the two sides match collision geometry.
  let lx=plot.left/2,rx=plot.right/2,fy=plot.bottom/2,ty=plot.top/2,fc=rank===1?'#9b8155':rank<4?'#c3975f':'#edc781',fs=rank===1?'#635b43':'#875633';
- for(let x=lx;x<rx;x+=20){let w=Math.min(20,rx-x),broken=rank===1&&Math.floor((x-lx)/20)%5===2;if(!broken){for(let y of [fy,fy+6]){r(x,y,w,3,fs);r(x,y,w,1,fc)}}r(x,fy-4,3,14,fs);r(x+.5,fy-4,1.5,12,fc)}
+ for(let x=lx;x<rx;x+=20){let w=Math.min(20,rx-x),broken=rank===1&&[1,2,5,8,10].includes(Math.floor((x-lx)/20));if(!broken){for(let y of [fy,fy+6]){r(x,y,w,3,fs);r(x,y,w,1,fc)}}else{l(x,fy+8,x+w-4,fy+3,fs,2);l(x+1,fy+7,x+w-6,fy+2,fc,1)}r(x,fy-4,3,14,fs);r(x+.5,fy-4,1.5,12,fc)}
  for(let x of [lx,rx]){for(let y=ty;y<fy;y+=18){let h=Math.min(18,fy-y),broken=rank===1&&Math.floor((y-ty)/18)%6===3;if(!broken){r(x-2,y,3,h,fs);r(x-1,y,1,h,fc)}r(x-3,y-2,5,7,fs);r(x-2,y-2,2,5,fc)}}
  // Small flower beds lie outside the walkable enclosure.
  if(rank>=5)for(let [x,y] of [[lx-15,fy-29],[rx+6,fy-29]]){for(let j=0;j<7;j++){o(x+rand(12),y+rand(22),3,3,['#f6c8a6','#fff1ba','#df8f99'][j%3])}}
@@ -777,25 +873,56 @@ function selectViewport(w,h,safe={top:0,right:0,bottom:0,left:0},portrait=w<h){
  return {layout,width,height,portrait,canvasWidth,contain:aspect>canvasWidth/WORLD.h+.008&&layout!=='wide'}
 }
 let viewportState=selectViewport(844,390,{top:8,right:9,bottom:8,left:9},false);
+// iOS can report stale or negative visualViewport offsets during rotation and launch.
+// Fixed content must not be translated by that transient offset (it already tracks
+// the visible viewport in standalone Safari). Only use measured positive dimensions.
+function viewportMetrics(iw,ih,vw,vh,portrait,editing=false){
+ const valid=(a,b,f)=>Number.isFinite(a)&&a>0?Math.round(a):Number.isFinite(b)&&b>0?Math.round(b):f;
+ let w=valid(vw,iw,844),h=valid(vh,ih,390),iw0=valid(iw,w,844),ih0=valid(ih,h,390);
+ // Ignore one-frame pre-rotation visual sizes when layout orientation already changed.
+ if(!editing&&(w<h)!==portrait&&(iw0<ih0)===portrait){w=iw0;h=ih0}
+ if(!editing&&(w<h)!==portrait)portrait=w<h;
+ return {w,h,portrait}
+}
+function editingName(){return document.activeElement?.id==='farmNameInput'}
 function syncViewport(){
- const root=$('viewport'),app=$('gameUI'),f=$('field'),vv=window.visualViewport;
- const w=Math.max(1,Math.round(vv?.width||window.innerWidth||844)),h=Math.max(1,Math.round(vv?.height||window.innerHeight||390));
+ const root=$('viewport'),app=$('gameUI'),f=$('field'),vv=window.visualViewport,editing=editingName();
+ const iw=window.innerWidth||844,ih=window.innerHeight||390;
+ const orientation=typeof window.matchMedia==='function'?window.matchMedia('(orientation: portrait)').matches:iw<ih;
+ const {w,h,portrait}=viewportMetrics(iw,ih,vv?.width,vv?.height,orientation,editing);
  if(root?.style?.setProperty){
   root.style.setProperty('--vw',w+'px');root.style.setProperty('--vh',h+'px');
-  root.style.setProperty('--vx',Math.round(vv?.offsetLeft||0)+'px');root.style.setProperty('--vy',Math.round(vv?.offsetTop||0)+'px');
+  // Start from origin every sample. Do not use offsetTop/pageTop: Safari sometimes
+  // publishes negative offsets, leaving a green band below the game.
+  root.style.setProperty('--vx','0px');root.style.setProperty('--vy','0px');
+  if(!editing){
+   if(window.scrollX||window.scrollY)window.scrollTo(0,0);
+   const r=root.getBoundingClientRect?.();
+   if(r){if(r.top<-.5)root.style.setProperty('--vy',Math.min(h,Math.ceil(-r.top))+'px');if(r.left<-.5)root.style.setProperty('--vx',Math.min(w,Math.ceil(-r.left))+'px')}
+  }
  }
  let safe={top:8,right:9,bottom:8,left:9};
  if(typeof window.getComputedStyle==='function'){let st=window.getComputedStyle(app);safe={top:parseFloat(st.paddingTop)||0,right:parseFloat(st.paddingRight)||0,bottom:parseFloat(st.paddingBottom)||0,left:parseFloat(st.paddingLeft)||0}}
- let portrait=typeof window.matchMedia==='function'?window.matchMedia('(orientation: portrait)').matches:w<h;
  viewportState=selectViewport(w,h,safe,portrait);
  root.dataset.layout=viewportState.layout;root.dataset.orientation=portrait?'portrait':'landscape';root.dataset.fit=viewportState.contain?'contain':'cover';
- // Resizing the pixel drawing buffer is only necessary when the actual aspect changes.
  if(f.width!==viewportState.canvasWidth){f.width=viewportState.canvasWidth;lastDraw=0}if(f.height!==WORLD.h){f.height=WORLD.h;lastDraw=0}
 }
+let viewportEpoch=0,viewportTimers=[],viewportQueued=false;
+function queueViewport(){
+ if(viewportQueued)return;viewportQueued=true;requestAnimationFrame(()=>{viewportQueued=false;syncViewport()})
+}
+function settleViewport(){
+ const epoch=++viewportEpoch;for(let t of viewportTimers)clearTimeout(t);viewportTimers=[];
+ syncViewport();requestAnimationFrame(()=>{if(epoch!==viewportEpoch)return;syncViewport();requestAnimationFrame(()=>{if(epoch===viewportEpoch)syncViewport()})});
+ // iOS home-screen startup and rotation can take several layout passes.
+ for(let ms of [50,120,250,500,1000,1800])viewportTimers.push(setTimeout(()=>{if(epoch===viewportEpoch&&!document.hidden)syncViewport()},ms))
+}
 function installViewport(){
- syncViewport();
- window.addEventListener('resize',syncViewport);window.addEventListener('orientationchange',syncViewport);window.addEventListener('pageshow',syncViewport);
- window.visualViewport?.addEventListener('resize',syncViewport);window.visualViewport?.addEventListener('scroll',syncViewport);
+ settleViewport();
+ for(let e of ['resize','orientationchange','pageshow','focus'])window.addEventListener(e,settleViewport);
+ window.visualViewport?.addEventListener('resize',queueViewport);window.visualViewport?.addEventListener('scroll',queueViewport);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)settleViewport()});
+ document.addEventListener('focusin',queueViewport);document.addEventListener('focusout',settleViewport);
 }
 function fieldPoint(cx,cy,r,width=WORLD.w,contain=false){
  const scale=(contain?Math.min:Math.max)(r.width/width,r.height/WORLD.h)||1;
@@ -816,9 +943,140 @@ function drawPresentedField(c,s,t,width=WORLD.w){
  }
 }
 
+// Original illustrated story panels made from our ranch world and approved sprites.
+// Every illustration is rendered locally into a pixel canvas; no remote downloads,
+// no generated changes to the approved animal art, and no save changes.
+const comicCache=new Map();
+function comicArt(index){
+ if(comicCache.has(index))return comicCache.get(index);
+ const cv=surface(680,318),c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+ const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ const line=(x,y,u,v,col,b=1)=>{let n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));for(let j=0;j<=n;j++)rect(x+(u-x)*j/n,y+(v-y)*j/n,b,b,col)};
+ const oval=(x,y,w,h,col)=>{for(let j=0;j<h;j++){let k=Math.round(w*(1-Math.sqrt(Math.max(0,1-((j+.5)/h*2-1)**2)))/2);rect(x+k,y+j,w-k*2,1,col)}};
+ function scene(rank,day,src=[0,0,1360,636]){c.drawImage(landscape(day,{},false,0,rank),...src,0,0,680,318)}
+ function critter(k,x,y,sz,age=1,opts={},flip=false){let a={species:k,color:0,pattern:0,shape:0,size:1,...opts},im=sprite(a,age,-1,'joy');oval(x-sz*.32,y-7,sz*.64,12,'#43583e55');c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-sz/2,-sz,sz,sz);c.restore()}
+ function coin(x,y){oval(x-15,y-15,30,30,'#8f612b');oval(x-12,y-13,24,24,'#e4a746');oval(x-9,y-10,18,18,'#fff2a3');oval(x-7,y-8,14,14,'#f5c55c');rect(x-3,y-6,5,12,'#9b652e');rect(x-1,y-4,2,8,'#ffea8c')}
+ function shine(x,y,s=1){rect(x-1*s,y-4*s,2*s,8*s,'#fff5b5');rect(x-4*s,y-1*s,8*s,2*s,'#fff5b5')}
+ if(index===0||index===5){
+  scene(1,0,[230,70,900,420]);
+  if(index===5){rect(249,199,8,92,'#6d4d35');rect(419,199,8,92,'#6d4d35');rect(222,183,230,65,'#5e4934');rect(226,185,222,60,'#c69b64');rect(230,190,214,51,'#efd0a0');for(let y of [202,217,232])rect(231,y,212,1,'#bc925f');rect(236,193,4,4,'#786043');rect(436,193,4,4,'#786043');critter('chicken',475,292,92,1)}
+ }else if(index===1){
+  scene(1,1,[215,60,930,435]);critter('chicken',344,285,172);coin(272,164);coin(402,146);shine(270,141,2);shine(424,128);
+ }else if(index===2){
+  scene(10,1);
+  for(let [k,x,y,z,opt] of [['cow',225,245,96,{}],['sheep',416,220,82,{}],['rabbit',303,263,64,{color:1}],['chicken',485,264,68,{}],['horse',358,205,91,{}],['pig',184,208,71,{}],['duck',527,195,54,{}]])critter(k,x,y,z,1,opt);
+  shine(360,64,2);shine(304,49);shine(409,91);
+ }else if(index===3){
+  scene(4,2,[260,160,800,374]);critter('chicken',217,270,161,1,{},false);critter('chicken',465,270,156,1,{color:1,shape:2},true);critter('chicken',341,288,99,0,{color:3,pattern:1});
+  heart(c,310,80,7,.95);heart(c,275,131,3,.9);heart(c,380,120,4,.9);shine(382,201,2);shine(294,212,2);
+ }else{
+  // Hand-drawn open album; the icons are the real eight base sprites.
+  rect(0,0,680,318,'#5d7951');for(let y=0;y<318;y+=18){rect(0,y,680,1,'#749266');for(let x=0;x<680;x+=22)rect(x+(y%3),y+5,2,1,'#9ba779')}
+  rect(42,43,596,247,'#44382a');rect(48,31,584,250,'#7d5238');rect(51,27,578,244,'#bf965f');
+  rect(59,30,276,234,'#ffedc3');rect(346,30,275,234,'#fff3d4');rect(335,30,11,234,'#b79a6c');
+  for(let y=48;y<256;y+=18){rect(67,y,262,1,'#e5c993');rect(353,y,260,1,'#e5c993')}
+  SPEC.forEach((sp,i)=>{let x=(i<4?72:361)+(i%2)*129,y=45+Math.floor((i%4)/2)*106;rect(x,y,111,93,'#e2cc97');rect(x+2,y+2,107,89,'#fff5d9');critter(sp.id,x+55,y+81,83,1,{},i%2===1);rect(x+5,y+5,12,12,'#74954f');line(x+7,y+11,x+10,y+14,'#fffae0',2);line(x+10,y+14,x+15,y+7,'#fffae0',2)});
+  rect(324,259,17,42,'#af4e47');line(324,298,332,291,'#ffc08e',2);shine(632,43,2);shine(50,9,2);
+ }
+ const data=cv.toDataURL();comicCache.set(index,data);return data
+}
+
+const INTRO_PAGES=[
+ ['荒れ果てた牧場','あなたに託されたのは、長い間誰も手入れしていない、小さな牧場でした。','荒れ果てた小屋と岩が残る牧場'],
+ ['小さな一歩','まずはお手伝いで10 Gを貯めて、にわとりを1匹お迎えしよう。小さな一歩が、牧場の未来を変えていく。','最初のにわとりとコイン'],
+ ['広がる牧場','コインを貯め、小屋を修繕し、土地を広げよう。牧場は少しずつ大きくなり、新しい動物も解放されるよ。','成長した牧場と動物たち'],
+ ['新しい命','動物をお迎えするもよし、交配で増やすもよし。時には突然変異で、親とは違う色や形の赤ちゃんが生まれるよ！','親のにわとりと赤ちゃん'],
+ ['あなただけの牧場','色・模様・形・大きさを集めて、図鑑コンプリートを目指そう。どんな牧場になるかはあなた次第。','動物たちが描かれた見開き図鑑']
+];
+let introMode='',introPage=0,introReplay=false,introDraft='',introMusicOn=false,introVoice=[],introBeat=0,introNextAt=0,introSwipe=null;
+function introActive(){return !!introMode}
+function stopIntroMusic(){for(let o of introVoice)try{o.stop()}catch{}introVoice=[];introNextAt=0;introBeat=0}
+function introMusicButton(){let b=$('introMusic');if(b){b.textContent='♪ 音 '+(introMusicOn?'ON':'OFF');b.setAttribute?.('aria-pressed',String(introMusicOn))}}
+function startIntro(replay=false){
+ if(blocked)return;
+ if(!replay&&state.farmName)return;
+ closeModal();if(view)toggleView();introReplay=replay;introDraft='';introPage=0;introMusicOn=!!state.settings.bgm;stopIntroMusic();
+ introMode=!replay&&state.introSeen?'name':'story';$('onboarding').hidden=false;$('gameUI').inert=true;$('closeView').inert=true;renderIntro()
+}
+function ensureIntro(){if(!blocked&&!state.farmName&&!introActive())startIntro(false)}
+function closeIntro(){
+ introMode='';introReplay=false;introDraft='';introSwipe=null;stopIntroMusic();$('onboarding').hidden=true;$('gameUI').inert=false;$('closeView').inert=false;
+ $('farmNameInput').blur?.();settleViewport();
+}
+function renderIntro(){
+ let story=introMode==='story',name=introMode==='name',confirmation=introMode==='confirm';
+ $('introComic').hidden=!story;$('introName').hidden=!name;$('introConfirm').hidden=!confirmation;
+ $('introSkip').hidden=!story;$('introSkip').textContent=introReplay?'閉じる':'スキップ';$('introMusic').hidden=!story;introMusicButton();
+ $('introSheet').setAttribute?.('aria-labelledby',story?'introTitle':name?'nameTitle':'confirmTitle');
+ $('introBack').hidden=story&&introPage===0||name;$('introNext').disabled=false;
+ $('introProgress').textContent=story?('プロローグ　'+(introPage+1)+' / 5'):name?'牧場の命名':'名前の確認';
+ $('introDots').textContent=story?Array.from({length:5},(_,i)=>i===introPage?'●':'○').join(' '):'';
+ if(story){let [title,body,alt]=INTRO_PAGES[introPage];$('introTitle').textContent=title;$('introStory').textContent=body;$('comicImage').src=comicArt(introPage);$('comicImage').alt=alt;$('introNext').textContent=introPage===4?(introReplay?'閉じる':'名前を決める'):'次へ'}
+ if(name){$('nameImage').src=comicArt(5);$('farmNameInput').value=introDraft;$('introNext').textContent='確認する';updateNameInput()}
+ if(confirmation){$('confirmFarmName').textContent=introDraft;$('confirmError').textContent='';$('introNext').textContent='この名前で始める'}
+}
+function updateNameInput(){
+ if(introMode!=='name')return;let value=$('farmNameInput').value||'',valid=cleanFarmName(value);$('nameStatus').textContent=nameLength(value.trim())+' / 12'+(value&&!valid?'　1〜12文字で入力してください':'');$('introNext').disabled=!valid;
+}
+function finishStory(){
+ stopIntroMusic();
+ if(introReplay){closeIntro();return}
+ // A completed/skipped story is remembered independently of naming.
+ let previous=state.introSeen;state.introSeen=true;
+ if(!save()){state.introSeen=previous;toast('保存できません。もう一度お試しください');return}
+ introMode='name';renderIntro()
+}
+function introAction(cmd){
+ if(!introActive())return;
+ if(cmd==='music'&&introMode==='story'){introMusicOn=!introMusicOn;introMusicButton();if(introMusicOn){audio();introNextAt=0}else stopIntroMusic();return}
+ if(cmd==='skip'&&introMode==='story'){finishStory();return}
+ if(cmd==='back'){if(introMode==='story'&&introPage>0){introPage--;renderIntro()}else if(introMode==='confirm'){introMode='name';renderIntro()}return}
+ if(cmd!=='next')return;
+ if(introMode==='story'){if(introPage<4){introPage++;renderIntro()}else finishStory();return}
+ if(introMode==='name'){let n=cleanFarmName($('farmNameInput').value);if(!n){updateNameInput();return}introDraft=n;$('farmNameInput').blur?.();introMode='confirm';renderIntro();settleViewport();return}
+ if(introMode==='confirm'){
+  if(blocked){$('confirmError').textContent='保存が停止しています。再起動してください。';return}
+  if(state.farmName){closeIntro();render();return}
+  let previous=state.farmName,beforeSeen=state.introSeen;
+  if(!setFarmName(state,introDraft))return;
+  if(!save()){state.farmName=previous;state.introSeen=beforeSeen;$('confirmError').textContent='保存できませんでした。もう一度お試しください。';return}
+  closeIntro();render();sound('win');toast(state.farmName+'へようこそ！');if(state.births.length&&!blocked)birthModal();
+ }
+}
+// Calm, original music in the same WebAudio oscillator workflow as the existing game.
+// The intro-only toggle does not overwrite the player's ordinary BGM setting.
+// Scheduled only after a user gesture; stop all pending notes on exit/background.
+const INTRO_MELODY=[67,71,74,71,69,72,76,72,67,71,74,79,76,74,71,69,65,69,72,69,67,71,74,71,65,69,72,76,74,71,67,0];
+const INTRO_BASS=[48,48,53,55,50,52,53,55];
+function introNote(midi,at,len,gain,kind='triangle'){
+ if(!ac||ac.state!=='running'||!midi||!state.settings.volume)return;
+ let o=ac.createOscillator(),g=ac.createGain(),v=gain*state.settings.volume;o.type=kind;o.frequency.value=440*2**((midi-69)/12);
+ g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+.035);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+ o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+len+.02);introVoice.push(o);o.onended=()=>{introVoice=introVoice.filter(v=>v!==o)}
+}
+function introMusicTick(){
+ if(introMode!=='story'||!introMusicOn||!foreground||document.hidden||!ac||ac.state!=='running')return;
+ const now=ac.currentTime;if(!introNextAt||introNextAt<now-.2)introNextAt=now+.015;
+ while(introNextAt<now+.16){let i=introBeat++%INTRO_MELODY.length;introNote(INTRO_MELODY[i],introNextAt,.46,.09);if(i%4===0){introNote(INTRO_BASS[i/4],introNextAt,.9,.05,'sine');introNote(INTRO_BASS[i/4]+7,introNextAt+.17,.65,.025,'sine')}introNextAt+=.35}
+}
+function installIntro(){
+ // Delegated buttons are independent of the underlying game's buttons.
+ document.addEventListener('click',e=>{let b=e.target.closest?.('[data-intro]');if(b&&!b.disabled){audio();introAction(b.dataset.intro)}});
+ $('farmNameInput').addEventListener('input',updateNameInput);
+ $('farmNameInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();introAction('next')}});
+ let art=$('comicArt');
+ art.addEventListener('touchstart',e=>{let t=e.changedTouches[0];introSwipe={x:t.clientX,y:t.clientY}},{passive:true});
+ art.addEventListener('touchend',e=>{if(!introSwipe||introMode!=='story')return;let q=introSwipe;introSwipe=null;let t=e.changedTouches[0],dx=t.clientX-q.x,dy=t.clientY-q.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();audio();introAction(dx<0?'next':'back')}},{passive:false});
+ art.addEventListener('touchcancel',()=>{introSwipe=null});
+ art.addEventListener('click',()=>{if(introMode==='story'){audio();introAction('next')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopIntroMusic()});
+ window.addEventListener('pagehide',stopIntroMusic);
+ setInterval(introMusicTick,100);
+}
+
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NEW='dotFarmSaveV390', MODE='dotFarmPlayModeV390';
-let mode='normal';try{mode=TEST_ENABLED&&localStorage.getItem(MODE)==='test'?'test':'normal'}catch{}
+const NEW='dotFarmSaveV391', MODE='dotFarmPlayModeV391', PREVIOUS='dotFarmSaveV390', PREVIOUS_MODE='dotFarmPlayModeV390';
+let mode='normal';try{mode=TEST_ENABLED&&(localStorage.getItem(MODE)??localStorage.getItem(PREVIOUS_MODE))==='test'?'test':'normal'}catch{}
 let state=fresh(mode),blocked=false,lastGood=null,saveError='',offlineStatus='準備中',page='farm',speciesFilter='',favoriteFilter=false,selected=new Set(),selectionMode=false,bookOpen='chicken',otherSection='',combo=0,lastTap=0,modalType='',view=false,lastSignature='',lastSave=0,toastTimer=0,bootNotice='';
 const storageKey=()=>NEW+(mode==='test'?'Test':'');
 // Hidden pages never settle on timer callbacks. One resume settlement preserves the single 8h cap.
@@ -837,7 +1095,7 @@ function resume(){
  if(document.hidden||foreground)return;
  foreground=true;if(!blocked){advance(Date.now(),true);save()}
  render();lastSignature=signature();
- if(state.births.length&&!blocked&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){sound('birth');birthModal()}
+ if(!introActive()&&state.births.length&&!blocked&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){sound('birth');birthModal()}
 }
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function save(say=false){
@@ -853,20 +1111,25 @@ function save(say=false){
 }
 function load(){
  let k=storageKey();try{
-  // No old key is read or modified, including the old mode selection.
   let current=localStorage.getItem(k),backup=localStorage.getItem(k+'Backup');
   lastGood=current;let candidates=[[current,false],[backup,true]],present=candidates.some(([v])=>v!==null),ok=false;
-  for(let [raw,recovery] of candidates){if(!raw)continue;try{state=migrate(JSON.parse(raw),mode);if(recovery)bootNotice='バックアップから復旧しました。';ok=true;break}catch(e){console.warn('save rejected',e.message)}}
+  // Read 3.9.0 only if this mode has never been initialized in 3.9.1. Leave
+  // both old keys untouched. Never silently fall back when the new keys are corrupt.
+  let from390=false;
+  if(!present){let old=PREVIOUS+(mode==='test'?'Test':''),raw=localStorage.getItem(old),bak=localStorage.getItem(old+'Backup');candidates=[[raw,false],[bak,true]];present=candidates.some(([v])=>v!==null);from390=present}
+  for(let [raw,recovery] of candidates){if(!raw)continue;try{state=migrate(JSON.parse(raw),mode);if(recovery)bootNotice='バックアップから復旧しました。';else if(from390)bootNotice='Ver.3.9.0の牧場を引き継ぎました。';ok=true;break}catch(e){console.warn('save rejected',e.message)}}
   if(present&&!ok)throw Error('読み込みできるデータがありません');
-  if(!present){state=fresh(mode);bootNotice='新しい牧場へようこそ！';}advance(Date.now(),true);if(!save())throw Error(saveError||'初期保存失敗')
+  if(!present){state=fresh(mode);bootNotice='新しい牧場へようこそ！';}advance(Date.now(),true);if(!save())throw Error(saveError||'初期保存失敗');
+  // Persist initial mode selection only after successful load.
+  if(localStorage.getItem(MODE)===null)localStorage.setItem(MODE,mode)
  }catch(e){blocked=true;saveError=String(e.message||e);bootNotice='保存を停止しました。既存データは上書きしません。その他からバックアップを読み込んでください。'}
 }
-function replaceData(d){let candidate=migrate(d,mode);if(d.playMode==='test'&&mode!=='test'||mode==='test'&&d.playMode!=='test')throw Error('通常・テストの保存先が異なります');let k=storageKey(),prev=localStorage.getItem(k),raw=JSON.stringify(candidate);if(prev)localStorage.setItem(k+'ImportBackup',prev);localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('読み込み後の保存に失敗');state=candidate;lastGood=raw;blocked=false;saveError='';lastSave=Date.now();advance(Date.now(),true);selected.clear();walkers.clear();sceneSig='';lastSignature='';closeModal();save();render();toast('読み込みました')}
+function replaceData(d){let candidate=migrate(d,mode);if(state.farmName){candidate.farmName=state.farmName;candidate.introSeen=true}if(d.playMode==='test'&&mode!=='test'||mode==='test'&&d.playMode!=='test')throw Error('通常・テストの保存先が異なります');let k=storageKey(),prev=localStorage.getItem(k),raw=JSON.stringify(candidate);if(prev)localStorage.setItem(k+'ImportBackup',prev);localStorage.setItem(k,raw);if(localStorage.getItem(k)!==raw)throw Error('読み込み後の保存に失敗');state=candidate;lastGood=raw;blocked=false;saveError='';lastSave=Date.now();advance(Date.now(),true);selected.clear();walkers.clear();sceneSig='';lastSignature='';closeModal();save();render();ensureIntro();toast('読み込みました')}
 function switchMode(target,reset=false){
  if(!TEST_ENABLED)return;if(reset&&!confirm('テスト牧場だけを初期化します。通常牧場のデータは変わりません。'))return;
  if(!save(true))return;
- try{if(reset){let k=NEW+'Test',raw=localStorage.getItem(k);if(raw)localStorage.setItem(k+'ResetBackup',raw);localStorage.setItem(k,JSON.stringify(fresh('test')));localStorage.removeItem(k+'Backup')}
-  localStorage.setItem(MODE,target);mode=target;state=fresh(mode);blocked=false;lastGood=null;saveError='';lastSave=0;combo=lastTap=0;selected.clear();selectionMode=false;speciesFilter='';favoriteFilter=false;bookOpen='chicken';walkers.clear();sceneSig='';closeModal();load();navigate('farm');toast(mode==='test'?'テスト牧場':'通常牧場')
+ closeIntro();try{if(reset){let k=NEW+'Test',raw=localStorage.getItem(k);if(raw)localStorage.setItem(k+'ResetBackup',raw);localStorage.setItem(k,JSON.stringify(fresh('test')));localStorage.removeItem(k+'Backup')}
+  localStorage.setItem(MODE,target);mode=target;state=fresh(mode);blocked=false;lastGood=null;saveError='';lastSave=0;combo=lastTap=0;selected.clear();selectionMode=false;speciesFilter='';favoriteFilter=false;bookOpen='chicken';walkers.clear();sceneSig='';closeModal();load();navigate('farm');ensureIntro();toast(mode==='test'?'テスト牧場':'通常牧場')
  }catch(e){toast('切替に失敗しました')}
 }
 function download(d,name){let url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
@@ -894,7 +1157,7 @@ let careDisplayDay=feedDateKey();
 function update(){
  let today=feedDateKey();if(careDisplayDay!==today){careDisplayDay=today;if(modalType.startsWith('detail:'))detail(modalType.slice(7))}
 
- $('coins').textContent=fmt(state.coins);$('rate').textContent=formatRate(totalRate(state));$('farmLevel').textContent=fmt(level(state));$('upgradeBadge').hidden=!farmReady(state);$('farmCount').textContent='どうぶつ '+state.animals.length+' / '+capacity(state);$('compactCount').textContent=state.animals.length+' / '+capacity(state)+'匹';$('animalCount').textContent=state.animals.length+' / '+capacity(state)+'匹'+(state.breeding?' ＋ 誕生枠1':'');$('bookCount').textContent=bookCount(state)+' / 136';$('tapGain').textContent='+'+money(tapGain(state,currentCombo()+1));$('combo').textContent='コンボ '+currentCombo()+'　×'+comboMult(currentCombo());let h=new Date().getHours();$('timeLabel').textContent=['朝','昼','夕方','夜'][daylight(h)]+' '+String(h).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');$('testBanner').hidden=mode!=='test';let b=$('birthBadge');b.hidden=!state.births.length;b.textContent=String(state.births.length);let m=$('missionBadge');m.hidden=!ready(state).length;m.textContent=ready(state).length;
+ $('coins').textContent=fmt(state.coins);$('rate').textContent=formatRate(totalRate(state));$('farmLevel').textContent=fmt(level(state));$('farmNameLabel').textContent=state.farmName||'牧場';$('farmNameLabel').title=state.farmName||'牧場';$('upgradeBadge').hidden=!farmReady(state);$('farmCount').textContent='どうぶつ '+state.animals.length+' / '+capacity(state);$('compactCount').textContent=state.animals.length+' / '+capacity(state)+'匹';$('animalCount').textContent=state.animals.length+' / '+capacity(state)+'匹'+(state.breeding?' ＋ 誕生枠1':'');$('bookCount').textContent=bookCount(state)+' / 136';$('tapGain').textContent='+'+money(tapGain(state,currentCombo()+1));$('combo').textContent='コンボ '+currentCombo()+'　×'+comboMult(currentCombo());let h=new Date().getHours();$('timeLabel').textContent=['朝','昼','夕方','夜'][daylight(h)]+' '+String(h).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0');$('testBanner').hidden=mode!=='test';let b=$('birthBadge');b.hidden=!state.births.length;b.textContent=String(state.births.length);let m=$('missionBadge');m.hidden=!ready(state).length;m.textContent=ready(state).length;
  for(let b of document.querySelectorAll('[data-price]'))if(!b.dataset.lock)b.disabled=+b.dataset.price>state.coins;
  for(let e of document.querySelectorAll('[data-end]'))e.textContent=clock(+e.dataset.end);
  updateDevelopment();updateSaveInfo()
@@ -904,7 +1167,7 @@ function breedCard(){let b=state.breeding;if(b){let a=get(b.parents[0]),z=get(b.
 function renderFarm(){
  let b=state.breeding;
  $('farmBreedStatus').hidden=!b;
- $('farmBreedStatus').innerHTML=b?'<span class="farmheart" aria-hidden="true">♥</span><div><b>交配中</b><small>'+nameFor(get(b.parents[0]))+' と '+nameFor(get(b.parents[1]))+'</small></div><div class="breedtime"><small>誕生まで</small><strong data-end="'+b.end+'">'+clock(b.end)+'</strong></div>':'';
+ $('farmBreedStatus').innerHTML=b?'<span class="farmheart" aria-hidden="true">♥</span><b>交配中</b><strong data-end="'+b.end+'">'+clock(b.end)+'</strong>':'';
  let h=!state.animals.length?'<div class="welcome"><b>はじめての牧場</b><p>お手伝いで10 Gを集めて、にわとりをお迎えしよう。</p>'+btn('にわとりをお迎え 10 G','buy:chicken',{price:10,kind:'primary'})+'</div>':'';
  if(state.births.length)h+='<div class="birthnotice">'+btn(ico('heart')+' 赤ちゃんに会う','birth',{kind:'primary'})+'</div>';
  $('farmContent').innerHTML=h
@@ -935,7 +1198,7 @@ function development(){
  '<div class="develop-summary"><div class="develop-rank">Lv.'+cur.level+(next?' → Lv.'+next.level:' ★')+'</div><h3>'+esc(next?next.name:cur.name)+'</h3><p>'+esc(next?next.description:cur.description)+'</p><p>飼育枠 '+cur.capacity+(next?' → '+next.capacity:'')+'匹</p>'+(next?.species?'<div class="unlock-preview">'+img(animal(next.species),1,44)+'<b>'+TYPES[next.species].name+' 解放</b></div>':next?'<p>牧場の外観と飼育枠が発展します。</p>':'<p>最高レベル達成！ 図鑑を完成させよう。</p>')+'</div></div>';
  if(next)h+=card('<div class="row"><b>累計獲得コイン</b><b id="developEarned"></b></div><div class="progress"><span id="developProgress"></span></div><div class="row"><b>改築費用</b><b>'+money(next.cost)+'</b></div><p id="developWallet"></p><p id="developHint" aria-live="polite"></p><button class="primary develop-button" id="upgradeButton" data-act="upgrade:'+next.level+'">牧場をグレードアップ '+money(next.cost)+'</button>');
  else h+=card('<h3>牧場Lv.10 おめでとう！</h3><p>全8種類の動物をお迎えできます。引き続きお世話や交配を楽しもう。</p>');
- openModal('牧場の発展',h,'develop');updateDevelopment();
+ openModal((state.farmName||'牧場')+'の発展',h,'develop');updateDevelopment();
 }
 function updateDevelopment(){
  if(modalType!=='develop')return;let n=nextFarm(state);if(!n)return;
@@ -962,12 +1225,25 @@ function detail(id){
  openModal(a.name,html,'detail:'+id)
 }
 const tabsDim=['色','模様','形','大きさ'];
-function bookTile(k,d,i){let a=animal(k,{[d]:i}),found=!!state.book[key(k,d,i)];return '<button class="tile '+(found?'':'missing')+'" data-act="hint:'+k+':'+d+':'+i+'" aria-label="'+esc(label(k,d,i))+(found?' 登録済み':' 未登録')+'">'+img(a,1,62)+'<span>'+esc(label(k,d,i))+'</span></button>'}
-function renderBook(){
- if(!TYPES[bookOpen])bookOpen=SPEC[0].id;
+const silhouetteCache=new Map();
+function silhouette(k,box=62){
+ if(!silhouetteCache.has(k)){let im=sprite(animal(k),1,-1),f=surface(im.width,im.height),c=f.getContext('2d');c.drawImage(im,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#9d9175';c.fillRect(0,0,f.width,f.height);silhouetteCache.set(k,f.toDataURL())}
+ let size=Math.round(box*.67);return '<img alt="未発見" width="'+size+'" height="'+size+'" src="'+silhouetteCache.get(k)+'">'
+}
+function baseFound(k){return !!state.book[key(k,'color',0)]&&!!state.book[key(k,'pattern',0)]&&!!state.book[key(k,'shape',0)]&&!!state.book[key(k,'size',1)]}
+function bookTile(k,d,i){let found=!!state.book[key(k,d,i)];return '<button class="tile '+(found?'':'missing')+'" data-act="hint:'+k+':'+d+':'+i+'" aria-label="'+(found?esc(label(k,d,i))+' 登録済み':'未発見の'+tabsDim[DIMS.indexOf(d)])+'">'+(found?img(animal(k,{[d]:i}),1,62):silhouette(k,62))+'<span>'+(found?esc(label(k,d,i)):'？')+'</span></button>'}
+function bookDetail(){
  let k=TYPES[bookOpen],n=discoveries(state,k.id);
- let h='<div class="bookspread"><div class="bookleaf bookindex"><h3>どうぶつ図鑑</h3><div class="row"><b>全体 '+bookCount(state)+' / 136</b></div>'+progress(bookCount(state),136)+'<div class="speciesindex">'+SPEC.map(sp=>'<button class="speciesentry '+(sp.id===bookOpen?'active':'')+'" data-act="bookOpen:'+sp.id+'">'+img(animal(sp.id),1,34)+'<b>'+sp.name+'</b><small>'+discoveries(state,sp.id)+'/17'+(discoveries(state,sp.id)===17?' ★':'')+'</small></button>').join('')+'</div></div><div class="bookleaf bookdetail"><div class="booktitle">'+portrait(animal(k.id),1,76)+'<div><h2>'+k.name+'</h2><b>'+n+' / 17</b>'+progress(n,17)+'</div></div><p class="subtext">色・柄・形・大きさを1つずつ集めよう。</p>'+DIMS.map((d,i)=>'<div class="bookrow"><h3>'+tabsDim[i]+'</h3><div class="tiles">'+Array.from({length:LIMITS[i]},(_,j)=>bookTile(k.id,d,j)).join('')+'</div></div>').join('')+(n===17?'<div class="rowbuttons">'+btn('完成記念ポーズ','pose:'+k.id,{kind:'primary'})+'</div>':'')+'</div></div>';
- $('bookContent').innerHTML=h
+ return '<div class="booktitle">'+(baseFound(k.id)?portrait(animal(k.id),1,76):'<div class="portrait">'+silhouette(k.id,76)+'</div>')+'<div><h2>'+k.name+'</h2><b>'+n+' / 17</b>'+progress(n,17)+'</div></div><p class="subtext">色・柄・形・大きさを1つずつ集めよう。</p>'+DIMS.map((d,i)=>'<div class="bookrow"><h3>'+tabsDim[i]+'</h3><div class="tiles">'+Array.from({length:LIMITS[i]},(_,j)=>bookTile(k.id,d,j)).join('')+'</div></div>').join('')+(n===17?'<div class="rowbuttons">'+btn('完成記念ポーズ','pose:'+k.id,{kind:'primary'})+'</div>':'')
+}
+function renderBook(selection=false){
+ if(!TYPES[bookOpen])bookOpen=SPEC[0].id;
+ let el=$('bookContent'),index=el.querySelector?.('.bookindex'),detail=el.querySelector?.('.bookdetail');
+ // Do not replace the scrolling left page when choosing a species.
+ if(selection&&index&&detail){for(let b of index.querySelectorAll('[data-act^="bookOpen:"]'))b.classList.toggle('active',b.dataset.act==='bookOpen:'+bookOpen);detail.innerHTML=bookDetail();detail.scrollTop=0;return}
+ let indexTop=index?.scrollTop||0,detailTop=detail?.scrollTop||0;
+ el.innerHTML='<div class="bookspread"><div class="bookleaf bookindex"><h3>どうぶつ図鑑</h3><div class="row"><b>全体 '+bookCount(state)+' / 136</b></div>'+progress(bookCount(state),136)+'<div class="speciesindex">'+SPEC.map(sp=>'<button class="speciesentry '+(sp.id===bookOpen?'active':'')+'" data-act="bookOpen:'+sp.id+'">'+(baseFound(sp.id)?img(animal(sp.id),1,34):silhouette(sp.id,34))+'<b>'+sp.name+'</b><small>'+discoveries(state,sp.id)+'/17'+(discoveries(state,sp.id)===17?' ★':'')+'</small></button>').join('')+'</div></div><div class="bookleaf bookdetail">'+bookDetail()+'</div></div>';
+ let ni=el.querySelector?.('.bookindex'),nd=el.querySelector?.('.bookdetail');if(ni)ni.scrollTop=indexTop;if(nd)nd.scrollTop=selection?0:detailTop;
 }
 let pa='',pb='';
 function breed(id){if(state.breeding||!room(state))return toast('今は交配できません');let options=state.animals.filter(a=>partners(state,a).length);if(!options.length)return toast('同種の成体2匹が必要です');pa=options.some(a=>a.id===id)?id:options.some(a=>a.id===pa)?pa:options[0].id;let a=get(pa),list=partners(state,a);pb=list.some(b=>b.id===pb)?pb:list[0].id;let b=get(pb),sp=TYPES[a.species],op=(a,sel)=>'<option value="'+a.id+'" '+(a.id===sel?'selected':'')+'>'+nameFor(a)+'（'+esc(traits(a))+'）</option>';
@@ -986,10 +1262,10 @@ function birthModal(){let n=state.births[0];if(!n)return;let a=get(n.id);if(!a)r
 function renderOther(){let sorted=[...ready(state),...MISSIONS.filter(v=>!ready(state).includes(v))];let h=card('<div class="row"><h3>ミッション</h3>'+btn('一括受取','claimAll',{disabled:!ready(state).length})+'</div>'+sorted.map(([id,title,goal,g,metric])=>'<div class="missionrow"><div><b>'+title+'</b><div class="traits">'+Math.min(metric(state),goal)+' / '+goal+'　'+money(g)+'</div></div>'+btn(state.missionClaims[id]?'受取済み':'受取','claim:'+id,{disabled:state.missionClaims[id]||metric(state)<goal})+'</div>').join(''));
  const mission=h;h=card('<h3>今日のプレゼント</h3><p>毎日のログイン記念</p>'+btn(state.lastDaily===dateKey()?'受け取り済み':'プレゼントを受け取る','daily',{disabled:state.lastDaily===dateKey()}));
  const daily=h;h=card('<h3>音と表示</h3><label class="setting">効果音<input id="sfx" type="checkbox" '+(state.settings.sfx?'checked':'')+'></label><label class="setting">BGM<input id="bgm" type="checkbox" '+(state.settings.bgm?'checked':'')+'></label><label class="setting">音量<input id="volume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"></label>');
- const soundPanel=h;h=card('<h3>セーブ・オフライン</h3><p id="saveInfo" class="saveInfo"></p><p id="offlineInfo" class="saveInfo"></p><p class="subtext">放置収益：通常生産の5%（最大8時間）。交配・成長は実時間で進みます。</p><div class="rowbuttons">'+btn('今すぐ保存','save')+btn('書き出し','export')+btn('読み込み','import')+'</div>'+'<p class="subtext">Ver.3.9.0専用。旧版のデータは読み込めません。</p>');
+ const soundPanel=h;h=card('<h3>セーブ・オフライン</h3><p id="saveInfo" class="saveInfo"></p><p id="offlineInfo" class="saveInfo"></p><p class="subtext">放置収益：通常生産の5%（最大8時間）。交配・成長は実時間で進みます。</p><div class="rowbuttons">'+btn('今すぐ保存','save')+btn('書き出し','export')+btn('読み込み','import')+'</div>'+'<p class="subtext">Ver.3.9.0・3.9.1対応。3.8.2以前は読み込めません。名前設定済みの場合は現在の牧場名を維持します。</p>');
  const savePanel=h;h='';if(TEST_ENABLED)h+=card('<h3>テストプレイ</h3><p>通常牧場と完全に別のセーブです。</p><div class="rowbuttons">'+btn('通常牧場','mode:normal',{disabled:mode==='normal'})+btn('テスト再開','mode:test',{disabled:mode==='test'})+btn('新規テスト','resetTest')+'</div>');
  const testPanel=h;
- const items=[['mission','mission','ミッション',ready(state).length],['daily','gift','デイリーボーナス',state.lastDaily!==dateKey()?1:0],['sound','gear','音・設定',0],['save','cloud','セーブ・バックアップ',0],...(TEST_ENABLED?[['test','flask','テストプレイ',0]]:[]),['guide','help','遊び方',0],['farm','farm','牧場へ',0]];
+ const items=[['mission','mission','ミッション',ready(state).length],['daily','gift','デイリーボーナス',state.lastDaily!==dateKey()?1:0],['sound','gear','音・設定',0],['save','cloud','セーブ・バックアップ',0],...(TEST_ENABLED?[['test','flask','テストプレイ',0]]:[]),['guide','help','遊び方',0],['story','book','オープニング',0],['farm','farm','牧場へ',0]];
  const sections={mission,daily,sound:soundPanel,save:savePanel,test:testPanel,guide:card('<h3>遊び方</h3><p>お手伝いでコインを集め、動物をお迎え。左上の牧場Lv.から条件を確認し、コインで牧場を広げよう。育成やお世話で仲良くなり、同じ種類の成体2匹を交配して図鑑を埋めよう。エサやりは1日2回、なでるのは1日3回。お世話しなくてもペナルティはありません。</p><p>牧場右上の鑑賞ボタンで風景をゆっくり眺められます。</p>')};
  h=otherSection&&sections[otherSection]!=null?'<div class="otherback">'+btn(ico('back')+'メニュー','menu:')+'</div>'+sections[otherSection]:'<div class="menugrid">'+items.map(([key,icon,title,count])=>'<button class="menutile" data-act="'+(key==='farm'?'tab:farm':'menu:'+key)+'">'+ico(icon)+'<b>'+title+'</b>'+(count?'<i>'+count+'</i>':'')+'</button>').join('')+'</div>';
  if(blocked)h='<div class="warning">データ保護のため自動保存を停止しています。正常なバックアップを読み込んでください。</div>'+h;
@@ -1003,10 +1279,10 @@ function sound(k){if(!state.settings.sfx)return;let seq={tap:[880,1320],buy:[440
 function helpTap(){if(blocked||!foreground)return toast('保存停止中です');advance();let prev=currentCombo();combo=prev+1;lastTap=Date.now();let g=tapGain(state,combo);earn(state,g);state.taps++;if(comboMult(combo)>comboMult(prev)){sound('combo');toast(combo+' コンボ！ ×'+comboMult(combo))}else sound('tap');let f=$('float');f.textContent='+'+fmt(g);f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');if(!state.animals.length)renderFarm();update();if(Date.now()-lastSave>1000)save()}
 function action(cmd){
  let [op,id,d,i]=cmd.split(':'),a=get(id);
- if(op==='tab'){if(id==='animals'){selectionMode=false;selected.clear();speciesFilter='';favoriteFilter=false}if(id==='other')otherSection='';return navigate(id)}if(op==='menu'){otherSection=id||'';return navigate('other')}if(op==='care'){speciesFilter='';favoriteFilter=false;selectionMode=true;selected=new Set(state.animals.filter(v=>canFeed(state,v)||canPet(state,v)).map(v=>v.id));return navigate('animals')}if(op==='clearSelection'){selected.clear();return render()}if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup')},'dot_farm_recovery_3_9_0_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_9_0_'+mode+'.json')}
+ if(op==='tab'){if(id==='animals'){selectionMode=false;selected.clear();speciesFilter='';favoriteFilter=false}if(id==='other')otherSection='';return navigate(id)}if(op==='menu'){if(id==='story')return startIntro(true);otherSection=id||'';return navigate('other')}if(op==='care'){speciesFilter='';favoriteFilter=false;selectionMode=true;selected=new Set(state.animals.filter(v=>canFeed(state,v)||canPet(state,v)).map(v=>v.id));return navigate('animals')}if(op==='clearSelection'){selected.clear();return render()}if(op==='close')return closeModal();if(op==='view')return toggleView();if(op==='save')return save(true);if(op==='export'){if(blocked){try{return download({raw:localStorage.getItem(storageKey()),backup:localStorage.getItem(storageKey()+'Backup')},'dot_farm_recovery_3_9_1_'+mode+'.json')}catch{return toast('保存領域へアクセスできません')}}save();return download(state,'dot_farm_3_9_1_'+mode+'.json')}
  if(op==='import')return $('file').click();if(op==='mode')return switchMode(id);if(op==='resetTest')return switchMode('test',true);
- if(op==='bookOpen'){bookOpen=id;return render()}
- if(op==='hint'){let found=state.book[key(id,d,+i)],v=animal(id,{[d]:+i});return openModal(label(id,d,+i),'<div class="bigportrait">'+img(v,1,190)+'</div><p>'+ (found?'図鑑に登録済みの特徴です。':d==='size'?'大きさは親のサイズと関係なく決まります。': 'この特徴を持つ親がいれば引き継ぎやすく、持っていなくても交配で変化することがあります。')+'</p>','hint')}
+ if(op==='bookOpen'&&TYPES[id]){bookOpen=id;renderBook(true);return update()}
+ if(op==='hint'&&TYPES[id]&&DIMS.includes(d)&&Number.isInteger(+i)&&+i>=0&&+i<LIMITS[DIMS.indexOf(d)]){let found=!!state.book[key(id,d,+i)];if(!found)return openModal('未発見の特徴','<div class="bigportrait">'+silhouette(id,190)+'<b class="unknown-mark">？</b></div><p>交配でまだ知らない特徴を見つけよう。</p>','hint');let v=animal(id,{[d]:+i});return openModal(label(id,d,+i),'<div class="bigportrait">'+img(v,1,190)+'</div><p>図鑑に登録済みの特徴です。</p>','hint')}
  if(op==='pose'&&discoveries(state,id)===17)return openModal(TYPES[id].name+' コンプリート！','<div class="bigportrait">'+img(animal(id),1,190,'complete')+'</div><p style="text-align:center">✿ すべての特徴を発見！　おめでとう ✿</p>');
  if(op==='develop')return development();if(op==='detail')return detail(id);if(op==='shop')return shop();if(op==='breed')return breed(id);if(op==='birth')return birthModal();
  if(op==='favoriteFilter'){favoriteFilter=!favoriteFilter;return render()}if(op==='selectionMode'){selectionMode=!selectionMode;selected.clear();return render()}if(op==='selectAll'){for(let a of filterList())selected.add(a.id);return render()}
@@ -1030,17 +1306,17 @@ function action(cmd){
  storeAndRender();if(modalType==='detail:'+id&&get(id))detail(id)
 }
 function signature(){return [level(state),...SPEC.map(k=>unlocked(state,k.id)),state.breeding?.end||0,state.births.length,state.animals.map(a=>a.id+':'+stage(a)+':'+away(state,a)).join(','),ready(state).length,dateKey(),feedDateKey()].join('|')}
-document.addEventListener('click',e=>{let b=e.target.closest?.('button[data-act]');if(!b||b.disabled)return;audio();action(b.dataset.act)});
+document.addEventListener('click',e=>{let b=e.target.closest?.('button[data-act]');if(!b||b.disabled||introActive())return;audio();action(b.dataset.act)});
 document.addEventListener('change',e=>{let el=e.target;if(el.id==='speciesFilter'){speciesFilter=el.value;render()}else if(el.dataset?.select){el.checked?selected.add(el.dataset.select):selected.delete(el.dataset.select);render()}else if(el.id==='parentA'){pa=el.value;pb='';breed(pa)}else if(el.id==='parentB'){pb=el.value;breed(pa)}else if(['sfx','bgm','volume'].includes(el.id)&&!blocked){state.settings[el.id]=el.id==='volume'?+el.value:el.checked;audio();save()}});
-$('field').addEventListener('click',e=>{audio();let r=$('field').getBoundingClientRect(),pt=fieldPoint(e.clientX,e.clientY,r,viewportState.canvasWidth,viewportState.contain),x=pt.x,y=pt.y,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
+$('field').addEventListener('click',e=>{if(introActive())return;audio();let r=$('field').getBoundingClientRect(),pt=fieldPoint(e.clientX,e.clientY,r,viewportState.canvasWidth,viewportState.contain),x=pt.x,y=pt.y,h=[...hits].reverse().find(v=>x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.h);if(h){helpTap();reactions[h.id]={type:'pet',until:Date.now()+1200};if(!view)detail(h.id)}});
 $('file').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let d=JSON.parse(await f.text());migrate(d,mode);if(!confirm('現在の'+(mode==='test'?'テスト':'通常')+'牧場を置き換えますか？'))return;replaceData(d)}catch(err){toast('読込エラー：'+err.message)}finally{e.target.value=''}});
 window.addEventListener('storage',e=>{if(e.key===storageKey()&&e.newValue!==lastGood){blocked=true;saveError='別画面で更新されました。再起動してください。';toast(saveError);updateSaveInfo()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else resume()});
 window.addEventListener('pagehide',suspend);window.addEventListener('pageshow',resume);document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 async function setupOffline(){if(!('serviceWorker' in navigator)){offlineStatus='オフライン準備にはHTTPSの公開ページが必要です';updateSaveInfo();return}try{await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;let expected='dot-farm:'+new URL('./',location.href).href+':'+VERSION;if('caches' in window&&await caches.has(expected))offlineStatus='オフライン準備完了（'+VERSION+'）';else offlineStatus='キャッシュ確認中。オンラインで再起動してください'}catch(e){offlineStatus='オフライン準備に失敗しました'}updateSaveInfo()}
-let lastDraw=0;installViewport();load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);if(state.births.length&&!blocked)birthModal();
-setInterval(()=>{if(!blocked&&foreground&&!document.hidden){advance();let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
-setInterval(()=>{if(state.settings.bgm&&foreground&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
-function animate(){let t=Date.now();if(foreground&&!document.hidden&&page==='farm'&&!viewportState.portrait&&t-lastDraw>=32){drawPresentedField($('field').getContext('2d'),state,t,viewportState.canvasWidth);lastDraw=t}requestAnimationFrame(animate)}
-requestAnimationFrame(animate);setupOffline();
+let lastDraw=0;installViewport();load();render();lastSignature=signature();if(bootNotice)toast(bootNotice);ensureIntro();if(!introActive()&&state.births.length&&!blocked)birthModal();
+setInterval(()=>{if(!blocked&&foreground&&!document.hidden){advance();let sig=signature();if(sig!==lastSignature){lastSignature=sig;render();if(!introActive()&&state.births.length&&$('modal').hidden&&!view&&(page==='farm'||page==='animals')){audio();sound('birth');birthModal()}save()}else update();if(Date.now()-lastSave>4000)save()}},500);
+setInterval(()=>{if(!introActive()&&state.settings.bgm&&foreground&&!document.hidden){let seq=[262,330,392,330,294,349,440,349];tone(seq[beat++%seq.length],.19,0,.035)}},300);
+function animate(){let t=Date.now();if(foreground&&!document.hidden&&!introActive()&&page==='farm'&&!viewportState.portrait&&t-lastDraw>=32){drawPresentedField($('field').getContext('2d'),state,t,viewportState.canvasWidth);lastDraw=t}requestAnimationFrame(animate)}
+requestAnimationFrame(animate);installIntro();setupOffline();
 </script></body></html>
